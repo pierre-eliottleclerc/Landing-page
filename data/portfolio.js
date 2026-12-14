@@ -1,7 +1,7 @@
 export const GEO = {
-  ES:{n:"Espagne",     c:["bluesea","syclef","gestcompost","olyos","froneri","indigo","hrpath"]},
-  FR:{n:"France",      c:["syclef","olyos","softway","easypark","froneri","indigo","hrpath"]},
-  IT:{n:"Italie",      c:["syclef","olyos","froneri"]},
+  ES:{n:"Espagne",     c:["bluesea","syclef","gestcompost","olyos","froneri","indigo","hrpath","galenicum"]},
+  FR:{n:"France",      c:["syclef","olyos","softway","easypark","froneri","indigo","hrpath","galenicum"]},
+  IT:{n:"Italie",      c:["syclef","olyos","froneri","galenicum"]},
   GB:{n:"Royaume-Uni", c:["easypark","froneri","hrpath"]},
   NL:{n:"Pays-Bas",    c:["easypark","hrpath"]},
   BE:{n:"Belgique",    c:["softway","indigo","hrpath"]},
@@ -32,5 +32,6 @@ export const CO = {
   easypark:   {n:"EasyPark",        l:"/assets/logos/easypark.png"},
   froneri:    {n:"Froneri",         l:"/assets/logos/froneri.svg"},
   indigo:     {n:"Indigo",          l:"/assets/logos/indigo.svg"},
-  hrpath:     {n:"HR Path",         l:"/assets/logos/hrpath.svg"}
+  hrpath:     {n:"HR Path",         l:"/assets/logos/hrpath.svg"},
+  galenicum:  {n:"Galenicum",       l:"/assets/logos/galenicum.png"}
 };
