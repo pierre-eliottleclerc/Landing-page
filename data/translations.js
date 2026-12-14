@@ -104,6 +104,8 @@ export const DICT = {
   "Diplômée de l'IÉSEG School of Management":"Graduate of IÉSEG School of Management","Expérience en Audit chez Deloitte":"Experience in Audit at Deloitte",
   // Actualités
   "Les dernières nouvelles de Florestan":"The latest news from Florestan","Toutes":"All",
+  "Investissement dans Galenicum":"Investment in Galenicum",
+  "L'équipe Florestan a le plaisir de partager le deuxième investissement de Florestan Continuity 2 dans Galenicum aux côtés de Peninsula.":"The Florestan team is pleased to share Florestan Continuity 2's second investment, in Galenicum alongside Peninsula.",
   "Investissement dans HR Path":"Investment in HR Path",
   "L'équipe Florestan a le plaisir de partager le premier investissement de Florestan Continuity 2 dans HR Path aux côtés d'Ardian.":"The Florestan team is pleased to share Florestan Continuity 2's first investment, in HR Path alongside Ardian.",
   "Investissement dans Arrive":"Investment in Arrive",
