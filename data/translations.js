@@ -90,7 +90,7 @@ export const DICT = {
   "Demander la documentation":"Request the documentation",
   // Équipe
   "Florestan est née d'une équipe intégrée de passionnés aux expertises complémentaires":"Florestan was created by an integrated team of passionate individuals with complementary expertise",
-  "Associé":"Partner","Analyste":"Analyst","Directeur Général Relations Partenaires":"Investor relations","Responsable Relations Partenaires":"Investor relations",
+  "Associé":"Partner","Analyste":"Analyst","Manager":"Manager","Directeur Général Relations Partenaires":"Investor relations","Responsable Relations Partenaires":"Investor relations",
   "Diplômé de l'École Polytechnique et de Cambridge":"Graduate of Ecole Polytechnique and Cambridge University",
   "Expérience en investissement chez Goldman Sachs SSG et PAI Partners":"Investment experience at Goldman Sachs SSG and PAI Partners",
   "Diplômé de l'École Polytechnique et HEC Paris":"Graduate of Ecole Polytechnique and HEC Paris",
