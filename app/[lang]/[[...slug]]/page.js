@@ -10,9 +10,10 @@ import Team from '@/components/pages/Team.jsx'
 import News from '@/components/pages/News.jsx'
 import Contact from '@/components/pages/Contact.jsx'
 import Legal from '@/components/pages/Legal.jsx'
-// Enveloppe légère : le client Supabase est chargé à la demande depuis
-// Espace.jsx, pour ne pas peser sur le bundle des autres pages.
+// Enveloppes légères : le client Supabase est chargé à la demande depuis ces
+// deux pages, pour ne pas peser sur le bundle des autres.
 import Espace from '@/components/pages/Espace.jsx'
+import Inscription from '@/components/pages/Inscription.jsx'
 
 // Une seule route attrape-tout sert les 11 pages × 2 langues. Le slug est
 // résolu vers une clé de page via le registre, ce qui permet des URL
@@ -57,6 +58,7 @@ export default async function Page({ params }) {
       case 'actualites':      return <News {...props} />
       case 'contact':         return <Contact {...props} />
       case 'espace':          return <Espace {...props} />
+      case 'inscription':     return <Inscription {...props} />
       case 'mentions':        return <Legal {...props} page="mentions" />
       case 'confidentialite': return <Legal {...props} page="confidentialite" />
       case 'avertissement':   return <Legal {...props} page="avertissement" />
