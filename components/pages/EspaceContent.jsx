@@ -95,6 +95,11 @@ export default function EspaceContent({ lang }) {
   // Vrai quand la table `funds` ne renvoie aucune ligne : le compte existe mais
   // ses droits n'ont pas encore été ouverts dans Supabase.
   const [enAttente, setEnAttente] = useState(false)
+  const [lienEnvoye, setLienEnvoye] = useState(false)
+  // Vrai quand la session en cours a été ouverte par un lien et non par un mot
+  // de passe : on propose alors d'en définir un, pour ne plus dépendre de l'email.
+  const [sansMotDePasse, setSansMotDePasse] = useState(false)
+  const [inviteMasquee, setInviteMasquee] = useState(false)
   const [groups, setGroups] = useState([])         // [{ title, prefix, files }]
 
   // --- Session ---
@@ -166,6 +171,23 @@ export default function EspaceContent({ lang }) {
     if (userEmail) load(userEmail)
   }, [userEmail, load])
 
+  // La session a-t-elle été ouverte par un lien plutôt que par un mot de passe ?
+  // Supabase expose la méthode d'authentification employée. En cas de doute ou
+  // d'échec, on n'affiche rien : une invitation affichée à tort serait du bruit
+  // pour les investisseurs qui ont déjà un mot de passe.
+  useEffect(() => {
+    if (!supabase || !userEmail) { setSansMotDePasse(false); return }
+    let actif = true
+    supabase.auth.getAuthenticatorAssuranceLevel()
+      .then((r) => {
+        const methodes = r?.data?.currentAuthenticationMethods ?? []
+        const parLien = methodes.length > 0 && methodes.every((m) => m?.method && m.method !== 'password')
+        if (actif) setSansMotDePasse(parLien)
+      })
+      .catch(() => { if (actif) setSansMotDePasse(false) })
+    return () => { actif = false }
+  }, [userEmail])
+
   // --- Actions ---
   // Connexion par email + mot de passe. Aucun email n'est envoyé, ni à la
   // connexion ni ailleurs : le projet n'a pas de SMTP configuré, et c'est
@@ -186,6 +208,42 @@ export default function EspaceContent({ lang }) {
       setError(t('Adresse email ou mot de passe incorrect.'))
     } else {
       setPassword('')
+    }
+  }
+
+  /**
+   * Envoie un lien de connexion à l'adresse saisie.
+   *
+   * `shouldCreateUser: true` volontairement : une adresse inconnue obtient un
+   * compte plutôt qu'une erreur. Cela évite une impasse, et surtout cela évite
+   * de révéler à un tiers si une adresse est enregistrée — la réponse est la
+   * même dans les deux cas.
+   */
+  const envoyerLien = async () => {
+    const adresse = email.trim().toLowerCase()
+    if (!adresse) {
+      setError(t('Merci de saisir votre adresse email.'))
+      return
+    }
+    setError(null)
+    setLoading(true)
+    const { error: e2 } = await supabase.auth.signInWithOtp({
+      email: adresse,
+      options: {
+        shouldCreateUser: true,
+        emailRedirectTo: `${window.location.origin}${pathFor('espace', lang)}`,
+      },
+    })
+    setLoading(false)
+    if (e2) {
+      const brut = (e2.message || '').toLowerCase()
+      if (e2.status === 429 || brut.includes('rate limit') || brut.includes('too many')) {
+        setError(t('Trop de tentatives. Patientez quelques minutes avant de réessayer.'))
+      } else {
+        setError(e2.message)
+      }
+    } else {
+      setLienEnvoye(true)
     }
   }
 
@@ -226,6 +284,10 @@ export default function EspaceContent({ lang }) {
     setNewPassword('')
     setShowPwForm(false)
     setPwChanged(false)
+    setLienEnvoye(false)
+    setInviteMasquee(false)
+    setSansMotDePasse(false)
+    setEnAttente(false)
   }
 
   // --- Rendu ---
@@ -265,14 +327,24 @@ export default function EspaceContent({ lang }) {
             <button className="btn dark" type="submit" disabled={loading}>
               {loading ? t('Connexion…') : t('Se connecter')}
             </button>
-            {/* Pas de lien « mot de passe oublié » : il enverrait un email, or
-                aucun SMTP n'est configuré. Un bouton qui échoue en silence
-                serait pire que son absence. */}
-            <p className="note" style={{ marginTop: 14 }}>
-              {t('Vos identifiants vous sont fournis par Florestan. En cas de perte, écrivez-nous à contact@florestan-im.com.')}
-            </p>
           </div>
         </form>
+
+        {/* Un investisseur inscrit par lien magique n'a jamais défini de mot de
+            passe : sans ce second chemin, il serait enfermé dehors dès qu'il
+            change d'appareil. Couvre aussi le mot de passe oublié. */}
+        {lienEnvoye ? (
+          <p className="note" style={{ marginTop: 22 }} role="status">
+            {t('Un lien de connexion vous a été envoyé. Ouvrez-le depuis cet appareil.')}
+          </p>
+        ) : (
+          <div className="lp-sep">
+            <span>{t('Pas de mot de passe ?')}</span>
+            <button type="button" className="lp-link" onClick={envoyerLien} disabled={loading}>
+              {t('Recevoir un lien de connexion')}
+            </button>
+          </div>
+        )}
 
         {/* L'investisseur crée désormais son compte lui-même : plus de demande
             par email à traiter à la main. Florestan IM valide ensuite ses droits
@@ -308,6 +380,23 @@ export default function EspaceContent({ lang }) {
 
         {pwChanged && (
           <p className="lp-ok" role="status">{t('Votre mot de passe a été modifié.')}</p>
+        )}
+
+        {/* Session ouverte par un lien : l'investisseur n'a pas de mot de passe
+            et dépendra d'un email à chaque appareil. On le lui signale une fois,
+            sans l'imposer. */}
+        {sansMotDePasse && !pwChanged && !inviteMasquee && !showPwForm && (
+          <div className="lp-invite">
+            <p>{t('Définissez un mot de passe pour vous reconnecter directement, sans attendre un email.')}</p>
+            <div className="lp-actions">
+              <button className="btn dark" type="button" onClick={() => setShowPwForm(true)}>
+                {t('Définir un mot de passe')}
+              </button>
+              <button className="lp-link" type="button" onClick={() => setInviteMasquee(true)}>
+                {t('Plus tard')}
+              </button>
+            </div>
+          </div>
         )}
 
         {showPwForm && (
