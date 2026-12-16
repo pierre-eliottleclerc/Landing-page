@@ -37,6 +37,7 @@ export const DICT = {
   "Pensez à regarder vos indésirables si l'email tarde à arriver.":"Please check your spam folder if the email takes a while to arrive.",
   "Vous avez déjà un accès ?":"Already have access?",
   "Choisissez un mot de passe":"Choose a password",
+  "Votre compte n'est pas encore confirmé. Contactez l'équipe Florestan pour l'activer.":"Your account has not been confirmed yet. Please contact the Florestan team to activate it.",
   "Choisissez vos identifiants pour créer votre accès à l'espace investisseurs. Vos droits seront ensuite validés par l'équipe Florestan.":"Choose your credentials to create your access to the investor portal. Your access rights will then be approved by the Florestan team.",
   "Création…":"Creating…",
   "Au moins 10 caractères. L'équipe Florestan validera ensuite vos droits d'accès aux documents.":"At least 10 characters. The Florestan team will then approve your access to the documents.",

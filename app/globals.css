@@ -523,10 +523,6 @@ footer .brand img.logo{height:24px}
 
 .lp-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 
-/* Invitation à définir un mot de passe, après une connexion par lien. */
-.lp-invite{max-width:920px;margin:0 auto 30px;background:var(--paper);
-  border-left:2px solid var(--teal);border-radius:var(--r-sm);padding:22px 26px}
-.lp-invite p{font-size:.9rem;color:#4d4d4d;margin-bottom:16px}
 
 .lp-sep{margin-top:26px;padding-top:22px;border-top:1px solid rgba(31,69,79,.14);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .lp-sep span{font-size:.84rem;color:var(--taupe)}

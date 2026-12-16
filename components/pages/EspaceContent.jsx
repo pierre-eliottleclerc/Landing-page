@@ -97,8 +97,6 @@ export default function EspaceContent({ lang }) {
   const [enAttente, setEnAttente] = useState(false)
   // Vrai quand la session en cours a été ouverte par un lien et non par un mot
   // de passe : on propose alors d'en définir un, pour ne plus dépendre de l'email.
-  const [sansMotDePasse, setSansMotDePasse] = useState(false)
-  const [inviteMasquee, setInviteMasquee] = useState(false)
   const [groups, setGroups] = useState([])         // [{ title, prefix, files }]
 
   // --- Session ---
@@ -170,23 +168,6 @@ export default function EspaceContent({ lang }) {
     if (userEmail) load(userEmail)
   }, [userEmail, load])
 
-  // La session a-t-elle été ouverte par un lien plutôt que par un mot de passe ?
-  // Supabase expose la méthode d'authentification employée. En cas de doute ou
-  // d'échec, on n'affiche rien : une invitation affichée à tort serait du bruit
-  // pour les investisseurs qui ont déjà un mot de passe.
-  useEffect(() => {
-    if (!supabase || !userEmail) { setSansMotDePasse(false); return }
-    let actif = true
-    supabase.auth.getAuthenticatorAssuranceLevel()
-      .then((r) => {
-        const methodes = r?.data?.currentAuthenticationMethods ?? []
-        const parLien = methodes.length > 0 && methodes.every((m) => m?.method && m.method !== 'password')
-        if (actif) setSansMotDePasse(parLien)
-      })
-      .catch(() => { if (actif) setSansMotDePasse(false) })
-    return () => { actif = false }
-  }, [userEmail])
-
   // --- Actions ---
   // Connexion par email + mot de passe. Aucun email n'est envoyé, ni à la
   // connexion ni ailleurs : le projet n'a pas de SMTP configuré, et c'est
@@ -202,9 +183,18 @@ export default function EspaceContent({ lang }) {
     })
     setLoading(false)
     if (e2) {
-      // Message volontairement identique pour un email inconnu et un mot de
-      // passe faux : on n'indique pas à un tiers si une adresse est enregistrée.
-      setError(t('Adresse email ou mot de passe incorrect.'))
+      const brut = (e2.message || '').toLowerCase()
+      if (brut.includes('not confirmed') || brut.includes('email not confirmed')) {
+        // Cas distinct : le compte existe et le mot de passe est bon, mais
+        // Supabase exige encore une confirmation par email. Sans ce message,
+        // l'investisseur et nous-mêmes cherchons un problème de mot de passe
+        // qui n'existe pas.
+        setError(t("Votre compte n'est pas encore confirmé. Contactez l'équipe Florestan pour l'activer."))
+      } else {
+        // Message volontairement identique pour un email inconnu et un mot de
+        // passe faux : on n'indique pas à un tiers si une adresse est enregistrée.
+        setError(t('Adresse email ou mot de passe incorrect.'))
+      }
     } else {
       setPassword('')
     }
@@ -247,8 +237,6 @@ export default function EspaceContent({ lang }) {
     setNewPassword('')
     setShowPwForm(false)
     setPwChanged(false)
-    setInviteMasquee(false)
-    setSansMotDePasse(false)
     setEnAttente(false)
   }
 
@@ -333,23 +321,6 @@ export default function EspaceContent({ lang }) {
 
         {pwChanged && (
           <p className="lp-ok" role="status">{t('Votre mot de passe a été modifié.')}</p>
-        )}
-
-        {/* Session ouverte par un lien : l'investisseur n'a pas de mot de passe
-            et dépendra d'un email à chaque appareil. On le lui signale une fois,
-            sans l'imposer. */}
-        {sansMotDePasse && !pwChanged && !inviteMasquee && !showPwForm && (
-          <div className="lp-invite">
-            <p>{t('Définissez un mot de passe pour vous reconnecter directement, sans attendre un email.')}</p>
-            <div className="lp-actions">
-              <button className="btn dark" type="button" onClick={() => setShowPwForm(true)}>
-                {t('Définir un mot de passe')}
-              </button>
-              <button className="lp-link" type="button" onClick={() => setInviteMasquee(true)}>
-                {t('Plus tard')}
-              </button>
-            </div>
-          </div>
         )}
 
         {showPwForm && (
