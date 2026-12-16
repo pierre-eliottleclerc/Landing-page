@@ -32,7 +32,7 @@ export default function Inscription({ lang }) {
           </h1>
           <div className="rule rv"></div>
           <p className="rv" style={{ maxWidth: '56ch', color: 'rgba(255,255,255,.8)' }}>
-            {t("Saisissez votre adresse email pour créer votre accès à l'espace investisseurs. Vos droits seront ensuite validés par l'équipe Florestan.")}
+            {t("Choisissez vos identifiants pour créer votre accès à l'espace investisseurs. Vos droits seront ensuite validés par l'équipe Florestan.")}
           </p>
         </div>
       </section>

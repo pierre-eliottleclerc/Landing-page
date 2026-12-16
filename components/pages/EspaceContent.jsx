@@ -95,7 +95,6 @@ export default function EspaceContent({ lang }) {
   // Vrai quand la table `funds` ne renvoie aucune ligne : le compte existe mais
   // ses droits n'ont pas encore été ouverts dans Supabase.
   const [enAttente, setEnAttente] = useState(false)
-  const [lienEnvoye, setLienEnvoye] = useState(false)
   // Vrai quand la session en cours a été ouverte par un lien et non par un mot
   // de passe : on propose alors d'en définir un, pour ne plus dépendre de l'email.
   const [sansMotDePasse, setSansMotDePasse] = useState(false)
@@ -211,42 +210,6 @@ export default function EspaceContent({ lang }) {
     }
   }
 
-  /**
-   * Envoie un lien de connexion à l'adresse saisie.
-   *
-   * `shouldCreateUser: true` volontairement : une adresse inconnue obtient un
-   * compte plutôt qu'une erreur. Cela évite une impasse, et surtout cela évite
-   * de révéler à un tiers si une adresse est enregistrée — la réponse est la
-   * même dans les deux cas.
-   */
-  const envoyerLien = async () => {
-    const adresse = email.trim().toLowerCase()
-    if (!adresse) {
-      setError(t('Merci de saisir votre adresse email.'))
-      return
-    }
-    setError(null)
-    setLoading(true)
-    const { error: e2 } = await supabase.auth.signInWithOtp({
-      email: adresse,
-      options: {
-        shouldCreateUser: true,
-        emailRedirectTo: `${window.location.origin}${pathFor('espace', lang)}`,
-      },
-    })
-    setLoading(false)
-    if (e2) {
-      const brut = (e2.message || '').toLowerCase()
-      if (e2.status === 429 || brut.includes('rate limit') || brut.includes('too many')) {
-        setError(t('Trop de tentatives. Patientez quelques minutes avant de réessayer.'))
-      } else {
-        setError(e2.message)
-      }
-    } else {
-      setLienEnvoye(true)
-    }
-  }
-
   // Changement de mot de passe en session. Permet à l'investisseur de remplacer
   // le mot de passe initial transmis par Florestan IM, sans passer par un email.
   const changePassword = async (e) => {
@@ -284,7 +247,6 @@ export default function EspaceContent({ lang }) {
     setNewPassword('')
     setShowPwForm(false)
     setPwChanged(false)
-    setLienEnvoye(false)
     setInviteMasquee(false)
     setSansMotDePasse(false)
     setEnAttente(false)
@@ -330,21 +292,12 @@ export default function EspaceContent({ lang }) {
           </div>
         </form>
 
-        {/* Un investisseur inscrit par lien magique n'a jamais défini de mot de
-            passe : sans ce second chemin, il serait enfermé dehors dès qu'il
-            change d'appareil. Couvre aussi le mot de passe oublié. */}
-        {lienEnvoye ? (
-          <p className="note" style={{ marginTop: 22 }} role="status">
-            {t('Un lien de connexion vous a été envoyé. Ouvrez-le depuis cet appareil.')}
-          </p>
-        ) : (
-          <div className="lp-sep">
-            <span>{t('Pas de mot de passe ?')}</span>
-            <button type="button" className="lp-link" onClick={envoyerLien} disabled={loading}>
-              {t('Recevoir un lien de connexion')}
-            </button>
-          </div>
-        )}
+        {/* Pas de lien « mot de passe oublié » : la réinitialisation passe
+            obligatoirement par un email, or le projet n'a pas de SMTP. Un bouton
+            qui échoue en silence serait pire que son absence. */}
+        <p className="note" style={{ marginTop: 22 }}>
+          {t('Mot de passe oublié ? Écrivez-nous à contact@florestan-im.com et nous le réinitialiserons.')}
+        </p>
 
         {/* L'investisseur crée désormais son compte lui-même : plus de demande
             par email à traiter à la main. Florestan IM valide ensuite ses droits

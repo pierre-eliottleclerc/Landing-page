@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { makeT } from '@/lib/i18n.js'
 import { pathFor } from '@/lib/routes.js'
 import { supabase, supabaseConfigured } from '@/lib/supabase.js'
@@ -9,58 +10,72 @@ import { supabase, supabaseConfigured } from '@/lib/supabase.js'
 // Ce module isole le client Supabase (~65 ko) : il est chargé à la demande par
 // Inscription.jsx, afin que les autres pages du site ne l'embarquent pas.
 
+const LONGUEUR_MIN = 10
+
 export default function InscriptionForm({ lang }) {
   const t = useMemo(() => makeT(lang), [lang])
+  const router = useRouter()
   const [email, setEmail] = useState('')
-  const [envoye, setEnvoye] = useState(false)
+  const [motDePasse, setMotDePasse] = useState('')
+  const [aConfirmer, setAConfirmer] = useState(false) // « Confirm email » actif côté Supabase
   const [erreur, setErreur] = useState(null)
   const [enCours, setEnCours] = useState(false)
 
   /**
-   * Un seul appel couvre les deux cas : il crée le compte si l'adresse est
-   * inconnue, et ouvre simplement une session si elle existe déjà. Le site ne
-   * sait donc jamais si une adresse est enregistrée — et ne peut pas le
-   * révéler à un tiers qui testerait des adresses.
+   * Création de compte avec mot de passe choisi par l'investisseur.
    *
-   * Les droits ne sont pas accordés ici : un déclencheur Supabase crée la fiche
-   * avec toutes les permissions à faux, et Florestan IM les ouvre ensuite.
+   * Aucun droit n'est accordé ici : un déclencheur Supabase crée la fiche avec
+   * toutes les permissions à faux, et Florestan IM les ouvre ensuite. Tant
+   * qu'elles ne le sont pas, la RLS ne renvoie rien.
    */
-  const envoyer = async (e) => {
+  const inscrire = async (e) => {
     e.preventDefault()
     const adresse = email.trim().toLowerCase()
+
     if (!adresse) {
       setErreur(t('Merci de saisir votre adresse email.'))
       return
     }
+    if (motDePasse.length < LONGUEUR_MIN) {
+      setErreur(t('Le mot de passe doit comporter au moins 10 caractères.'))
+      return
+    }
+
     setErreur(null)
     setEnCours(true)
 
-    const { error } = await supabase.auth.signInWithOtp({
+    const { data, error } = await supabase.auth.signUp({
       email: adresse,
-      options: {
-        shouldCreateUser: true,
-        // Construit depuis l'origine courante : fonctionne en local comme en
-        // production, sans URL codée en dur à maintenir.
-        emailRedirectTo: `${window.location.origin}${pathFor('espace', lang)}`,
-      },
+      password: motDePasse,
     })
 
     setEnCours(false)
 
-    if (!error) {
-      setEnvoye(true)
+    if (error) {
+      const brut = (error.message || '').toLowerCase()
+      if (brut.includes('already registered') || brut.includes('already exists')) {
+        setErreur(t('Un compte existe déjà pour cette adresse. Connectez-vous avec votre mot de passe.'))
+      } else if (error.status === 429 || brut.includes('rate limit') || brut.includes('too many')) {
+        setErreur(t('Trop de tentatives. Patientez quelques minutes avant de réessayer.'))
+      } else if (brut.includes('password')) {
+        setErreur(t('Le mot de passe doit comporter au moins 10 caractères.'))
+      } else {
+        setErreur(error.message)
+      }
       return
     }
 
-    // Messages explicites sur les deux échecs courants ; le reste est relayé
-    // tel quel plutôt que masqué derrière un message générique inutile.
-    const brut = (error.message || '').toLowerCase()
-    if (error.status === 429 || brut.includes('rate limit') || brut.includes('too many')) {
-      setErreur(t('Trop de tentatives. Patientez quelques minutes avant de réessayer.'))
-    } else if (brut.includes('invalid') && brut.includes('email')) {
-      setErreur(t('Cette adresse email ne semble pas valide.'))
+    // Deux configurations possibles côté Supabase, toutes deux gérées :
+    // – « Confirm email » désactivé : la session est ouverte immédiatement et
+    //   l'investisseur arrive directement sur son espace, sans aucun email ;
+    // – « Confirm email » activé : pas de session, un email part et il faut
+    //   l'ouvrir. On le dit plutôt que de laisser l'écran sans suite.
+    if (data?.session) {
+      setMotDePasse('')
+      router.push(pathFor('espace', lang))
     } else {
-      setErreur(error.message)
+      setMotDePasse('')
+      setAConfirmer(true)
     }
   }
 
@@ -75,7 +90,7 @@ export default function InscriptionForm({ lang }) {
     )
   }
 
-  if (envoye) {
+  if (aConfirmer) {
     return (
       <div className="lp-panel">
         <h3>{t('Vérifiez votre boîte mail')}</h3>
@@ -93,7 +108,7 @@ export default function InscriptionForm({ lang }) {
     <div className="lp-panel">
       <h3>{t('Créer mon accès')}</h3>
       {erreur && <p className="note" style={{ color: '#b33', marginBottom: 12 }} role="alert">{erreur}</p>}
-      <form className="form" onSubmit={envoyer} noValidate>
+      <form className="form" onSubmit={inscrire} noValidate>
         <div className="field">
           <label htmlFor="su-email">{t('Votre adresse email')}</label>
           <input
@@ -101,12 +116,19 @@ export default function InscriptionForm({ lang }) {
             value={email} onChange={(e) => setEmail(e.target.value)}
           />
         </div>
+        <div className="field">
+          <label htmlFor="su-pw">{t('Choisissez un mot de passe')}</label>
+          <input
+            id="su-pw" type="password" autoComplete="new-password" required minLength={LONGUEUR_MIN}
+            value={motDePasse} onChange={(e) => setMotDePasse(e.target.value)}
+          />
+        </div>
         <div>
           <button className="btn dark" type="submit" disabled={enCours}>
-            {enCours ? t('Envoi…') : t('Recevoir mon lien de confirmation')}
+            {enCours ? t('Création…') : t('Créer mon accès')}
           </button>
           <p className="note" style={{ marginTop: 14 }}>
-            {t("Après activation, l'équipe Florestan validera vos droits d'accès aux documents.")}
+            {t("Au moins 10 caractères. L'équipe Florestan validera ensuite vos droits d'accès aux documents.")}
           </p>
         </div>
       </form>
