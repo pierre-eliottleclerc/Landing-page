@@ -504,7 +504,12 @@ footer .brand img.logo{height:24px}
 .lp-head h3{font-size:1.35rem;color:var(--teal)}
 
 .lp-group{max-width:920px;margin:0 auto 34px}
-.lp-group h4{font-size:.78rem;letter-spacing:1.6px;text-transform:uppercase;color:var(--taupe);margin-bottom:12px}
+.lp-group h4{font-size:.95rem;letter-spacing:.4px;color:var(--teal);margin-bottom:14px;
+  padding-bottom:10px;border-bottom:1px solid rgba(31,69,79,.14)}
+/* Sous-dossier d'un fonds : Documents communs, Parts A, Parts B… */
+.lp-sub + .lp-sub{margin-top:20px}
+.lp-sub h5{font-size:.72rem;letter-spacing:1.6px;text-transform:uppercase;color:var(--taupe);
+  font-weight:400;margin-bottom:10px}
 .lp-list{list-style:none}
 .lp-list li + li{margin-top:8px}
 .lp-list button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;text-align:left;

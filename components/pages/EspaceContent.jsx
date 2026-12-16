@@ -8,9 +8,62 @@ import { ORG } from '@/lib/site.js'
 // Ce module isole tout ce qui dépend du client Supabase (~65 ko). Il est chargé
 // à la demande par Espace.jsx : les autres pages du site ne l'embarquent pas.
 
-// Entrées techniques que Supabase Storage renvoie et qu'il ne faut pas afficher :
-// les dossiers (id null) et le fichier témoin des dossiers vides.
-const isRealFile = (o) => o && o.id !== null && o.name !== '.emptyFolderPlaceholder'
+// Supabase Storage renvoie dossiers et fichiers mêlés : un dossier porte
+// `id === null`. `.emptyFolderPlaceholder` est le fichier témoin que Supabase
+// crée pour matérialiser un dossier vide — jamais affiché.
+const PLACEHOLDER = '.emptyFolderPlaceholder'
+const estFichier = (o) => o && o.id !== null && o.name !== PLACEHOLDER
+const estDossier = (o) => o && o.id === null && o.name !== PLACEHOLDER
+
+// Profondeur maximale du parcours. Garde-fou : une arborescence inattendue ne
+// doit pas provoquer une récursion sans fin.
+const PROFONDEUR_MAX = 5
+const PAGE = 100
+
+/**
+ * Liste un dossier en paginant. Sans cela, un dossier dépassant la limite
+ * d'une requête verrait ses derniers fichiers disparaître sans erreur —
+ * exactement le genre de panne silencieuse à éviter sur des documents LP.
+ */
+async function listerDossier(prefixe) {
+  const tout = []
+  for (let offset = 0; ; offset += PAGE) {
+    const { data, error } = await supabase.storage
+      .from(DOCUMENTS_BUCKET)
+      .list(prefixe, { limit: PAGE, offset, sortBy: { column: 'name', order: 'asc' } })
+    if (error) throw error
+    const lot = data ?? []
+    tout.push(...lot)
+    if (lot.length < PAGE) return tout
+  }
+}
+
+/**
+ * Parcourt récursivement un préfixe et renvoie une section par dossier
+ * contenant des fichiers, racine comprise.
+ *
+ * Aucun filtrage de droits n'est fait ici : la RLS de Supabase ne renvoie déjà
+ * que ce à quoi la session a droit. Le site se contente d'afficher ce qu'il
+ * reçoit — il ne peut donc pas élargir les droits, seulement les refléter.
+ */
+async function parcourir(prefixe, libelleRacine, profondeur = 0) {
+  if (profondeur > PROFONDEUR_MAX) return []
+  const entrees = await listerDossier(prefixe)
+
+  const sections = []
+  const fichiers = entrees.filter(estFichier)
+  if (fichiers.length) {
+    sections.push({ key: prefixe, label: libelleRacine, prefix: prefixe, files: fichiers })
+  }
+
+  for (const dossier of entrees.filter(estDossier)) {
+    // Au-delà du premier niveau, le libellé reprend le chemin pour rester lisible.
+    const libelle = profondeur === 0 ? dossier.name : `${libelleRacine} / ${dossier.name}`
+    sections.push(...await parcourir(`${prefixe}/${dossier.name}`, libelle, profondeur + 1))
+  }
+
+  return sections
+}
 
 const formatSize = (bytes) => {
   if (!bytes) return ''
@@ -61,13 +114,15 @@ export default function EspaceContent({ lang }) {
     setLoading(true)
     setError(null)
     try {
-      // Fiche investisseur : sa présence conditionne tout le reste.
+      // Nom de l'investisseur, pour l'en-tête. Lecture au mieux : les droits
+      // vivent désormais dans `folder_access`, cette table n'est plus la source
+      // de vérité. Son absence ne doit donc plus empêcher l'affichage des
+      // documents — c'est la RLS qui décide de ce qui est visible.
       const { data: me } = await supabase
         .from('investors').select('full_name').maybeSingle()
       setInvestor(me ?? null)
-      if (!me) { setGroups([]); return }
 
-      // Fonds auxquels cet investisseur a droit (liste filtrée par le RLS).
+      // Fonds auxquels cette session a accès, même partiellement (filtré par la RLS).
       const { data: funds, error: fundsErr } = await supabase
         .from('funds').select('code, name').order('code')
       if (fundsErr) throw fundsErr
@@ -75,24 +130,19 @@ export default function EspaceContent({ lang }) {
       const next = []
 
       for (const fund of funds ?? []) {
-        const { data, error: e } = await supabase.storage
-          .from(DOCUMENTS_BUCKET)
-          .list(`fonds/${fund.code}`, { limit: 200, sortBy: { column: 'name', order: 'desc' } })
-        if (e) throw e
-        const files = (data ?? []).filter(isRealFile)
-        if (files.length) next.push({ title: fund.name, prefix: `fonds/${fund.code}`, files })
+        // Parcours récursif : les documents d'un fonds peuvent être à sa racine
+        // comme dans des sous-dossiers (Parts A, Parts B…).
+        const sections = await parcourir(`fonds/${fund.code}`, t('Documents communs'))
+        if (sections.length) next.push({ key: fund.code, title: fund.name, sections })
       }
 
       // Documents nominatifs — indépendants des fonds.
-      const { data: personal } = await supabase.storage
-        .from(DOCUMENTS_BUCKET)
-        .list(`investisseurs/${userEmail}`, { limit: 200, sortBy: { column: 'name', order: 'desc' } })
-      const personalFiles = (personal ?? []).filter(isRealFile)
-      if (personalFiles.length) {
+      const perso = await parcourir(`investisseurs/${userEmail}`, null)
+      if (perso.length) {
         next.push({
+          key: 'perso',
           title: t('Vos documents personnels'),
-          prefix: `investisseurs/${userEmail}`,
-          files: personalFiles,
+          sections: perso,
         })
       }
 
@@ -285,27 +335,16 @@ export default function EspaceContent({ lang }) {
         )}
       </div>
     )
-  } else if (!investor) {
-    // Session valide mais aucune fiche investisseur : le compte existe, les droits
-    // n'ont pas été ouverts. On le dit clairement plutôt que d'afficher du vide.
-    body = (
-      <div className="lp-panel">
-        <h3>{t('Accès non activé')}</h3>
-        <p className="note">
-          {t('Votre compte est bien authentifié, mais aucun document ne vous est encore attribué. Écrivez-nous à contact@florestan-im.com.')}
-        </p>
-        <button className="btn dark" type="button" onClick={signOut} style={{ marginTop: 18 }}>
-          {t('Se déconnecter')}
-        </button>
-      </div>
-    )
   } else {
+    // Plus de verrou sur la fiche `investors` : les droits vivent dans
+    // `folder_access`, et une fiche absente ne doit pas masquer des documents
+    // auxquels la RLS donne pourtant accès.
     body = (
       <>
         <div className="lp-head">
           <div>
             <p className="eyebrow">{t('Connecté')}</p>
-            <h3>{investor.full_name}</h3>
+            <h3>{investor?.full_name || userEmail}</h3>
           </div>
           <div className="lp-actions">
             <button className="btn-ghost dark" type="button" onClick={() => setShowPwForm((v) => !v)}>
@@ -348,28 +387,37 @@ export default function EspaceContent({ lang }) {
 
         {!loading && groups.length === 0 && (
           <div className="lp-panel">
-            <p className="note">{t('Aucun document disponible pour le moment.')}</p>
+            <p className="note">
+              {t('Aucun document ne vous est attribué pour le moment. Écrivez-nous à contact@florestan-im.com.')}
+            </p>
           </div>
         )}
 
         {groups.map((g) => (
-          <div className="lp-group" key={g.prefix}>
+          <div className="lp-group" key={g.key}>
             <h4>{g.title}</h4>
-            <ul className="lp-list">
-              {g.files.map((f) => (
-                <li key={f.name}>
-                  <button type="button" onClick={() => open(g.prefix, f.name)}>
-                    <span className="n">{f.name}</span>
-                    <span className="m">
-                      {[
-                        formatSize(f.metadata?.size),
-                        f.updated_at ? new Date(f.updated_at).toLocaleDateString(locale) : null,
-                      ].filter(Boolean).join(' · ')}
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
+            {g.sections.map((s) => (
+              <div className="lp-sub" key={s.key}>
+                {/* Pas de sous-titre lorsqu'il n'y a qu'une section sans libellé
+                    (documents personnels) : un intertitre seul serait du bruit. */}
+                {s.label && <h5>{s.label}</h5>}
+                <ul className="lp-list">
+                  {s.files.map((f) => (
+                    <li key={f.name}>
+                      <button type="button" onClick={() => open(s.prefix, f.name)}>
+                        <span className="n">{f.name}</span>
+                        <span className="m">
+                          {[
+                            formatSize(f.metadata?.size),
+                            f.updated_at ? new Date(f.updated_at).toLocaleDateString(locale) : null,
+                          ].filter(Boolean).join(' · ')}
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         ))}
       </>
