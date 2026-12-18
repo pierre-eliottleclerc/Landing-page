@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { makeT } from '@/lib/i18n.js'
@@ -8,16 +8,25 @@ import { pathFor } from '@/lib/routes.js'
 import { supabase, supabaseConfigured, MIN_MOT_DE_PASSE } from '@/lib/supabase.js'
 
 /**
- * Choix d'un nouveau mot de passe, depuis le lien reçu par email.
+ * Choix d'un nouveau mot de passe depuis le lien reçu par email.
  *
- * Rien n'est consommé à l'ouverture de la page, et c'est délibéré. Les
- * messageries d'entreprise — Microsoft 365 et son analyse automatique des
- * liens — ouvrent les adresses contenues dans un email avant leur destinataire.
- * Une page qui validerait le jeton au chargement verrait donc son lien à usage
- * unique déjà consommé quand l'investisseur clique enfin.
+ * Trois formes de retour coexistent, selon le modèle d'email et le flux :
  *
- * Le jeton n'est validé qu'au clic sur « Continuer », geste qu'un analyseur ne
- * reproduit pas.
+ *   ?token_hash=…&type=recovery
+ *       Modèle personnalisé. Rien n'est consommé à l'ouverture : le jeton n'est
+ *       présenté qu'au clic sur « Continuer ». C'est la seule forme qui résiste
+ *       aux analyseurs de liens des messageries d'entreprise, qui ouvrent les
+ *       adresses d'un email avant son destinataire.
+ *
+ *   ?code=…
+ *       Flux PKCE. L'échange n'aboutit que dans le navigateur ayant fait la
+ *       demande : le vérificateur y est resté. Ouvert ailleurs, il échoue, et
+ *       il faut le dire plutôt que d'afficher « lien invalide ».
+ *
+ *   #access_token=…&type=recovery
+ *       Flux implicite — celui du modèle par défaut de Supabase. La session est
+ *       établie par supabase-js au chargement, avant même que cette page ne
+ *       s'affiche : il n'y a donc rien à présenter, seulement un formulaire.
  */
 export default function MotDePasseForm({ lang }) {
   const t = useMemo(() => makeT(lang), [lang])
@@ -25,29 +34,73 @@ export default function MotDePasseForm({ lang }) {
   const params = useSearchParams()
 
   const tokenHash = params.get('token_hash')
+  const code = params.get('code')
   const type = params.get('type') || 'recovery'
 
-  // 'attente'   : le jeton n'a pas encore été présenté à Supabase
-  // 'verifie'   : jeton accepté, le mot de passe peut être choisi
-  // 'invalide'  : lien expiré, déjà utilisé, ou absent
-  // 'termine'   : mot de passe changé
-  const [etape, setEtape] = useState(tokenHash ? 'attente' : 'invalide')
+  // 'chargement'    : on cherche une session déjà établie
+  // 'attente'       : un jeton est présent, à présenter au clic
+  // 'verifie'       : session ouverte, le mot de passe peut être choisi
+  // 'invalide'      : lien absent, expiré ou déjà consommé
+  // 'autreAppareil' : code PKCE ouvert hors du navigateur d'origine
+  // 'termine'       : mot de passe changé
+  const [etape, setEtape] = useState(tokenHash || code ? 'attente' : 'chargement')
   const [motDePasse, setMotDePasse] = useState('')
   const [confirmation, setConfirmation] = useState('')
   const [erreur, setErreur] = useState(null)
   const [enCours, setEnCours] = useState(false)
 
-  const verifier = async () => {
-    setErreur(null)
-    setEnCours(true)
-    const { error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type })
-    setEnCours(false)
-    if (error) {
+  /**
+   * Cas du flux implicite. supabase-js consomme le fragment à sa création,
+   * donc avant le montage de ce composant : l'évènement PASSWORD_RECOVERY peut
+   * être passé avant qu'on ne l'écoute. On regarde donc d'abord s'il existe une
+   * session, et on écoute ensuite pour le cas où elle arriverait après.
+   */
+  useEffect(() => {
+    if (!supabase || tokenHash || code) return
+    let actif = true
+
+    // Une erreur renvoyée par Supabase arrive dans le fragment en flux
+    // implicite, et non dans la chaîne de requête.
+    const fragment = new URLSearchParams((window.location.hash || '').replace(/^#/, ''))
+    if (fragment.get('error') || fragment.get('error_code')) {
       setEtape('invalide')
       return
     }
+
+    supabase.auth.getSession().then(({ data }) => {
+      if (!actif) return
+      setEtape(data?.session ? 'verifie' : 'invalide')
+    })
+
+    const { data: sub } = supabase.auth.onAuthStateChange((evenement, session) => {
+      if (!actif) return
+      if (evenement === 'PASSWORD_RECOVERY' || session) setEtape('verifie')
+    })
+
+    return () => { actif = false; sub?.subscription?.unsubscribe() }
+  }, [tokenHash, code])
+
+  const verifier = useCallback(async () => {
+    setErreur(null)
+    setEnCours(true)
+
+    const { error } = code
+      ? await supabase.auth.exchangeCodeForSession(code)
+      : await supabase.auth.verifyOtp({ token_hash: tokenHash, type })
+
+    setEnCours(false)
+
+    if (error) {
+      // En PKCE, l'absence du vérificateur signale un autre appareil, pas un
+      // lien périmé : le message doit orienter, pas décourager.
+      const brut = (error.message || '').toLowerCase()
+      const autreAppareil = Boolean(code) &&
+        (brut.includes('code verifier') || brut.includes('code challenge') || brut.includes('invalid request'))
+      setEtape(autreAppareil ? 'autreAppareil' : 'invalide')
+      return
+    }
     setEtape('verifie')
-  }
+  }, [code, tokenHash, type])
 
   const enregistrer = async (e) => {
     e.preventDefault()
@@ -96,6 +149,24 @@ export default function MotDePasseForm({ lang }) {
     )
   }
 
+  if (etape === 'chargement') {
+    return <div className="lp-panel"><p className="note">{t('Chargement…')}</p></div>
+  }
+
+  if (etape === 'autreAppareil') {
+    return (
+      <div className="lp-panel">
+        <h3>{t('Ouvrez ce lien sur le même appareil')}</h3>
+        <p className="note">
+          {t('Pour des raisons de sécurité, ce lien ne fonctionne que dans le navigateur depuis lequel vous avez demandé la réinitialisation. Rouvrez-le depuis cet appareil, ou demandez un nouveau lien.')}
+        </p>
+        <div style={{ marginTop: 22 }}>
+          <Link className="btn dark" href={pathFor('espace', lang)}>{t('Retour à la connexion')}</Link>
+        </div>
+      </div>
+    )
+  }
+
   if (etape === 'invalide') {
     return (
       <div className="lp-panel">
@@ -104,9 +175,7 @@ export default function MotDePasseForm({ lang }) {
           {t('Les liens de réinitialisation expirent et ne servent qu’une fois. Demandez-en un nouveau depuis la page de connexion.')}
         </p>
         <div style={{ marginTop: 22 }}>
-          <Link className="btn dark" href={pathFor('espace', lang)}>
-            {t('Retour à la connexion')}
-          </Link>
+          <Link className="btn dark" href={pathFor('espace', lang)}>{t('Retour à la connexion')}</Link>
         </div>
       </div>
     )

@@ -1,4 +1,6 @@
 export const DICT = {
+  "Ouvrez ce lien sur le même appareil":"Open this link on the same device",
+  "Pour des raisons de sécurité, ce lien ne fonctionne que dans le navigateur depuis lequel vous avez demandé la réinitialisation. Rouvrez-le depuis cet appareil, ou demandez un nouveau lien.":"For security reasons, this link only works in the browser from which you requested the reset. Please reopen it on that device, or request a new link.",
   "Mot de passe oublié ?":"Forgot your password?",
   "Recevoir un lien":"Send me a link",
   "Envoi…":"Sending…",
