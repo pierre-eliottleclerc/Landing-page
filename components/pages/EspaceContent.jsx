@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { makeT } from '@/lib/i18n.js'
 import { pathFor } from '@/lib/routes.js'
@@ -191,13 +191,56 @@ export default function EspaceContent({ lang }) {
     if (userEmail) load(userEmail)
   }, [userEmail, load])
 
+  // --- Cadre du formulaire KYC ---
+  // Le formulaire est long et change de hauteur à chaque section. Plutôt que de
+  // l'enfermer dans un cadre défilant — une zone qui défile dans une page qui
+  // défile —, le cadre épouse la hauteur de son contenu : la page n'a qu'un seul
+  // défilement, et le formulaire se lit comme s'il en faisait partie.
+  const cadreKyc = useRef(null)
+  const observateurKyc = useRef(null)
+
+  const ajusterCadre = useCallback(() => {
+    const cadre = cadreKyc.current
+    const doc = cadre?.contentDocument
+    if (!doc?.documentElement) return
+    cadre.style.height = `${doc.documentElement.scrollHeight + 2}px`
+  }, [])
+
+  const brancherCadre = useCallback(() => {
+    ajusterCadre()
+    const doc = cadreKyc.current?.contentDocument
+    if (!doc?.documentElement || typeof ResizeObserver === 'undefined') return
+    observateurKyc.current?.disconnect()
+    const obs = new ResizeObserver(ajusterCadre)
+    obs.observe(doc.documentElement)
+    observateurKyc.current = obs
+  }, [ajusterCadre])
+
+  useEffect(() => () => observateurKyc.current?.disconnect(), [])
+
   // Réception des réponses du formulaire KYC, affiché dans un cadre de même
   // origine. C'est l'espace — et non le formulaire — qui écrit dans Supabase :
   // la ligne porte l'adresse de la session, jamais une adresse saisie.
   useEffect(() => {
     const onMessage = async (e) => {
       if (e.origin !== window.location.origin) return
-      if (!e.data || e.data.type !== 'kyc-submit') return
+      if (!e.data) return
+
+      // Changement de section : réajuster la hauteur, puis ramener le haut du
+      // formulaire sous l'en-tête fixe, dont la hauteur varie selon le défilement.
+      if (e.data.type === 'kyc-step') {
+        ajusterCadre()
+        const cadre = cadreKyc.current
+        if (cadre) {
+          const entete = document.querySelector('header')
+          const marge = (entete?.offsetHeight ?? 70) + 16
+          const y = cadre.getBoundingClientRect().top + window.scrollY - marge
+          window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' })
+        }
+        return
+      }
+
+      if (e.data.type !== 'kyc-submit') return
 
       const repondre = (msg) => e.source?.postMessage(msg, window.location.origin)
       if (!supabase || !userEmail) {
@@ -220,7 +263,7 @@ export default function EspaceContent({ lang }) {
     }
     window.addEventListener('message', onMessage)
     return () => window.removeEventListener('message', onMessage)
-  }, [userEmail, load, t])
+  }, [userEmail, load, t, ajusterCadre])
 
   // --- Actions ---
   // Connexion par email + mot de passe. Aucun email n'est envoyé, ni à la
@@ -597,9 +640,12 @@ export default function EspaceContent({ lang }) {
                 {/* Document autonome, isolé dans un cadre de même origine : il
                     n'a accès ni à la session ni au reste de la page. */}
                 <iframe
+                  ref={cadreKyc}
+                  onLoad={brancherCadre}
                   className="lp-kyc"
                   src="/kyc/form.html"
                   title={t('Formulaire de conformité')}
+                  scrolling="no"
                 />
               </>
             )}

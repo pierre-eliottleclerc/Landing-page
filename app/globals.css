@@ -529,8 +529,11 @@ footer .brand img.logo{height:24px}
   padding:9px 0;border-bottom:1px solid rgba(31,69,79,.08)}
 .lp-fiche dt{font-size:.82rem;color:var(--taupe)}
 .lp-fiche dd{font-size:.88rem;color:var(--teal);word-break:break-word}
-.lp-kyc{display:block;width:100%;max-width:920px;margin:0 auto;height:min(78vh,860px);
-  border:1px solid rgba(31,69,79,.14);border-radius:var(--r);background:var(--paper)}
+/* Le cadre n'a pas de hauteur propre : elle est ajustée au contenu depuis le
+   script, pour que la page n'ait qu'un seul défilement. La valeur ci-dessous
+   n'est qu'un point de départ, avant le premier ajustement. */
+.lp-kyc{display:block;width:100%;max-width:920px;margin:0 auto;height:620px;overflow:hidden;
+  border:0;background:transparent}
 @media(max-width:700px){.lp-fiche > div{grid-template-columns:1fr;gap:3px}}
 
 .lp-group{max-width:920px;margin:0 auto 34px}

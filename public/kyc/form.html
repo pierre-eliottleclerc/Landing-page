@@ -25,6 +25,13 @@
     --radius:2px;
   }
   *,*::before,*::after { box-sizing: border-box; }
+
+  /* Intégré dans l'espace investisseurs : le cadre épouse la hauteur du
+     contenu. Toute hauteur minimale l'empêcherait de se réduire sur les
+     sections courtes, et le fond doit rester celui de la page hôte. */
+  html.integre, html.integre body { min-height:0; background:transparent; }
+  html.integre .container { margin:0 auto 12px auto; }
+
   html,body { margin:0; padding:0; }
   body {
     background:var(--bg);
@@ -2845,6 +2852,13 @@
 
     errBox.classList.add('hidden');
     window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // Dans l'espace investisseurs, le cadre épouse la hauteur du formulaire :
+    // il ne défile donc pas lui-même, et c'est à la page hôte de se repositionner
+    // et de réajuster sa hauteur après un changement de section.
+    if (window.parent !== window) {
+      window.parent.postMessage({ type: 'kyc-step' }, window.location.origin);
+    }
   }
 
   function getCurrentAnswers() {
@@ -3011,6 +3025,10 @@
       <h2>Merci !</h2>
       <p>${sent ? 'Votre dossier KYC a bien été transmis.' : 'Réponses enregistrées localement. (URL Apps Script non configurée — voir README)'}</p>
     </div>`;
+  }
+
+  if (window.parent !== window) {
+    document.documentElement.classList.add('integre');
   }
 
   // Initial render
