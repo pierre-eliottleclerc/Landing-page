@@ -503,6 +503,23 @@ footer .brand img.logo{height:24px}
 .lp-head{max-width:920px;margin:0 auto 34px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid rgba(31,69,79,.14)}
 .lp-head h3{font-size:1.35rem;color:var(--teal)}
 
+/* Accueil de l'espace : les deux entrées, dossier investisseur et fonds. */
+.lp-tuiles{max-width:920px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.lp-tuile{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;
+  background:var(--paper);border:1px solid rgba(31,69,79,.14);border-radius:var(--r);
+  padding:30px 28px 26px;cursor:pointer;font-family:inherit;
+  transition:border-color .2s,transform .2s,box-shadow .2s}
+.lp-tuile:hover{border-color:var(--teal);transform:translateY(-3px);
+  box-shadow:0 14px 34px rgba(31,69,79,.10)}
+.lp-tuile h4{font-size:1.12rem;color:var(--teal);margin:0}
+.lp-tuile p{font-size:.86rem;color:#4d4d4d;margin:0}
+.lp-tuile-etat{margin-top:10px;font-size:.72rem;letter-spacing:1.2px;text-transform:uppercase;
+  color:var(--taupe)}
+.lp-retour{background:none;border:0;padding:0;margin:0 auto 22px;display:block;max-width:920px;width:100%;
+  cursor:pointer;font-family:inherit;font-size:.8rem;letter-spacing:.6px;color:var(--teal);text-align:left}
+.lp-retour:hover{text-decoration:underline}
+@media(max-width:700px){.lp-tuiles{grid-template-columns:1fr}}
+
 .lp-group{max-width:920px;margin:0 auto 34px}
 /* En-tête d'un fonds : son titre et le téléchargement groupé. Le filet passe
    sous l'ensemble, non sous le seul titre. */

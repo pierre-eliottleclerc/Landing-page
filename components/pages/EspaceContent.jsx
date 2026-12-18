@@ -98,6 +98,10 @@ export default function EspaceContent({ lang }) {
   const [groups, setGroups] = useState([])         // [{ title, racine, sections }]
   // Archive en cours de constitution : { key, fait, total }, ou null.
   const [zip, setZip] = useState(null)
+  // Navigation interne à l'espace : 'accueil' | 'investisseur' | 'fonds'.
+  // Pas de route dédiée — l'espace n'est pas indexé et l'état n'a pas vocation
+  // à être partagé par URL.
+  const [vue, setVue] = useState('accueil')
 
   // --- Session ---
   useEffect(() => {
@@ -331,9 +335,15 @@ export default function EspaceContent({ lang }) {
     setShowPwForm(false)
     setPwChanged(false)
     setEnAttente(false)
+    setVue('accueil')
   }
 
   // --- Rendu ---
+  // Nombre total de documents accessibles, affiché sur la tuile des fonds.
+  const nbDocuments = groups.reduce(
+    (n, g) => n + g.sections.reduce((m, s) => m + s.files.length, 0), 0
+  )
+
   let body
 
   if (!supabaseConfigured) {
@@ -439,6 +449,54 @@ export default function EspaceContent({ lang }) {
           </div>
         )}
 
+        {/* Accueil : deux entrées. Les informations propres à l'investisseur
+            (conformité, KYC) d'un côté, les documents des fonds de l'autre. */}
+        {vue === 'accueil' && (
+          <div className="lp-tuiles">
+            <button className="lp-tuile" type="button" onClick={() => setVue('investisseur')}>
+              <span className="eyebrow">{t('Votre dossier')}</span>
+              <h4>{t('Informations investisseur')}</h4>
+              <p>{t('Vos informations personnelles et votre dossier de conformité.')}</p>
+              <span className="lp-tuile-etat">{t('Bientôt disponible')}</span>
+            </button>
+
+            <button className="lp-tuile" type="button" onClick={() => setVue('fonds')}>
+              <span className="eyebrow">{t('Vos fonds')}</span>
+              <h4>{t('Informations du fonds')}</h4>
+              <p>{t('Documents et reporting des fonds auxquels vous avez accès.')}</p>
+              <span className="lp-tuile-etat">
+                {loading
+                  ? t('Chargement…')
+                  : enAttente
+                    ? t('En cours de validation')
+                    : nbDocuments === 0
+                      ? t('Aucun document')
+                      : `${nbDocuments} ${nbDocuments > 1 ? t('documents') : t('document')}`}
+              </span>
+            </button>
+          </div>
+        )}
+
+        {vue === 'investisseur' && (
+          <>
+            <button className="lp-retour" type="button" onClick={() => setVue('accueil')}>
+              {t('← Retour')}
+            </button>
+            <div className="lp-panel">
+              <h3>{t('Informations investisseur')}</h3>
+              <p className="note">
+                {t('Cet espace accueillera prochainement votre dossier de conformité : pièces d’identité, justificatifs et informations KYC.')}
+              </p>
+            </div>
+          </>
+        )}
+
+        {vue === 'fonds' && (
+          <>
+            <button className="lp-retour" type="button" onClick={() => setVue('accueil')}>
+              {t('← Retour')}
+            </button>
+
         {loading && <p className="note">{t('Chargement…')}</p>}
 
         {/* Deux situations distinctes, deux messages. Un compte fraîchement créé
@@ -496,6 +554,8 @@ export default function EspaceContent({ lang }) {
             ))}
           </div>
         ))}
+          </>
+        )}
       </>
     )
   }
