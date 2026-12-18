@@ -5,12 +5,12 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { makeT } from '@/lib/i18n.js'
 import { pathFor } from '@/lib/routes.js'
-import { supabase, supabaseConfigured } from '@/lib/supabase.js'
+import { supabase, supabaseConfigured, MIN_MOT_DE_PASSE } from '@/lib/supabase.js'
 
 // Ce module isole le client Supabase (~65 ko) : il est chargé à la demande par
 // Inscription.jsx, afin que les autres pages du site ne l'embarquent pas.
 
-const LONGUEUR_MIN = 10
+const LONGUEUR_MIN = MIN_MOT_DE_PASSE
 
 export default function InscriptionForm({ lang }) {
   const t = useMemo(() => makeT(lang), [lang])
@@ -37,7 +37,7 @@ export default function InscriptionForm({ lang }) {
       return
     }
     if (motDePasse.length < LONGUEUR_MIN) {
-      setErreur(t('Le mot de passe doit comporter au moins 10 caractères.'))
+      setErreur(t('Le mot de passe doit comporter au moins 12 caractères.'))
       return
     }
 
@@ -58,7 +58,7 @@ export default function InscriptionForm({ lang }) {
       } else if (error.status === 429 || brut.includes('rate limit') || brut.includes('too many')) {
         setErreur(t('Trop de tentatives. Patientez quelques minutes avant de réessayer.'))
       } else if (brut.includes('password')) {
-        setErreur(t('Le mot de passe doit comporter au moins 10 caractères.'))
+        setErreur(t('Le mot de passe doit comporter au moins 12 caractères.'))
       } else {
         setErreur(error.message)
       }
@@ -128,7 +128,7 @@ export default function InscriptionForm({ lang }) {
             {enCours ? t('Création…') : t('Créer mon accès')}
           </button>
           <p className="note" style={{ marginTop: 14 }}>
-            {t("Au moins 10 caractères. L'équipe Florestan validera ensuite vos droits d'accès aux documents.")}
+            {t("Au moins 12 caractères. L'équipe Florestan validera ensuite vos droits d'accès aux documents.")}
           </p>
         </div>
       </form>

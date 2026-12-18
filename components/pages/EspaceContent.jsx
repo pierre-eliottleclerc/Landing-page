@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { makeT } from '@/lib/i18n.js'
 import { pathFor } from '@/lib/routes.js'
-import { supabase, supabaseConfigured, DOCUMENTS_BUCKET, SIGNED_URL_TTL } from '@/lib/supabase.js'
+import { supabase, supabaseConfigured, DOCUMENTS_BUCKET, SIGNED_URL_TTL, MIN_MOT_DE_PASSE } from '@/lib/supabase.js'
 
 // Ce module isole tout ce qui dépend du client Supabase (~65 ko). Il est chargé
 // à la demande par Espace.jsx : les autres pages du site ne l'embarquent pas.
@@ -102,6 +102,9 @@ export default function EspaceContent({ lang }) {
   const [kyc, setKyc] = useState(null)
   // Vrai quand l'investisseur veut redéposer une fiche alors qu'il en a déjà une.
   const [kycEdition, setKycEdition] = useState(false)
+  // Formulaire « mot de passe oublié » : déplié, puis confirmation envoyée.
+  const [oubliOuvert, setOubliOuvert] = useState(false)
+  const [lienReinitEnvoye, setLienReinitEnvoye] = useState(false)
   // Navigation interne à l'espace : 'accueil' | 'investisseur' | 'fonds'.
   // Pas de route dédiée — l'espace n'est pas indexé et l'état n'a pas vocation
   // à être partagé par URL.
@@ -363,8 +366,8 @@ export default function EspaceContent({ lang }) {
   const changePassword = async (e) => {
     e.preventDefault()
     setError(null)
-    if (newPassword.length < 10) {
-      setError(t('Le mot de passe doit comporter au moins 10 caractères.'))
+    if (newPassword.length < MIN_MOT_DE_PASSE) {
+      setError(t('Le mot de passe doit comporter au moins 12 caractères.'))
       return
     }
     setLoading(true)
@@ -475,6 +478,35 @@ export default function EspaceContent({ lang }) {
     }
   }
 
+  /**
+   * Demande d'un lien de réinitialisation.
+   *
+   * La confirmation est volontairement identique, que l'adresse ait un compte
+   * ou non : une réponse différenciée transformerait ce formulaire en moyen de
+   * savoir quels investisseurs sont clients de Florestan.
+   */
+  const demanderReinitialisation = async (e) => {
+    e.preventDefault()
+    const adresse = email.trim().toLowerCase()
+    if (!adresse) {
+      setError(t('Merci de saisir votre adresse email.'))
+      return
+    }
+    setError(null)
+    setLoading(true)
+    const { error: e2 } = await supabase.auth.resetPasswordForEmail(adresse, {
+      redirectTo: `${window.location.origin}${pathFor('motdepasse', lang)}`,
+    })
+    setLoading(false)
+    if (e2 && (e2.status === 429 || /rate limit|too many/i.test(e2.message || ''))) {
+      setError(t('Trop de tentatives. Patientez quelques minutes avant de réessayer.'))
+      return
+    }
+    // Toute autre erreur est tue : la révéler reviendrait à distinguer les
+    // adresses connues des autres.
+    setLienReinitEnvoye(true)
+  }
+
   const signOut = async () => {
     await supabase.auth.signOut()
     setGroups([])
@@ -553,12 +585,38 @@ export default function EspaceContent({ lang }) {
           </div>
         </form>
 
-        {/* Pas de lien « mot de passe oublié » : la réinitialisation passe
-            obligatoirement par un email, or le projet n'a pas de SMTP. Un bouton
-            qui échoue en silence serait pire que son absence. */}
-        <p className="note" style={{ marginTop: 22 }}>
-          {t('Mot de passe oublié ? Écrivez-nous à contact@florestan-im.com et nous le réinitialiserons.')}
-        </p>
+        {lienReinitEnvoye ? (
+          <p className="note" style={{ marginTop: 22 }} role="status">
+            {t('Si un compte existe pour cette adresse, un email vient d’être envoyé.')}
+          </p>
+        ) : oubliOuvert ? (
+          <form className="form" onSubmit={demanderReinitialisation} noValidate style={{ marginTop: 22 }}>
+            <div className="field">
+              <label htmlFor="lp-oubli">{t('Votre adresse email')}</label>
+              <input
+                id="lp-oubli" type="email" autoComplete="email" required
+                value={email} onChange={(e) => setEmail(e.target.value)}
+              />
+            </div>
+            <div>
+              <button className="btn dark" type="submit" disabled={loading}>
+                {loading ? t('Envoi…') : t('Recevoir un lien')}
+              </button>
+              <button
+                className="lp-link" type="button" style={{ marginLeft: 16 }}
+                onClick={() => setOubliOuvert(false)}
+              >
+                {t('Annuler')}
+              </button>
+            </div>
+          </form>
+        ) : (
+          <p className="note" style={{ marginTop: 22 }}>
+            <button className="lp-link" type="button" onClick={() => setOubliOuvert(true)}>
+              {t('Mot de passe oublié ?')}
+            </button>
+          </p>
+        )}
 
         {/* L'investisseur crée désormais son compte lui-même : plus de demande
             par email à traiter à la main. Florestan IM valide ensuite ses droits
@@ -603,7 +661,7 @@ export default function EspaceContent({ lang }) {
               <div className="field">
                 <label htmlFor="lp-newpw">{t('Nouveau mot de passe')}</label>
                 <input
-                  id="lp-newpw" type="password" autoComplete="new-password" required minLength={10}
+                  id="lp-newpw" type="password" autoComplete="new-password" required minLength={MIN_MOT_DE_PASSE}
                   value={newPassword} onChange={(e) => setNewPassword(e.target.value)}
                 />
               </div>
@@ -612,7 +670,7 @@ export default function EspaceContent({ lang }) {
                   {t('Enregistrer')}
                 </button>
                 <p className="note" style={{ marginTop: 14 }}>
-                  {t('Au moins 10 caractères. Nous vous recommandons de remplacer le mot de passe initial qui vous a été transmis.')}
+                  {t('Au moins 12 caractères. Nous vous recommandons de remplacer le mot de passe initial qui vous a été transmis.')}
                 </p>
               </div>
             </form>
