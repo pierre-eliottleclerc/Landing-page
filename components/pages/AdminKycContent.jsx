@@ -78,8 +78,19 @@ export default function AdminKycContent({ lang }) {
       try { await supabase.auth.refreshSession() } catch { /* session absente */ }
       const { data } = await supabase.auth.getSession()
       if (!actif) return
-      const role = data?.session?.user?.app_metadata?.role
-      setEstAdmin(role === 'admin')
+
+      // Deux sources, car elles peuvent diverger : le jeton porte app_metadata,
+      // mais c'est is_admin() qui décide de ce que la RLS renverra. Se fier au
+      // seul jeton afficherait à tort « vous n'êtes pas administrateur » devant
+      // une liste pourtant peuplée.
+      const parJeton = data?.session?.user?.app_metadata?.role === 'admin'
+      let parBase = false
+      try {
+        const { data: r, error } = await supabase.rpc('is_admin')
+        if (!error) parBase = r === true
+      } catch { /* fonction absente ou refusée */ }
+      if (!actif) return
+      setEstAdmin(parJeton || parBase)
       setPret(true)
       if (data?.session) await charger()
       else setChargement(false)

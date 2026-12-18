@@ -102,6 +102,10 @@ export default function EspaceContent({ lang }) {
   const [kyc, setKyc] = useState(null)
   // Vrai quand l'investisseur veut redéposer une fiche alors qu'il en a déjà une.
   const [kycEdition, setKycEdition] = useState(false)
+  // Rôle administrateur. Deux sources, car elles peuvent diverger : le jeton
+  // porte app_metadata, mais c'est la fonction is_admin() qui fait autorité
+  // côté base — et rien ne garantit qu'elle lise la même chose.
+  const [estAdmin, setEstAdmin] = useState(false)
   // Formulaire « mot de passe oublié » : déplié, puis confirmation envoyée.
   const [oubliOuvert, setOubliOuvert] = useState(false)
   const [lienReinitEnvoye, setLienReinitEnvoye] = useState(false)
@@ -199,6 +203,26 @@ export default function EspaceContent({ lang }) {
   useEffect(() => {
     if (userEmail) load(userEmail)
   }, [userEmail, load])
+
+  // Le rôle est demandé à la base plutôt que déduit du seul jeton : is_admin()
+  // est ce qui décide réellement de ce que la RLS renverra. On retient l'une ou
+  // l'autre source, pour qu'une divergence n'enferme pas l'administrateur
+  // dehors. L'échec de l'appel n'est pas une erreur à montrer : un investisseur
+  // ordinaire n'a pas à savoir que cette fonction existe.
+  useEffect(() => {
+    if (!supabase || !userEmail) { setEstAdmin(false); return }
+    let actif = true
+    ;(async () => {
+      const parJeton = session?.user?.app_metadata?.role === 'admin'
+      let parBase = false
+      try {
+        const { data, error } = await supabase.rpc('is_admin')
+        if (!error) parBase = data === true
+      } catch { /* fonction absente ou refusée */ }
+      if (actif) setEstAdmin(parJeton || parBase)
+    })()
+    return () => { actif = false }
+  }, [userEmail, session])
 
   // --- Cadre du formulaire KYC ---
   // Le formulaire est long et change de hauteur à chaque section. Plutôt que de
@@ -649,7 +673,7 @@ export default function EspaceContent({ lang }) {
           <div className="lp-actions">
             {/* Simple choix d'affichage : la page de validation est servie à
                 tout le monde, et c'est la RLS qui décide de ce qu'elle renvoie. */}
-            {session?.user?.app_metadata?.role === 'admin' && (
+            {estAdmin && (
               <Link className="btn-ghost dark" href={pathFor('adminkyc', lang)}>
                 {t('Validation KYC')}
               </Link>
