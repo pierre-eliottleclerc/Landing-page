@@ -674,7 +674,7 @@ export default function EspaceContent({ lang }) {
             {/* Simple choix d'affichage : la page de validation est servie à
                 tout le monde, et c'est la RLS qui décide de ce qu'elle renvoie. */}
             {estAdmin && (
-              <Link className="btn-ghost dark" href={pathFor('adminkyc', lang)}>
+              <Link className="btn-ghost dark lp-admin" href={pathFor('adminkyc', lang)}>
                 {t('Validation KYC')}
               </Link>
             )}

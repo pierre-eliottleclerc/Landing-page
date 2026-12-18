@@ -1,4 +1,5 @@
 export const DICT = {
+  "← Retour à l’espace investisseurs":"← Back to the investor portal",
   "Administration":"Administration",
   "Validation KYC":"KYC review",
   "À relire":"To review",

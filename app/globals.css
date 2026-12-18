@@ -116,6 +116,11 @@ nav.main .drop-panel a{padding:12px 22px}   /* spécificité > nav.main a pour l
   transition:.28s;white-space:nowrap;
 }
 .btn-ghost:hover{background:#fff;color:var(--teal);border-color:#fff}
+/* La règle ci-dessus est faite pour l'en-tête sombre : texte et bordure blancs.
+   Sur fond clair — l'espace investisseurs — il faut l'inverser, sans quoi le
+   bouton est blanc sur blanc et donc invisible. */
+.btn-ghost.dark{border-color:rgba(31,69,79,.32);color:var(--teal)}
+.btn-ghost.dark:hover{background:var(--teal);border-color:var(--teal);color:#fff}
 .burger{display:none;background:none;border:none;cursor:pointer;padding:6px}
 .burger span{display:block;width:24px;height:1px;background:#fff;margin:6px 0;transition:.3s}
 
@@ -537,6 +542,12 @@ footer .brand img.logo{height:24px}
 @media(max-width:700px){.lp-fiche > div{grid-template-columns:1fr;gap:3px}}
 
 /* ---------- Validation KYC (administration) ---------- */
+/* Accès rare et réservé : il doit se distinguer des commandes ordinaires de
+   l'en-tête sans pour autant rivaliser avec « Se déconnecter ». */
+.lp-admin{border-color:var(--teal)}
+.lp-admin::before{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;
+  background:var(--lime);margin-right:9px;vertical-align:middle}
+
 .adm-filtres{max-width:920px;margin:0 auto 22px;display:flex;gap:8px;flex-wrap:wrap}
 .adm-filtres button{background:none;border:1px solid rgba(31,69,79,.2);border-radius:999px;
   padding:7px 15px;cursor:pointer;font-family:inherit;font-size:.76rem;color:var(--taupe);
