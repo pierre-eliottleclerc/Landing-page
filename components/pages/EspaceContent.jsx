@@ -218,6 +218,30 @@ export default function EspaceContent({ lang }) {
 
   useEffect(() => () => observateurKyc.current?.disconnect(), [])
 
+  // --- Brouillon KYC ---
+  // Les enregistrements sont mis à la queue leu leu. Deux requêtes parallèles
+  // pourraient arriver dans le désordre, et un état plus ancien écraserait alors
+  // des réponses plus récentes.
+  const chaineBrouillon = useRef(Promise.resolve())
+
+  const enregistrerBrouillon = useCallback((donnees) => {
+    chaineBrouillon.current = chaineBrouillon.current
+      .catch(() => {})
+      .then(async () => {
+        if (!supabase) return
+        // Ni `email` ni `updated_at` : la base les pose elle-même, à partir de
+        // la session pour l'un et de son horloge pour l'autre.
+        await supabase.from('kyc_drafts').upsert(
+          {
+            answers: donnees.answers ?? {},
+            history: Array.isArray(donnees.history) ? donnees.history : [],
+            current_key: donnees.current_key ?? null,
+          },
+          { onConflict: 'email' }
+        )
+      })
+  }, [])
+
   // Réception des réponses du formulaire KYC, affiché dans un cadre de même
   // origine. C'est l'espace — et non le formulaire — qui écrit dans Supabase :
   // la ligne porte l'adresse de la session, jamais une adresse saisie.
@@ -240,19 +264,43 @@ export default function EspaceContent({ lang }) {
         return
       }
 
+      const repondre = (msg) => e.source?.postMessage(msg, window.location.origin)
+
+      // Le formulaire vient de s'ouvrir et réclame son brouillon.
+      if (e.data.type === 'kyc-ready') {
+        let brouillon = null
+        if (supabase && userEmail) {
+          const { data } = await supabase
+            .from('kyc_drafts')
+            .select('answers, history, current_key')
+            .maybeSingle()
+          brouillon = data ?? null
+        }
+        repondre({ type: 'kyc-restore', draft: brouillon })
+        return
+      }
+
+      // Avancement de la saisie, à conserver.
+      if (e.data.type === 'kyc-draft') {
+        if (userEmail) enregistrerBrouillon(e.data)
+        return
+      }
+
       if (e.data.type !== 'kyc-submit') return
 
-      const repondre = (msg) => e.source?.postMessage(msg, window.location.origin)
       if (!supabase || !userEmail) {
         repondre({ type: 'kyc-result', ok: false, error: t('Votre session a expiré. Reconnectez-vous puis réessayez.') })
         return
       }
 
-      const { error: e2 } = await supabase.from('kyc_submissions').insert({
-        email: userEmail,
-        investor_type: e.data.investor_type ?? null,
-        answers: e.data.answers ?? {},
-        labels: e.data.labels ?? {},
+      // Dépôt par fonction : l'insertion de la fiche et la suppression du
+      // brouillon se font dans une seule transaction. Un insert direct laisserait
+      // le brouillon en place en cas d'échec ensuite, donc les mêmes données KYC
+      // en double. L'adresse et l'horodatage sont posés par la base.
+      const { error: e2 } = await supabase.rpc('submit_kyc', {
+        p_investor_type: e.data.investor_type ?? null,
+        p_answers: e.data.answers ?? {},
+        p_labels: e.data.labels ?? {},
       })
 
       if (e2) { repondre({ type: 'kyc-result', ok: false, error: e2.message }); return }
@@ -263,7 +311,7 @@ export default function EspaceContent({ lang }) {
     }
     window.addEventListener('message', onMessage)
     return () => window.removeEventListener('message', onMessage)
-  }, [userEmail, load, t, ajusterCadre])
+  }, [userEmail, load, t, ajusterCadre, enregistrerBrouillon])
 
   // --- Actions ---
   // Connexion par email + mot de passe. Aucun email n'est envoyé, ni à la

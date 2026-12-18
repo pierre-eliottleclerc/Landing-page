@@ -2944,6 +2944,7 @@
     state.history.push(state.currentKey);
     state.currentKey = next;
     renderSection(next);
+    envoyerBrouillon();
   });
 
   btnPrev.addEventListener('click', () => {
@@ -2952,6 +2953,7 @@
     const prev = state.history.pop();
     state.currentKey = prev;
     renderSection(prev);
+    envoyerBrouillon();
   });
 
   function buildLabelMap() {
@@ -2983,6 +2985,9 @@
   // la ligne sous l'adresse authentifiée de la session. Une réponse saisie ne
   // peut donc pas usurper l'identité d'un autre investisseur.
   function submitForm() {
+    // Un brouillon différé ne doit pas partir après le dépôt : la fonction
+    // submit_kyc() supprime le brouillon, un envoi tardif le recréerait.
+    clearTimeout(minuterie);
     const payload = {
       type: 'kyc-submit',
       submitted_at: new Date().toISOString(),
@@ -3027,12 +3032,69 @@
     </div>`;
   }
 
-  if (window.parent !== window) {
-    document.documentElement.classList.add('integre');
+  // === BROUILLON ===
+  // Le formulaire ne parle jamais à Supabase. Il demande son brouillon à la page
+  // qui l'héberge au démarrage, et lui transmet ses réponses au fil de la saisie ;
+  // c'est elle qui écrit, sous l'adresse authentifiée de la session.
+  const INTEGRE = window.parent !== window;
+  let demarre = false;
+  let minuterie = null;
+
+  function envoyerBrouillon() {
+    if (!INTEGRE) return;
+    clearTimeout(minuterie);
+    commitCurrent();
+    window.parent.postMessage({
+      type: 'kyc-draft',
+      answers: state.answers,
+      history: state.history,
+      current_key: state.currentKey,
+    }, window.location.origin);
   }
 
-  // Initial render
-  renderSection(state.currentKey);
+  // Pendant la saisie on n'écrit pas à chaque frappe, mais après une pause :
+  // la page hôte sérialise de toute façon les envois.
+  function programmerBrouillon() {
+    if (!INTEGRE) return;
+    clearTimeout(minuterie);
+    minuterie = setTimeout(envoyerBrouillon, 1500);
+  }
+  host.addEventListener('input', programmerBrouillon);
+  host.addEventListener('change', programmerBrouillon);
+
+  function demarrer(brouillon) {
+    if (demarre) return;
+    demarre = true;
+    if (brouillon && typeof brouillon === 'object') {
+      if (brouillon.answers && typeof brouillon.answers === 'object' && !Array.isArray(brouillon.answers)) {
+        state.answers = brouillon.answers;
+      }
+      if (Array.isArray(brouillon.history)) state.history = brouillon.history;
+      // On ne reprend à la section enregistrée que si elle existe toujours :
+      // le formulaire a pu évoluer depuis le dépôt du brouillon.
+      if (brouillon.current_key && state.sectionMap[brouillon.current_key]) {
+        state.currentKey = brouillon.current_key;
+      }
+    }
+    renderSection(state.currentKey);
+  }
+
+  if (INTEGRE) {
+    document.documentElement.classList.add('integre');
+    const onRestore = (e) => {
+      if (e.origin !== window.location.origin) return;
+      if (!e.data || e.data.type !== 'kyc-restore') return;
+      window.removeEventListener('message', onRestore);
+      demarrer(e.data.draft);
+    };
+    window.addEventListener('message', onRestore);
+    window.parent.postMessage({ type: 'kyc-ready' }, window.location.origin);
+    // Filet : si la page hôte ne répond pas, le formulaire démarre vierge
+    // plutôt que de rester blanc.
+    setTimeout(() => { window.removeEventListener('message', onRestore); demarrer(null); }, 4000);
+  } else {
+    demarrer(null);
+  }
 </script>
 </body>
 </html>
