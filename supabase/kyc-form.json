@@ -1,0 +1,3192 @@
+{
+  "format": 2,
+  "version": 1,
+  "source": "public/kyc/form.html",
+  "section_initiale": "S_TYPE",
+  "sections": [
+    {
+      "cle": "S_TYPE",
+      "titre": null,
+      "description": null,
+      "suite": null,
+      "question_de_routage": "1407241232",
+      "routes": {
+        "Personne Morale": "S_PM_INFO",
+        "Personne Physique": "S_PP_INFO"
+      }
+    },
+    {
+      "cle": "S_PP_INFO",
+      "titre": "Personne Physique - Informations personnelles",
+      "description": null,
+      "suite": "S_PP_PPE",
+      "question_de_routage": null,
+      "routes": null
+    },
+    {
+      "cle": "S_PP_PPE",
+      "titre": "Personne Physique - PPE",
+      "description": null,
+      "suite": "S_PP_TAXES",
+      "question_de_routage": null,
+      "routes": null
+    },
+    {
+      "cle": "S_PP_TAXES",
+      "titre": "Personne physique - Taxes",
+      "description": null,
+      "suite": "S_PP_FIN",
+      "question_de_routage": null,
+      "routes": null
+    },
+    {
+      "cle": "S_PP_FIN",
+      "titre": "Situation financière - Personne physique",
+      "description": null,
+      "suite": "S_PP_OBJ",
+      "question_de_routage": null,
+      "routes": null
+    },
+    {
+      "cle": "S_PP_OBJ",
+      "titre": "Personne physique - Objectifs d'investissement",
+      "description": null,
+      "suite": "S_PP_EXP",
+      "question_de_routage": null,
+      "routes": null
+    },
+    {
+      "cle": "S_PP_EXP",
+      "titre": "Personne physique - Expérience passée",
+      "description": null,
+      "suite": "S_KNOW",
+      "question_de_routage": null,
+      "routes": null
+    },
+    {
+      "cle": "S_PM_INFO",
+      "titre": "Personne Morale - Informations clés",
+      "description": null,
+      "suite": "S_PM_REP",
+      "question_de_routage": null,
+      "routes": null
+    },
+    {
+      "cle": "S_PM_REP",
+      "titre": "PM - Représentant légal",
+      "description": null,
+      "suite": "S_PM_TAXES",
+      "question_de_routage": null,
+      "routes": null
+    },
+    {
+      "cle": "S_PM_TAXES",
+      "titre": "Personne morale - Taxes",
+      "description": null,
+      "suite": "S_PM_EXP",
+      "question_de_routage": null,
+      "routes": null
+    },
+    {
+      "cle": "S_PM_EXP",
+      "titre": "Personne morale - Expérience passée",
+      "description": null,
+      "suite": "S_PM_FIN",
+      "question_de_routage": null,
+      "routes": null
+    },
+    {
+      "cle": "S_PM_FIN",
+      "titre": "Personne morale - Situation financière",
+      "description": null,
+      "suite": "S_PM_OBJ",
+      "question_de_routage": null,
+      "routes": null
+    },
+    {
+      "cle": "S_PM_OBJ",
+      "titre": "Personne morale - Objectifs d'investissement",
+      "description": null,
+      "suite": "S_DIR1_TYPE",
+      "question_de_routage": null,
+      "routes": null
+    },
+    {
+      "cle": "S_DIR1_TYPE",
+      "titre": "Direction de l’entité",
+      "description": null,
+      "suite": null,
+      "question_de_routage": "9000010",
+      "routes": {
+        "Personne Physique": "S_PM_PP1",
+        "Personne Morale": "S_PM_PM1"
+      }
+    },
+    {
+      "cle": "S_PM_PP1",
+      "titre": "Personne morale - Personnes physiques directrices 1",
+      "description": null,
+      "suite": null,
+      "question_de_routage": "1913087764",
+      "routes": {
+        "Oui": "S_DIR2_TYPE",
+        "Non": "S_BENEF1"
+      }
+    },
+    {
+      "cle": "S_PM_PP2",
+      "titre": "Personne morale - Personne physique directrice 2",
+      "description": null,
+      "suite": null,
+      "question_de_routage": "1523026694",
+      "routes": {
+        "Oui": "S_DIR3_TYPE",
+        "Non": "S_BENEF1"
+      }
+    },
+    {
+      "cle": "S_PM_PP3",
+      "titre": "Personne morale - Personne physique directrice 3",
+      "description": null,
+      "suite": "S_BENEF1",
+      "question_de_routage": null,
+      "routes": null
+    },
+    {
+      "cle": "S_DIR2_TYPE",
+      "titre": "Direction de l'entité — 2ᵉ directeur",
+      "description": null,
+      "suite": null,
+      "question_de_routage": "9000020",
+      "routes": {
+        "Personne Physique": "S_PM_PP2",
+        "Personne Morale": "S_PM_PM2"
+      }
+    },
+    {
+      "cle": "S_PM_PM1",
+      "titre": "Personne morale - Personne morale directrice 1",
+      "description": null,
+      "suite": null,
+      "question_de_routage": "600502774",
+      "routes": {
+        "Oui": "S_DIR2_TYPE",
+        "Non": "S_BENEF1"
+      }
+    },
+    {
+      "cle": "S_PM_PM2",
+      "titre": "Personne morale - Personne morale directrice 2",
+      "description": null,
+      "suite": null,
+      "question_de_routage": "1645158275",
+      "routes": {
+        "Oui": "S_DIR3_TYPE",
+        "Non": "S_BENEF1"
+      }
+    },
+    {
+      "cle": "S_DIR3_TYPE",
+      "titre": "Direction de l'entité — 3ᵉ directeur",
+      "description": null,
+      "suite": null,
+      "question_de_routage": "9000030",
+      "routes": {
+        "Personne Physique": "S_PM_PP3",
+        "Personne Morale": "S_PM_PM3"
+      }
+    },
+    {
+      "cle": "S_PM_PM3",
+      "titre": "Personne morale - Personne morale directrice 3",
+      "description": null,
+      "suite": "S_BENEF1",
+      "question_de_routage": null,
+      "routes": null
+    },
+    {
+      "cle": "S_BENEF1",
+      "titre": "Personne morale - Bénéficiaire effectif 1",
+      "description": null,
+      "suite": null,
+      "question_de_routage": "1234415886",
+      "routes": {
+        "Non": "S_KNOW",
+        "Oui": "S_BENEF2"
+      }
+    },
+    {
+      "cle": "S_BENEF2",
+      "titre": "Personne morale - Bénéficiaire effectif 2",
+      "description": null,
+      "suite": null,
+      "question_de_routage": "131141389",
+      "routes": {
+        "Non": "S_KNOW",
+        "Oui": "S_BENEF3"
+      }
+    },
+    {
+      "cle": "S_BENEF3",
+      "titre": "Personne morale - Bénéficiaire effectif 3",
+      "description": null,
+      "suite": null,
+      "question_de_routage": "1566543364",
+      "routes": {
+        "Non": "S_KNOW",
+        "Oui": "S_BENEF4"
+      }
+    },
+    {
+      "cle": "S_BENEF4",
+      "titre": "Personne morale - Bénéficiaire effectif 4",
+      "description": null,
+      "suite": "S_KNOW",
+      "question_de_routage": null,
+      "routes": null
+    },
+    {
+      "cle": "S_KNOW",
+      "titre": "Connaissance des fonds fermés",
+      "description": null,
+      "suite": "S_CERT",
+      "question_de_routage": null,
+      "routes": null
+    },
+    {
+      "cle": "S_CERT",
+      "titre": "Certification de validité des informations",
+      "description": null,
+      "suite": null,
+      "question_de_routage": null,
+      "routes": null
+    }
+  ],
+  "questions": [
+    {
+      "qid": "1407241232",
+      "ordre": 1,
+      "section_cle": "S_TYPE",
+      "section_titre": null,
+      "question": "Quel type d'investisseur êtes vous?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Personne Physique",
+        "Personne Morale"
+      ]
+    },
+    {
+      "qid": "554014431",
+      "ordre": 2,
+      "section_cle": "S_PP_INFO",
+      "section_titre": "Personne Physique - Informations personnelles",
+      "question": "Genre",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Homme",
+        "Femme"
+      ]
+    },
+    {
+      "qid": "1022445859",
+      "ordre": 3,
+      "section_cle": "S_PP_INFO",
+      "section_titre": "Personne Physique - Informations personnelles",
+      "question": "Prénom",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "277681474",
+      "ordre": 4,
+      "section_cle": "S_PP_INFO",
+      "section_titre": "Personne Physique - Informations personnelles",
+      "question": "Nom",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1833692849",
+      "ordre": 5,
+      "section_cle": "S_PP_INFO",
+      "section_titre": "Personne Physique - Informations personnelles",
+      "question": "Date de naissance",
+      "type": "date",
+      "requise": true
+    },
+    {
+      "qid": "853217020",
+      "ordre": 6,
+      "section_cle": "S_PP_INFO",
+      "section_titre": "Personne Physique - Informations personnelles",
+      "question": "Pays de naissance",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "748569320",
+      "ordre": 7,
+      "section_cle": "S_PP_INFO",
+      "section_titre": "Personne Physique - Informations personnelles",
+      "question": "Ville de naissance",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "236513131",
+      "ordre": 8,
+      "section_cle": "S_PP_INFO",
+      "section_titre": "Personne Physique - Informations personnelles",
+      "question": "Adresse de résidence",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "313968487",
+      "ordre": 9,
+      "section_cle": "S_PP_INFO",
+      "section_titre": "Personne Physique - Informations personnelles",
+      "question": "Ville de résidence",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1105724227",
+      "ordre": 10,
+      "section_cle": "S_PP_INFO",
+      "section_titre": "Personne Physique - Informations personnelles",
+      "question": "Pays de résidence",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "164059063",
+      "ordre": 11,
+      "section_cle": "S_PP_INFO",
+      "section_titre": "Personne Physique - Informations personnelles",
+      "question": "Numéro de téléphone",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1207354524",
+      "ordre": 12,
+      "section_cle": "S_PP_INFO",
+      "section_titre": "Personne Physique - Informations personnelles",
+      "question": "Adresse mail",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1853289417",
+      "ordre": 13,
+      "section_cle": "S_PP_PPE",
+      "section_titre": "Personne Physique - PPE",
+      "question": "Exercez-vous ou avez-vous exercé au cours de l'année écoulée des fonctions politiques, juridictionnelles ou administratives pour le compte d'un État ou d'une institution publique internationale créée par traité ?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Oui",
+        "Non"
+      ]
+    },
+    {
+      "qid": "628785626",
+      "ordre": 14,
+      "section_cle": "S_PP_PPE",
+      "section_titre": "Personne Physique - PPE",
+      "question": "Si oui, quelle fonction",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "1853289417",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "956551878",
+      "ordre": 15,
+      "section_cle": "S_PP_PPE",
+      "section_titre": "Personne Physique - PPE",
+      "question": "Si oui, quel pays?",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "1853289417",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "696141410",
+      "ordre": 16,
+      "section_cle": "S_PP_PPE",
+      "section_titre": "Personne Physique - PPE",
+      "question": "L'un des membres de votre famille ou l'un de vos proches collaborateurs exerce-t-il ou a-t-il exercé au cours de l'année écoulée des fonctions politiques, juridictionnelles ou administratives pour le compte d'un État ou d'une institution publique internationale créée par un traité ?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Oui",
+        "Non"
+      ]
+    },
+    {
+      "qid": "383164468",
+      "ordre": 17,
+      "section_cle": "S_PP_PPE",
+      "section_titre": "Personne Physique - PPE",
+      "question": "Si oui, Prénom",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "696141410",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "1265827457",
+      "ordre": 18,
+      "section_cle": "S_PP_PPE",
+      "section_titre": "Personne Physique - PPE",
+      "question": "Si oui, Nom",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "696141410",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "329675735",
+      "ordre": 19,
+      "section_cle": "S_PP_PPE",
+      "section_titre": "Personne Physique - PPE",
+      "question": "Si oui, quelle fonction",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "696141410",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "1759597184",
+      "ordre": 20,
+      "section_cle": "S_PP_PPE",
+      "section_titre": "Personne Physique - PPE",
+      "question": "Si oui, pour quel pays",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "696141410",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "2090307364",
+      "ordre": 21,
+      "section_cle": "S_PP_TAXES",
+      "section_titre": "Personne physique - Taxes",
+      "question": "Pays de résidence fiscale",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "872257259",
+      "ordre": 22,
+      "section_cle": "S_PP_TAXES",
+      "section_titre": "Personne physique - Taxes",
+      "question": "Numéro d'identité fiscale (numéro de connexion sur impots.gouv)",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "63148007",
+      "ordre": 23,
+      "section_cle": "S_PP_TAXES",
+      "section_titre": "Personne physique - Taxes",
+      "question": "Etes-vous américain ou avez-vous l'intention de le devenir ?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Oui",
+        "Non"
+      ]
+    },
+    {
+      "qid": "597870191",
+      "ordre": 24,
+      "section_cle": "S_PP_FIN",
+      "section_titre": "Situation financière - Personne physique",
+      "question": "Quel est votre secteur d'activité?",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "56901902",
+      "ordre": 25,
+      "section_cle": "S_PP_FIN",
+      "section_titre": "Situation financière - Personne physique",
+      "question": "Quelle est l'origine de vos fonds?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Investissements ou épargne",
+        "Revenus professionnels",
+        "Evénement exceptionnel",
+        "Héritage ou don",
+        "Vente d'actif",
+        "Autre"
+      ]
+    },
+    {
+      "qid": "2102482771",
+      "ordre": 26,
+      "section_cle": "S_PP_FIN",
+      "section_titre": "Situation financière - Personne physique",
+      "question": "Si autre ou exceptionnel, préciser",
+      "type": "short_text",
+      "requise": false
+    },
+    {
+      "qid": "1590141818",
+      "ordre": 27,
+      "section_cle": "S_PP_FIN",
+      "section_titre": "Situation financière - Personne physique",
+      "question": "Quel est votre niveau de revenus?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Moins de 40 000€",
+        "Entre 40 000€ et 120 000€",
+        "Entre 120 000€ et 250 000€",
+        "Entre 250 000€ et 500 000€",
+        "Plus de 500 000€"
+      ]
+    },
+    {
+      "qid": "811072293",
+      "ordre": 28,
+      "section_cle": "S_PP_FIN",
+      "section_titre": "Situation financière - Personne physique",
+      "question": "Quel est la valeur de votre patrimoine immobilier (net de dette)?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Moins de 100 000€",
+        "Entre 100 000€ et 500 000€",
+        "Entre 500 000€ et 1 000 000€",
+        "Entre 1 000 000€ et 2 000 000€",
+        "Plus de 2 000 000€"
+      ]
+    },
+    {
+      "qid": "851096391",
+      "ordre": 29,
+      "section_cle": "S_PP_FIN",
+      "section_titre": "Situation financière - Personne physique",
+      "question": "Quel est le montant de votre patrimoine hors immobilier (net de dette)?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Moins de 100 000€",
+        "Entre 100 000€ et 500 000€",
+        "Entre 500 000€ et 1 000 000€",
+        "Entre 1 000 000€ et 2 000 000€",
+        "Plus de 2 000 000€"
+      ]
+    },
+    {
+      "qid": "2000905982",
+      "ordre": 30,
+      "section_cle": "S_PP_FIN",
+      "section_titre": "Situation financière - Personne physique",
+      "question": "Votre situation financière vous permet-elle d'éparger une partie de votre salaire?",
+      "type": "radio",
+      "requise": false,
+      "options": [
+        "Moins de 5 000€",
+        "Entre 5 000€ et 20 000€",
+        "Entre 20 000€ et 60 000€",
+        "Plus de 60 000€"
+      ]
+    },
+    {
+      "qid": "253498864",
+      "ordre": 31,
+      "section_cle": "S_PP_FIN",
+      "section_titre": "Situation financière - Personne physique",
+      "question": "Quelle est votre situation maritale?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Célibataire",
+        "Marié(e)",
+        "Autre"
+      ]
+    },
+    {
+      "qid": "2125582258",
+      "ordre": 32,
+      "section_cle": "S_PP_FIN",
+      "section_titre": "Situation financière - Personne physique",
+      "question": "Si autre, préciser",
+      "type": "short_text",
+      "requise": false
+    },
+    {
+      "qid": "1972220945",
+      "ordre": 33,
+      "section_cle": "S_PP_FIN",
+      "section_titre": "Situation financière - Personne physique",
+      "question": "Combien d'enfants avez-vous à charge?",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1986834183",
+      "ordre": 34,
+      "section_cle": "S_PP_FIN",
+      "section_titre": "Situation financière - Personne physique",
+      "question": "Comment vont évoluer vos revenus dans les années à venir?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Mes revenus vont diminuer",
+        "Mes revenus vont stagner",
+        "Mes revenus vont augmenter en ligne avec l'inflation",
+        "Mes revenus vont augmenter plus vite que l'inflation"
+      ]
+    },
+    {
+      "qid": "2049947187",
+      "ordre": 35,
+      "section_cle": "S_PP_FIN",
+      "section_titre": "Situation financière - Personne physique",
+      "question": "Quel niveau de pertes pouvez-vous supporter?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "0%",
+        "25%",
+        "50%",
+        "75%",
+        "100%"
+      ]
+    },
+    {
+      "qid": "1943945083",
+      "ordre": 36,
+      "section_cle": "S_PP_OBJ",
+      "section_titre": "Personne physique - Objectifs d'investissement",
+      "question": "Quel est votre horizon d'investissement",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Court terme (<2 ans)",
+        "Moyen terme (2 à 5 ans)",
+        "Long terme (plus de 5 ans)"
+      ]
+    },
+    {
+      "qid": "470349295",
+      "ordre": 37,
+      "section_cle": "S_PP_OBJ",
+      "section_titre": "Personne physique - Objectifs d'investissement",
+      "question": "Quel est l'objectif de cet investissement?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Garantir votre capital",
+        "Investir un trop plein de cash",
+        "Diversifier vos investissements",
+        "Créer un complément de revenus",
+        "Bénéficier d'un cadre fiscal avantageux",
+        "Participer à une aventure entrepreneuriale"
+      ]
+    },
+    {
+      "qid": "380060872",
+      "ordre": 38,
+      "section_cle": "S_PP_OBJ",
+      "section_titre": "Personne physique - Objectifs d'investissement",
+      "question": "A quel point la liquidité est importante pour vous?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "J'ai besoin que mon cash soit disponible à tout instant",
+        "Je dispose d'autres investissements liquides me permettants de faire face à un petit imprévu",
+        "L'argent immobilisé dans le projet n'est pas nécessaire pour couvrir mes besoins"
+      ]
+    },
+    {
+      "qid": "2129584556",
+      "ordre": 39,
+      "section_cle": "S_PP_OBJ",
+      "section_titre": "Personne physique - Objectifs d'investissement",
+      "question": "Quel profil de risque/retour vous décrit le mieux?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Rendement très faible/risque très faible de perte en capital",
+        "Rendement faible/risque faible de perte en capital",
+        "Rendement modéré/risque modéré de perte en capital",
+        "Rendement élevé/risque élevé de perte en capital",
+        "Rendement très élevé/risque très élevé de perte en capital"
+      ]
+    },
+    {
+      "qid": "337034162",
+      "ordre": 40,
+      "section_cle": "S_PP_OBJ",
+      "section_titre": "Personne physique - Objectifs d'investissement",
+      "question": "Quel niveau de pertes considérez vous comme significatif?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Plus de 5%",
+        "Plus de 10%",
+        "Plus de 15%",
+        "Plus de 30%",
+        "Plus de 50%"
+      ]
+    },
+    {
+      "qid": "261371451",
+      "ordre": 41,
+      "section_cle": "S_PP_EXP",
+      "section_titre": "Personne physique - Expérience passée",
+      "question": "Une société côtée",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Pas de transaction",
+        "Moins de 4 transactions",
+        "Entre 4 et 10 transactions",
+        "Plus de 10 transactions"
+      ]
+    },
+    {
+      "qid": "327815324",
+      "ordre": 42,
+      "section_cle": "S_PP_EXP",
+      "section_titre": "Personne physique - Expérience passée",
+      "question": "Une société non côtée",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Pas de transaction",
+        "Moins de 4 transactions",
+        "Entre 4 et 10 transactions",
+        "Plus de 10 transactions"
+      ]
+    },
+    {
+      "qid": "1699528945",
+      "ordre": 43,
+      "section_cle": "S_PP_EXP",
+      "section_titre": "Personne physique - Expérience passée",
+      "question": "Private Equity Immobilier",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Pas de transaction",
+        "Moins de 4 transactions",
+        "Entre 4 et 10 transactions",
+        "Plus de 10 transactions"
+      ]
+    },
+    {
+      "qid": "198327256",
+      "ordre": 44,
+      "section_cle": "S_PP_EXP",
+      "section_titre": "Personne physique - Expérience passée",
+      "question": "OPCVM (FCP & SICAV)",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Pas de transaction",
+        "Moins de 4 transactions",
+        "Entre 4 et 10 transactions",
+        "Plus de 10 transactions"
+      ]
+    },
+    {
+      "qid": "1940081352",
+      "ordre": 45,
+      "section_cle": "S_PP_EXP",
+      "section_titre": "Personne physique - Expérience passée",
+      "question": "Obligation simple (obligations d'état ou d'entreprise)",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Pas de transaction",
+        "Moins de 4 transactions",
+        "Entre 4 et 10 transactions",
+        "Plus de 10 transactions"
+      ]
+    },
+    {
+      "qid": "1992815523",
+      "ordre": 46,
+      "section_cle": "S_PP_EXP",
+      "section_titre": "Personne physique - Expérience passée",
+      "question": "Obligation Complexe (e.g. obligations binaires)",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Pas de transaction",
+        "Moins de 4 transactions",
+        "Entre 4 et 10 transactions",
+        "Plus de 10 transactions"
+      ]
+    },
+    {
+      "qid": "193727846",
+      "ordre": 47,
+      "section_cle": "S_PP_EXP",
+      "section_titre": "Personne physique - Expérience passée",
+      "question": "Avez-vous investit plus de 10 000€ dans les 2 dernières années?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Oui",
+        "Non"
+      ]
+    },
+    {
+      "qid": "1602853878",
+      "ordre": 48,
+      "section_cle": "S_PP_EXP",
+      "section_titre": "Personne physique - Expérience passée",
+      "question": "Avez-vous investit plus de 50 000€ dans les 5 dernières années?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Oui",
+        "Non"
+      ]
+    },
+    {
+      "qid": "506855968",
+      "ordre": 49,
+      "section_cle": "S_PM_INFO",
+      "section_titre": "Personne Morale - Informations clés",
+      "question": "Nom de l'entité",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1378395362",
+      "ordre": 50,
+      "section_cle": "S_PM_INFO",
+      "section_titre": "Personne Morale - Informations clés",
+      "question": "Numéro SIREN ou équivalent",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1511432004",
+      "ordre": 51,
+      "section_cle": "S_PM_INFO",
+      "section_titre": "Personne Morale - Informations clés",
+      "question": "Code NAF",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1970958151",
+      "ordre": 52,
+      "section_cle": "S_PM_INFO",
+      "section_titre": "Personne Morale - Informations clés",
+      "question": "Forme légale",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "874575396",
+      "ordre": 53,
+      "section_cle": "S_PM_INFO",
+      "section_titre": "Personne Morale - Informations clés",
+      "question": "Date de formation de entité",
+      "type": "date",
+      "requise": true
+    },
+    {
+      "qid": "1356429622",
+      "ordre": 54,
+      "section_cle": "S_PM_INFO",
+      "section_titre": "Personne Morale - Informations clés",
+      "question": "Numéro et rue du siège social",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "790408705",
+      "ordre": 55,
+      "section_cle": "S_PM_INFO",
+      "section_titre": "Personne Morale - Informations clés",
+      "question": "Ville du siège social",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1601823492",
+      "ordre": 56,
+      "section_cle": "S_PM_INFO",
+      "section_titre": "Personne Morale - Informations clés",
+      "question": "Code postal du siège social",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1515806393",
+      "ordre": 57,
+      "section_cle": "S_PM_INFO",
+      "section_titre": "Personne Morale - Informations clés",
+      "question": "Pays  siège social",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1494348457",
+      "ordre": 58,
+      "section_cle": "S_PM_REP",
+      "section_titre": "PM - Représentant légal",
+      "question": "Rôle dans l'entité",
+      "type": "short_text",
+      "requise": false
+    },
+    {
+      "qid": "1777151878",
+      "ordre": 59,
+      "section_cle": "S_PM_REP",
+      "section_titre": "PM - Représentant légal",
+      "question": "Prénom",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "395894247",
+      "ordre": 60,
+      "section_cle": "S_PM_REP",
+      "section_titre": "PM - Représentant légal",
+      "question": "Nom",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1102712983",
+      "ordre": 61,
+      "section_cle": "S_PM_REP",
+      "section_titre": "PM - Représentant légal",
+      "question": "Date de naissance",
+      "type": "date",
+      "requise": true
+    },
+    {
+      "qid": "889280405",
+      "ordre": 62,
+      "section_cle": "S_PM_REP",
+      "section_titre": "PM - Représentant légal",
+      "question": "Ville de naissance",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1157215159",
+      "ordre": 63,
+      "section_cle": "S_PM_REP",
+      "section_titre": "PM - Représentant légal",
+      "question": "Pays de naissance",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1927016402",
+      "ordre": 64,
+      "section_cle": "S_PM_REP",
+      "section_titre": "PM - Représentant légal",
+      "question": "Numéro et rue de la résidence principale",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "745767084",
+      "ordre": 65,
+      "section_cle": "S_PM_REP",
+      "section_titre": "PM - Représentant légal",
+      "question": "Ville de la résidence principale",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1948507521",
+      "ordre": 66,
+      "section_cle": "S_PM_REP",
+      "section_titre": "PM - Représentant légal",
+      "question": "Pays de la résidence principale",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1677806323",
+      "ordre": 67,
+      "section_cle": "S_PM_REP",
+      "section_titre": "PM - Représentant légal",
+      "question": "Numéro de téléphone",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "2107055859",
+      "ordre": 68,
+      "section_cle": "S_PM_REP",
+      "section_titre": "PM - Représentant légal",
+      "question": "Adresse mail",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1347604583",
+      "ordre": 69,
+      "section_cle": "S_PM_REP",
+      "section_titre": "PM - Représentant légal",
+      "question": "Exercez-vous ou avez-vous exercé au cours de l'année écoulée des fonctions politiques, juridictionnelles ou administratives pour le compte d'un État ou d'une institution publique internationale \ncréée par traité ?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Oui",
+        "Non"
+      ]
+    },
+    {
+      "qid": "2004753355",
+      "ordre": 70,
+      "section_cle": "S_PM_REP",
+      "section_titre": "PM - Représentant légal",
+      "question": "Si oui, quelle fonction",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "1347604583",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "1116244720",
+      "ordre": 71,
+      "section_cle": "S_PM_REP",
+      "section_titre": "PM - Représentant légal",
+      "question": "Si oui, quel pays?",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "1347604583",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "681849371",
+      "ordre": 72,
+      "section_cle": "S_PM_REP",
+      "section_titre": "PM - Représentant légal",
+      "question": "L'un des membres de votre famille ou l'un de vos proches collaborateurs exerce-t-il ou a-t-il exercé au cours de l'année écoulée des fonctions politiques, juridictionnelles ou administratives pour le \ncompte d'un État ou d'une institution publique internationale créée par un traité ?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Oui",
+        "Non"
+      ]
+    },
+    {
+      "qid": "378814026",
+      "ordre": 73,
+      "section_cle": "S_PM_REP",
+      "section_titre": "PM - Représentant légal",
+      "question": "Si oui, Prénom",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "681849371",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "40001079",
+      "ordre": 74,
+      "section_cle": "S_PM_REP",
+      "section_titre": "PM - Représentant légal",
+      "question": "Si oui, Nom",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "681849371",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "2112116697",
+      "ordre": 75,
+      "section_cle": "S_PM_REP",
+      "section_titre": "PM - Représentant légal",
+      "question": "Si oui, quelle fonction",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "681849371",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "1570950460",
+      "ordre": 76,
+      "section_cle": "S_PM_REP",
+      "section_titre": "PM - Représentant légal",
+      "question": "Si oui, pour quel pays",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "681849371",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "1635859904",
+      "ordre": 77,
+      "section_cle": "S_PM_TAXES",
+      "section_titre": "Personne morale - Taxes",
+      "question": "Pays de résidence fiscal de l'entité",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "955047488",
+      "ordre": 78,
+      "section_cle": "S_PM_TAXES",
+      "section_titre": "Personne morale - Taxes",
+      "question": "Numéro fiscal (ex. numéro de TVA Français)",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1965678016",
+      "ordre": 79,
+      "section_cle": "S_PM_TAXES",
+      "section_titre": "Personne morale - Taxes",
+      "question": "L'entité juridique ou l'un de ses membres est-il une personne américaine ou a-t-il l'intention de le devenir ?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Oui",
+        "Non"
+      ]
+    },
+    {
+      "qid": "2075741470",
+      "ordre": 80,
+      "section_cle": "S_PM_TAXES",
+      "section_titre": "Personne morale - Taxes",
+      "question": "L'entité légale est : ",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Une entité qui doit être enregistrée ou réglementée pour opérer sur les marchés financiers.",
+        "Une société qui répond à deux des critères suivants au niveau individuel : (i) bilan total : 20 000 000 EUR (ii) chiffre d'affaires net : 40 000 000 EUR (iii) capitaux propres : 2 000 000 EUR.",
+        "Un gouvernement national ou régional, y compris les organismes publics qui gèrent la dette publique au niveau national ou régional, une banque centrale, une institution internationale ou supranationale telle que la Banque mondiale, le FMI, la BCE ou la BEI, ou toute autre organisation internationale similaire",
+        "Un investisseur institutionnel dont l'activité principale consiste à investir dans des instruments financiers, y compris les entités engagées dans la titrisation d'actifs ou d'autres opérations de financement",
+        "Aucune des réponses ci-dessus"
+      ]
+    },
+    {
+      "qid": "278322012",
+      "ordre": 81,
+      "section_cle": "S_PM_TAXES",
+      "section_titre": "Personne morale - Taxes",
+      "question": "L'entité légale est-elle côtée?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Oui",
+        "Non"
+      ]
+    },
+    {
+      "qid": "1544295588",
+      "ordre": 82,
+      "section_cle": "S_PM_EXP",
+      "section_titre": "Personne morale - Expérience passée",
+      "question": "Une société côtée",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Pas de transaction",
+        "Moins de 4 transactions",
+        "Entre 4 et 10 transactions",
+        "Plus de 10 transactions"
+      ]
+    },
+    {
+      "qid": "1434865040",
+      "ordre": 83,
+      "section_cle": "S_PM_EXP",
+      "section_titre": "Personne morale - Expérience passée",
+      "question": "Une société non côtée",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Pas de transaction",
+        "Moins de 4 transactions",
+        "Entre 4 et 10 transactions",
+        "Plus de 10 transactions"
+      ]
+    },
+    {
+      "qid": "1310933534",
+      "ordre": 84,
+      "section_cle": "S_PM_EXP",
+      "section_titre": "Personne morale - Expérience passée",
+      "question": "Private Equity Immobilier",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Pas de transaction",
+        "Moins de 4 transactions",
+        "Entre 4 et 10 transactions",
+        "Plus de 10 transactions"
+      ]
+    },
+    {
+      "qid": "1793590220",
+      "ordre": 85,
+      "section_cle": "S_PM_EXP",
+      "section_titre": "Personne morale - Expérience passée",
+      "question": "OPCVM (FCP & SICAV)",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Pas de transaction",
+        "Moins de 4 transactions",
+        "Entre 4 et 10 transactions",
+        "Plus de 10 transactions"
+      ]
+    },
+    {
+      "qid": "48350802",
+      "ordre": 86,
+      "section_cle": "S_PM_EXP",
+      "section_titre": "Personne morale - Expérience passée",
+      "question": "Obligation simple (obligation étatique / d'entreprise)",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Pas de transaction",
+        "Moins de 4 transactions",
+        "Entre 4 et 10 transactions",
+        "Plus de 10 transactions"
+      ]
+    },
+    {
+      "qid": "384511484",
+      "ordre": 87,
+      "section_cle": "S_PM_EXP",
+      "section_titre": "Personne morale - Expérience passée",
+      "question": "Obligation Complexe (e.g. obligation binaire)",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Pas de transaction",
+        "Moins de 4 transactions",
+        "Entre 4 et 10 transactions",
+        "Plus de 10 transactions"
+      ]
+    },
+    {
+      "qid": "2095056655",
+      "ordre": 88,
+      "section_cle": "S_PM_EXP",
+      "section_titre": "Personne morale - Expérience passée",
+      "question": "L'entité légale a-t-elle  investit plus de 10 000€ dans les 2 dernières années?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Oui",
+        "Non"
+      ]
+    },
+    {
+      "qid": "2032886451",
+      "ordre": 89,
+      "section_cle": "S_PM_EXP",
+      "section_titre": "Personne morale - Expérience passée",
+      "question": "L'entité légale a-t-elle investit plus de 50 000€ dans les 5 dernières années?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Oui",
+        "Non"
+      ]
+    },
+    {
+      "qid": "59016572",
+      "ordre": 90,
+      "section_cle": "S_PM_FIN",
+      "section_titre": "Personne morale - Situation financière",
+      "question": "Quelle est l'origine de vos fonds pour cet investissement?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Vente de biens ou de services",
+        "Réserves",
+        "Evénement exceptionnel",
+        "Cash disponible",
+        "Autre"
+      ]
+    },
+    {
+      "qid": "1578912308",
+      "ordre": 91,
+      "section_cle": "S_PM_FIN",
+      "section_titre": "Personne morale - Situation financière",
+      "question": "Si autre ou exceptionnel, préciser",
+      "type": "short_text",
+      "requise": false
+    },
+    {
+      "qid": "1503125269",
+      "ordre": 92,
+      "section_cle": "S_PM_FIN",
+      "section_titre": "Personne morale - Situation financière",
+      "question": "Quelle est l'origine de vos revenus?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Vente de biens ou de services",
+        "Réserves",
+        "Evénement exceptionnel",
+        "Cash disponible",
+        "Autre"
+      ]
+    },
+    {
+      "qid": "1410100202",
+      "ordre": 93,
+      "section_cle": "S_PM_FIN",
+      "section_titre": "Personne morale - Situation financière",
+      "question": "Si autre, préciser",
+      "type": "short_text",
+      "requise": false
+    },
+    {
+      "qid": "1227304281",
+      "ordre": 94,
+      "section_cle": "S_PM_FIN",
+      "section_titre": "Personne morale - Situation financière",
+      "question": "Quel est votre niveau de revenus?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Moins de 40 000€",
+        "Entre 40 000€ et 120 000€",
+        "Entre 120 000€ et 250 000€",
+        "Entre 250 000€ et 500 000€",
+        "Plus de 500 000€"
+      ]
+    },
+    {
+      "qid": "117827803",
+      "ordre": 95,
+      "section_cle": "S_PM_FIN",
+      "section_titre": "Personne morale - Situation financière",
+      "question": "Quel est la valeur de votre patrimoine immobilier (net de dette)?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Moins de 100 000€",
+        "Entre 100 000€ et 500 000€",
+        "Entre 500 000€ et 1 000 000€",
+        "Entre 1 000 000€ et 2 000 000€",
+        "Plus de 2 000 000€"
+      ]
+    },
+    {
+      "qid": "1399632127",
+      "ordre": 96,
+      "section_cle": "S_PM_FIN",
+      "section_titre": "Personne morale - Situation financière",
+      "question": "Quel est le montant de votre patrimoine hors immobilier (net de dette)?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Moins de 100 000€",
+        "Entre 100 000€ et 500 000€",
+        "Entre 500 000€ et 1 000 000€",
+        "Entre 1 000 000€ et 2 000 000€",
+        "Plus de 2 000 000€"
+      ]
+    },
+    {
+      "qid": "661048243",
+      "ordre": 97,
+      "section_cle": "S_PM_FIN",
+      "section_titre": "Personne morale - Situation financière",
+      "question": "Votre situation financière vous permet-elle d'éparger une partie de vos revenus?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Moins de 5 000€",
+        "Entre 5 000€ et 20 000€",
+        "Entre 20 000€ et 60 000€",
+        "Plus de 60 000€"
+      ]
+    },
+    {
+      "qid": "1891576165",
+      "ordre": 98,
+      "section_cle": "S_PM_FIN",
+      "section_titre": "Personne morale - Situation financière",
+      "question": "Comment vont évoluer les revenus de l'entité sur les années à venir?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Mes revenus vont diminuer",
+        "Mes revenus vont stagner",
+        "Mes revenus vont augmenter en ligne avec l'inflation",
+        "Mes revenus vont augmenter plus vite que l'inflation"
+      ]
+    },
+    {
+      "qid": "2009520684",
+      "ordre": 99,
+      "section_cle": "S_PM_FIN",
+      "section_titre": "Personne morale - Situation financière",
+      "question": "Quel niveau de pertes pouvez-vous supporter?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "0%",
+        "25%",
+        "50%",
+        "75%",
+        "100%"
+      ]
+    },
+    {
+      "qid": "1646756693",
+      "ordre": 100,
+      "section_cle": "S_PM_OBJ",
+      "section_titre": "Personne morale - Objectifs d'investissement",
+      "question": "Quel est votre horizon d'investissement",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Très court terme (<1 an)",
+        "Court terme (<2 ans)",
+        "Moyen terme (2 à 5 ans)",
+        "Long terme (plus de 5 ans)"
+      ]
+    },
+    {
+      "qid": "1524844479",
+      "ordre": 101,
+      "section_cle": "S_PM_OBJ",
+      "section_titre": "Personne morale - Objectifs d'investissement",
+      "question": "Quel est l'objectif de cet investissement?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Garantir votre capital",
+        "Investir un trop plein de cash",
+        "Diversifier vos investissements",
+        "Créer un complément de revenus",
+        "Bénéficier d'un cadre fiscal avantageux",
+        "Participer à une aventure entrepreneuriale"
+      ]
+    },
+    {
+      "qid": "851215320",
+      "ordre": 102,
+      "section_cle": "S_PM_OBJ",
+      "section_titre": "Personne morale - Objectifs d'investissement",
+      "question": "A quel point la liquidité est importante pour l'entité?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "L'entité a besoin que mon cash soit disponible à tout instant",
+        "L'entité dispose d'autres investissements liquides permettant de faire face à un petit imprévu",
+        "L'argent immobilisé dans le projet n'est pas nécessaire pour couvrir les besoins de l'entité"
+      ]
+    },
+    {
+      "qid": "1933743099",
+      "ordre": 103,
+      "section_cle": "S_PM_OBJ",
+      "section_titre": "Personne morale - Objectifs d'investissement",
+      "question": "Quel profil de risque/retour décrit le mieux l'entité?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Rendement très faible/risque très faible de perte en capital",
+        "Rendement faible/risque faible de perte en capital",
+        "Rendement modéré/risque modéré de perte en capital",
+        "Rendement élevé/risque élevé de perte en capital",
+        "Rendement très élevé/risque très élevé de perte en capital"
+      ]
+    },
+    {
+      "qid": "1226427755",
+      "ordre": 104,
+      "section_cle": "S_PM_OBJ",
+      "section_titre": "Personne morale - Objectifs d'investissement",
+      "question": "Quel niveau de pertes l'entité considère t-elle comme significatif?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Plus de 5%",
+        "Plus de 10%",
+        "Plus de 15%",
+        "Plus de 30%",
+        "Plus de 50%"
+      ]
+    },
+    {
+      "qid": "9000010",
+      "ordre": 105,
+      "section_cle": "S_DIR1_TYPE",
+      "section_titre": "Direction de l’entité",
+      "question": "Le premier directeur de l’entité est-il une Personne Physique ou une Personne Morale ?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Personne Physique",
+        "Personne Morale"
+      ]
+    },
+    {
+      "qid": "1349695824",
+      "ordre": 106,
+      "section_cle": "S_PM_PP1",
+      "section_titre": "Personne morale - Personnes physiques directrices 1",
+      "question": "Rôle dans l'entité",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "174379931",
+      "ordre": 107,
+      "section_cle": "S_PM_PP1",
+      "section_titre": "Personne morale - Personnes physiques directrices 1",
+      "question": "Nom",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "839483707",
+      "ordre": 108,
+      "section_cle": "S_PM_PP1",
+      "section_titre": "Personne morale - Personnes physiques directrices 1",
+      "question": "Date de naissance",
+      "type": "date",
+      "requise": true
+    },
+    {
+      "qid": "1099351935",
+      "ordre": 109,
+      "section_cle": "S_PM_PP1",
+      "section_titre": "Personne morale - Personnes physiques directrices 1",
+      "question": "Ville de naissance",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1293800074",
+      "ordre": 110,
+      "section_cle": "S_PM_PP1",
+      "section_titre": "Personne morale - Personnes physiques directrices 1",
+      "question": "Pays de naissance",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "317112496",
+      "ordre": 111,
+      "section_cle": "S_PM_PP1",
+      "section_titre": "Personne morale - Personnes physiques directrices 1",
+      "question": "Numéro et rue de la résidence principale",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1624244163",
+      "ordre": 112,
+      "section_cle": "S_PM_PP1",
+      "section_titre": "Personne morale - Personnes physiques directrices 1",
+      "question": "Ville de la résidence principale",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1714715770",
+      "ordre": 113,
+      "section_cle": "S_PM_PP1",
+      "section_titre": "Personne morale - Personnes physiques directrices 1",
+      "question": "Pays de la résidence principale",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "528220126",
+      "ordre": 114,
+      "section_cle": "S_PM_PP1",
+      "section_titre": "Personne morale - Personnes physiques directrices 1",
+      "question": "Numéro de téléphone",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1065791807",
+      "ordre": 115,
+      "section_cle": "S_PM_PP1",
+      "section_titre": "Personne morale - Personnes physiques directrices 1",
+      "question": "Adresse mail",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1971521065",
+      "ordre": 116,
+      "section_cle": "S_PM_PP1",
+      "section_titre": "Personne morale - Personnes physiques directrices 1",
+      "question": "Exercez-vous ou avez-vous exercé au cours de l'année écoulée des fonctions politiques, juridictionnelles ou administratives pour le compte d'un État ou d'une institution publique internationale \ncréée par traité ?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Oui",
+        "Non"
+      ]
+    },
+    {
+      "qid": "665314614",
+      "ordre": 117,
+      "section_cle": "S_PM_PP1",
+      "section_titre": "Personne morale - Personnes physiques directrices 1",
+      "question": "Si oui, quelle fonction",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "1971521065",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "584920650",
+      "ordre": 118,
+      "section_cle": "S_PM_PP1",
+      "section_titre": "Personne morale - Personnes physiques directrices 1",
+      "question": "Si oui, quel pays?",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "1971521065",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "1085532282",
+      "ordre": 119,
+      "section_cle": "S_PM_PP1",
+      "section_titre": "Personne morale - Personnes physiques directrices 1",
+      "question": "L'un des membres de votre famille ou l'un de vos proches collaborateurs exerce-t-il ou a-t-il exercé au cours de l'année écoulée des fonctions politiques, juridictionnelles ou administratives pour le \ncompte d'un État ou d'une institution publique internationale créée par un traité ?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Oui",
+        "Non"
+      ]
+    },
+    {
+      "qid": "387030809",
+      "ordre": 120,
+      "section_cle": "S_PM_PP1",
+      "section_titre": "Personne morale - Personnes physiques directrices 1",
+      "question": "Si oui, Prénom",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "1085532282",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "1225336690",
+      "ordre": 121,
+      "section_cle": "S_PM_PP1",
+      "section_titre": "Personne morale - Personnes physiques directrices 1",
+      "question": "Si oui, Nom",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "1085532282",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "697144904",
+      "ordre": 122,
+      "section_cle": "S_PM_PP1",
+      "section_titre": "Personne morale - Personnes physiques directrices 1",
+      "question": "Si oui, quelle fonction",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "1085532282",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "1720587728",
+      "ordre": 123,
+      "section_cle": "S_PM_PP1",
+      "section_titre": "Personne morale - Personnes physiques directrices 1",
+      "question": "Si oui, pour quel pays",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "1085532282",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "1913087764",
+      "ordre": 124,
+      "section_cle": "S_PM_PP1",
+      "section_titre": "Personne morale - Personnes physiques directrices 1",
+      "question": "Y a-t-il un autre directeur de l’entité ?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Oui",
+        "Non"
+      ]
+    },
+    {
+      "qid": "1596701272",
+      "ordre": 125,
+      "section_cle": "S_PM_PP2",
+      "section_titre": "Personne morale - Personne physique directrice 2",
+      "question": "Rôle dans l'entité",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1877167924",
+      "ordre": 126,
+      "section_cle": "S_PM_PP2",
+      "section_titre": "Personne morale - Personne physique directrice 2",
+      "question": "Prénom",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "801825001",
+      "ordre": 127,
+      "section_cle": "S_PM_PP2",
+      "section_titre": "Personne morale - Personne physique directrice 2",
+      "question": "Nom",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "875038960",
+      "ordre": 128,
+      "section_cle": "S_PM_PP2",
+      "section_titre": "Personne morale - Personne physique directrice 2",
+      "question": "Date de naissance",
+      "type": "date",
+      "requise": true
+    },
+    {
+      "qid": "957885191",
+      "ordre": 129,
+      "section_cle": "S_PM_PP2",
+      "section_titre": "Personne morale - Personne physique directrice 2",
+      "question": "Ville de naissance",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "217721567",
+      "ordre": 130,
+      "section_cle": "S_PM_PP2",
+      "section_titre": "Personne morale - Personne physique directrice 2",
+      "question": "Pays de naissance",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1557587360",
+      "ordre": 131,
+      "section_cle": "S_PM_PP2",
+      "section_titre": "Personne morale - Personne physique directrice 2",
+      "question": "Numéro et rue de la résidence principale",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "973745276",
+      "ordre": 132,
+      "section_cle": "S_PM_PP2",
+      "section_titre": "Personne morale - Personne physique directrice 2",
+      "question": "Ville de la résidence principale",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "179726453",
+      "ordre": 133,
+      "section_cle": "S_PM_PP2",
+      "section_titre": "Personne morale - Personne physique directrice 2",
+      "question": "Pays de la résidence principale",
+      "type": "short_text",
+      "requise": false
+    },
+    {
+      "qid": "1398683866",
+      "ordre": 134,
+      "section_cle": "S_PM_PP2",
+      "section_titre": "Personne morale - Personne physique directrice 2",
+      "question": "Numéro de téléphone",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "260087771",
+      "ordre": 135,
+      "section_cle": "S_PM_PP2",
+      "section_titre": "Personne morale - Personne physique directrice 2",
+      "question": "Adresse mail",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1765859924",
+      "ordre": 136,
+      "section_cle": "S_PM_PP2",
+      "section_titre": "Personne morale - Personne physique directrice 2",
+      "question": "Exercez-vous ou avez-vous exercé au cours de l'année écoulée des fonctions politiques, juridictionnelles ou administratives pour le compte d'un État ou d'une institution publique internationale \ncréée par traité ?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Oui",
+        "Non"
+      ]
+    },
+    {
+      "qid": "332144581",
+      "ordre": 137,
+      "section_cle": "S_PM_PP2",
+      "section_titre": "Personne morale - Personne physique directrice 2",
+      "question": "Si oui, quelle fonction",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "1765859924",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "274816506",
+      "ordre": 138,
+      "section_cle": "S_PM_PP2",
+      "section_titre": "Personne morale - Personne physique directrice 2",
+      "question": "Si oui, quel pays?",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "1765859924",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "362865950",
+      "ordre": 139,
+      "section_cle": "S_PM_PP2",
+      "section_titre": "Personne morale - Personne physique directrice 2",
+      "question": "L'un des membres de votre famille ou l'un de vos proches collaborateurs exerce-t-il ou a-t-il exercé au cours de l'année écoulée des fonctions politiques, juridictionnelles ou administratives pour le \ncompte d'un État ou d'une institution publique internationale créée par un traité ?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Oui",
+        "Non"
+      ]
+    },
+    {
+      "qid": "828040730",
+      "ordre": 140,
+      "section_cle": "S_PM_PP2",
+      "section_titre": "Personne morale - Personne physique directrice 2",
+      "question": "Si oui, Prénom",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "362865950",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "2037043385",
+      "ordre": 141,
+      "section_cle": "S_PM_PP2",
+      "section_titre": "Personne morale - Personne physique directrice 2",
+      "question": "Si oui, Nom",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "362865950",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "96069716",
+      "ordre": 142,
+      "section_cle": "S_PM_PP2",
+      "section_titre": "Personne morale - Personne physique directrice 2",
+      "question": "Si oui, quelle fonction",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "362865950",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "518860187",
+      "ordre": 143,
+      "section_cle": "S_PM_PP2",
+      "section_titre": "Personne morale - Personne physique directrice 2",
+      "question": "Si oui, pour quel pays",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "362865950",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "1523026694",
+      "ordre": 144,
+      "section_cle": "S_PM_PP2",
+      "section_titre": "Personne morale - Personne physique directrice 2",
+      "question": "Y a-t-il un autre directeur de l’entité ?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Oui",
+        "Non"
+      ]
+    },
+    {
+      "qid": "1230915319",
+      "ordre": 145,
+      "section_cle": "S_PM_PP3",
+      "section_titre": "Personne morale - Personne physique directrice 3",
+      "question": "Rôle dans l'entité",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1386666220",
+      "ordre": 146,
+      "section_cle": "S_PM_PP3",
+      "section_titre": "Personne morale - Personne physique directrice 3",
+      "question": "Prénom",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "337795771",
+      "ordre": 147,
+      "section_cle": "S_PM_PP3",
+      "section_titre": "Personne morale - Personne physique directrice 3",
+      "question": "Nom",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1026231541",
+      "ordre": 148,
+      "section_cle": "S_PM_PP3",
+      "section_titre": "Personne morale - Personne physique directrice 3",
+      "question": "Date de naissance",
+      "type": "date",
+      "requise": true
+    },
+    {
+      "qid": "1673374608",
+      "ordre": 149,
+      "section_cle": "S_PM_PP3",
+      "section_titre": "Personne morale - Personne physique directrice 3",
+      "question": "Ville de naissance",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "356096706",
+      "ordre": 150,
+      "section_cle": "S_PM_PP3",
+      "section_titre": "Personne morale - Personne physique directrice 3",
+      "question": "Pays de naissance",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1836384924",
+      "ordre": 151,
+      "section_cle": "S_PM_PP3",
+      "section_titre": "Personne morale - Personne physique directrice 3",
+      "question": "Numéro et rue de la résidence principale",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1643607756",
+      "ordre": 152,
+      "section_cle": "S_PM_PP3",
+      "section_titre": "Personne morale - Personne physique directrice 3",
+      "question": "Ville de la résidence principale",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "300408450",
+      "ordre": 153,
+      "section_cle": "S_PM_PP3",
+      "section_titre": "Personne morale - Personne physique directrice 3",
+      "question": "Pays de la résidence principale",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1053402697",
+      "ordre": 154,
+      "section_cle": "S_PM_PP3",
+      "section_titre": "Personne morale - Personne physique directrice 3",
+      "question": "Numéro de téléphone",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1728598761",
+      "ordre": 155,
+      "section_cle": "S_PM_PP3",
+      "section_titre": "Personne morale - Personne physique directrice 3",
+      "question": "Adresse mail",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1794262601",
+      "ordre": 156,
+      "section_cle": "S_PM_PP3",
+      "section_titre": "Personne morale - Personne physique directrice 3",
+      "question": "Exercez-vous ou avez-vous exercé au cours de l'année écoulée des fonctions politiques, juridictionnelles ou administratives pour le compte d'un État ou d'une institution publique internationale \ncréée par traité ?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Oui",
+        "Non"
+      ]
+    },
+    {
+      "qid": "1864686620",
+      "ordre": 157,
+      "section_cle": "S_PM_PP3",
+      "section_titre": "Personne morale - Personne physique directrice 3",
+      "question": "Si oui, quelle fonction",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "1794262601",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "539877700",
+      "ordre": 158,
+      "section_cle": "S_PM_PP3",
+      "section_titre": "Personne morale - Personne physique directrice 3",
+      "question": "Si oui, quel pays?",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "1794262601",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "62303895",
+      "ordre": 159,
+      "section_cle": "S_PM_PP3",
+      "section_titre": "Personne morale - Personne physique directrice 3",
+      "question": "L'un des membres de votre famille ou l'un de vos proches collaborateurs exerce-t-il ou a-t-il exercé au cours de l'année écoulée des fonctions politiques, juridictionnelles ou administratives pour le \ncompte d'un État ou d'une institution publique internationale créée par un traité ?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Oui",
+        "Non"
+      ]
+    },
+    {
+      "qid": "403710972",
+      "ordre": 160,
+      "section_cle": "S_PM_PP3",
+      "section_titre": "Personne morale - Personne physique directrice 3",
+      "question": "Si oui, Prénom",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "62303895",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "31363292",
+      "ordre": 161,
+      "section_cle": "S_PM_PP3",
+      "section_titre": "Personne morale - Personne physique directrice 3",
+      "question": "Si oui, Nom",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "62303895",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "320665294",
+      "ordre": 162,
+      "section_cle": "S_PM_PP3",
+      "section_titre": "Personne morale - Personne physique directrice 3",
+      "question": "Si oui, quelle fonction",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "62303895",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "889614247",
+      "ordre": 163,
+      "section_cle": "S_PM_PP3",
+      "section_titre": "Personne morale - Personne physique directrice 3",
+      "question": "Si oui, pour quel pays",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "62303895",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "9000020",
+      "ordre": 164,
+      "section_cle": "S_DIR2_TYPE",
+      "section_titre": "Direction de l'entité — 2ᵉ directeur",
+      "question": "Le deuxième directeur est-il une Personne Physique ou une Personne Morale ?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Personne Physique",
+        "Personne Morale"
+      ]
+    },
+    {
+      "qid": "842194537",
+      "ordre": 165,
+      "section_cle": "S_PM_PM1",
+      "section_titre": "Personne morale - Personne morale directrice 1",
+      "question": "Nom de l'entité directrice",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1473169254",
+      "ordre": 166,
+      "section_cle": "S_PM_PM1",
+      "section_titre": "Personne morale - Personne morale directrice 1",
+      "question": "Rôle de l'entité directrice pour l'entité investisseuse",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "744126610",
+      "ordre": 167,
+      "section_cle": "S_PM_PM1",
+      "section_titre": "Personne morale - Personne morale directrice 1",
+      "question": "Numéro SIREN ou équivalent",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "600502774",
+      "ordre": 168,
+      "section_cle": "S_PM_PM1",
+      "section_titre": "Personne morale - Personne morale directrice 1",
+      "question": "Y a-t-il un autre directeur de l’entité ?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Oui",
+        "Non"
+      ]
+    },
+    {
+      "qid": "89888312",
+      "ordre": 169,
+      "section_cle": "S_PM_PM2",
+      "section_titre": "Personne morale - Personne morale directrice 2",
+      "question": "Nom de l'entité directrice",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1352262805",
+      "ordre": 170,
+      "section_cle": "S_PM_PM2",
+      "section_titre": "Personne morale - Personne morale directrice 2",
+      "question": "Rôle de l'entité directrice pour l'entité investisseuse",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "10468374",
+      "ordre": 171,
+      "section_cle": "S_PM_PM2",
+      "section_titre": "Personne morale - Personne morale directrice 2",
+      "question": "Numéro SIREN ou équivalent",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1645158275",
+      "ordre": 172,
+      "section_cle": "S_PM_PM2",
+      "section_titre": "Personne morale - Personne morale directrice 2",
+      "question": "Y a-t-il un autre directeur de l’entité ?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Oui",
+        "Non"
+      ]
+    },
+    {
+      "qid": "9000030",
+      "ordre": 173,
+      "section_cle": "S_DIR3_TYPE",
+      "section_titre": "Direction de l'entité — 3ᵉ directeur",
+      "question": "Le troisième directeur est-il une Personne Physique ou une Personne Morale ?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Personne Physique",
+        "Personne Morale"
+      ]
+    },
+    {
+      "qid": "1206304513",
+      "ordre": 174,
+      "section_cle": "S_PM_PM3",
+      "section_titre": "Personne morale - Personne morale directrice 3",
+      "question": "Nom de l'entité directrice",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "622083612",
+      "ordre": 175,
+      "section_cle": "S_PM_PM3",
+      "section_titre": "Personne morale - Personne morale directrice 3",
+      "question": "Rôle de l'entité directrice pour l'entité investisseuse",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "240109068",
+      "ordre": 176,
+      "section_cle": "S_PM_PM3",
+      "section_titre": "Personne morale - Personne morale directrice 3",
+      "question": "Numéro SIREN ou équivalent",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "866722243",
+      "ordre": 177,
+      "section_cle": "S_BENEF1",
+      "section_titre": "Personne morale - Bénéficiaire effectif 1",
+      "question": "Prénom",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "479892127",
+      "ordre": 178,
+      "section_cle": "S_BENEF1",
+      "section_titre": "Personne morale - Bénéficiaire effectif 1",
+      "question": "Nom",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1814374537",
+      "ordre": 179,
+      "section_cle": "S_BENEF1",
+      "section_titre": "Personne morale - Bénéficiaire effectif 1",
+      "question": "Date de naissance",
+      "type": "date",
+      "requise": true
+    },
+    {
+      "qid": "1843967447",
+      "ordre": 180,
+      "section_cle": "S_BENEF1",
+      "section_titre": "Personne morale - Bénéficiaire effectif 1",
+      "question": "Ville de naissance",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1411257681",
+      "ordre": 181,
+      "section_cle": "S_BENEF1",
+      "section_titre": "Personne morale - Bénéficiaire effectif 1",
+      "question": "Pays de naissance",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1412440747",
+      "ordre": 182,
+      "section_cle": "S_BENEF1",
+      "section_titre": "Personne morale - Bénéficiaire effectif 1",
+      "question": "Numéro et rue de la résidence principale",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1827943784",
+      "ordre": 183,
+      "section_cle": "S_BENEF1",
+      "section_titre": "Personne morale - Bénéficiaire effectif 1",
+      "question": "Ville de la résidence principale",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "847942520",
+      "ordre": 184,
+      "section_cle": "S_BENEF1",
+      "section_titre": "Personne morale - Bénéficiaire effectif 1",
+      "question": "Pays de la résidence principale",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1402722594",
+      "ordre": 185,
+      "section_cle": "S_BENEF1",
+      "section_titre": "Personne morale - Bénéficiaire effectif 1",
+      "question": "Numéro de téléphone",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1632206726",
+      "ordre": 186,
+      "section_cle": "S_BENEF1",
+      "section_titre": "Personne morale - Bénéficiaire effectif 1",
+      "question": "Adresse mail",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1388958396",
+      "ordre": 187,
+      "section_cle": "S_BENEF1",
+      "section_titre": "Personne morale - Bénéficiaire effectif 1",
+      "question": "Exercez-vous ou avez-vous exercé au cours de l'année écoulée des fonctions politiques, juridictionnelles ou administratives pour le compte d'un État ou d'une institution publique internationale \ncréée par traité ?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Oui",
+        "Non"
+      ]
+    },
+    {
+      "qid": "854857171",
+      "ordre": 188,
+      "section_cle": "S_BENEF1",
+      "section_titre": "Personne morale - Bénéficiaire effectif 1",
+      "question": "Si oui, quelle fonction",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "1388958396",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "1089257061",
+      "ordre": 189,
+      "section_cle": "S_BENEF1",
+      "section_titre": "Personne morale - Bénéficiaire effectif 1",
+      "question": "Si oui, quel pays?",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "1388958396",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "2021529656",
+      "ordre": 190,
+      "section_cle": "S_BENEF1",
+      "section_titre": "Personne morale - Bénéficiaire effectif 1",
+      "question": "L'un des membres de votre famille ou l'un de vos proches collaborateurs exerce-t-il ou a-t-il exercé au cours de l'année écoulée des fonctions politiques, juridictionnelles ou administratives pour le \ncompte d'un État ou d'une institution publique internationale créée par un traité ?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Oui",
+        "Non"
+      ]
+    },
+    {
+      "qid": "1906459038",
+      "ordre": 191,
+      "section_cle": "S_BENEF1",
+      "section_titre": "Personne morale - Bénéficiaire effectif 1",
+      "question": "Si oui, Prénom",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "2021529656",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "1919869840",
+      "ordre": 192,
+      "section_cle": "S_BENEF1",
+      "section_titre": "Personne morale - Bénéficiaire effectif 1",
+      "question": "Si oui, Nom",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "2021529656",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "1405709180",
+      "ordre": 193,
+      "section_cle": "S_BENEF1",
+      "section_titre": "Personne morale - Bénéficiaire effectif 1",
+      "question": "Si oui, quelle fonction",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "2021529656",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "631143014",
+      "ordre": 194,
+      "section_cle": "S_BENEF1",
+      "section_titre": "Personne morale - Bénéficiaire effectif 1",
+      "question": "Si oui, pour quel pays",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "2021529656",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "1234415886",
+      "ordre": 195,
+      "section_cle": "S_BENEF1",
+      "section_titre": "Personne morale - Bénéficiaire effectif 1",
+      "question": "L'entité a t-elle d'autres bénéficiaires effectifs?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Oui",
+        "Non"
+      ]
+    },
+    {
+      "qid": "54667418",
+      "ordre": 196,
+      "section_cle": "S_BENEF2",
+      "section_titre": "Personne morale - Bénéficiaire effectif 2",
+      "question": "Prénom",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1098325820",
+      "ordre": 197,
+      "section_cle": "S_BENEF2",
+      "section_titre": "Personne morale - Bénéficiaire effectif 2",
+      "question": "Nom",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "2015135946",
+      "ordre": 198,
+      "section_cle": "S_BENEF2",
+      "section_titre": "Personne morale - Bénéficiaire effectif 2",
+      "question": "Date de naissance",
+      "type": "date",
+      "requise": true
+    },
+    {
+      "qid": "1546556353",
+      "ordre": 199,
+      "section_cle": "S_BENEF2",
+      "section_titre": "Personne morale - Bénéficiaire effectif 2",
+      "question": "Ville de naissance",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "611693011",
+      "ordre": 200,
+      "section_cle": "S_BENEF2",
+      "section_titre": "Personne morale - Bénéficiaire effectif 2",
+      "question": "Pays de naissance",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "530311853",
+      "ordre": 201,
+      "section_cle": "S_BENEF2",
+      "section_titre": "Personne morale - Bénéficiaire effectif 2",
+      "question": "Numéro et rue de la résidence principale",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "2142156671",
+      "ordre": 202,
+      "section_cle": "S_BENEF2",
+      "section_titre": "Personne morale - Bénéficiaire effectif 2",
+      "question": "Ville de la résidence principale",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1572798464",
+      "ordre": 203,
+      "section_cle": "S_BENEF2",
+      "section_titre": "Personne morale - Bénéficiaire effectif 2",
+      "question": "Pays de la résidence principale",
+      "type": "short_text",
+      "requise": false
+    },
+    {
+      "qid": "517954888",
+      "ordre": 204,
+      "section_cle": "S_BENEF2",
+      "section_titre": "Personne morale - Bénéficiaire effectif 2",
+      "question": "Numéro de téléphone",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "861363525",
+      "ordre": 205,
+      "section_cle": "S_BENEF2",
+      "section_titre": "Personne morale - Bénéficiaire effectif 2",
+      "question": "Adresse mail",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "2022132219",
+      "ordre": 206,
+      "section_cle": "S_BENEF2",
+      "section_titre": "Personne morale - Bénéficiaire effectif 2",
+      "question": "Exercez-vous ou avez-vous exercé au cours de l'année écoulée des fonctions politiques, juridictionnelles ou administratives pour le compte d'un État ou d'une institution publique internationale \ncréée par traité ?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Oui",
+        "Non"
+      ]
+    },
+    {
+      "qid": "1007900824",
+      "ordre": 207,
+      "section_cle": "S_BENEF2",
+      "section_titre": "Personne morale - Bénéficiaire effectif 2",
+      "question": "Si oui, quelle fonction",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "2022132219",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "144649819",
+      "ordre": 208,
+      "section_cle": "S_BENEF2",
+      "section_titre": "Personne morale - Bénéficiaire effectif 2",
+      "question": "Si oui, quel pays?",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "2022132219",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "1151715004",
+      "ordre": 209,
+      "section_cle": "S_BENEF2",
+      "section_titre": "Personne morale - Bénéficiaire effectif 2",
+      "question": "L'un des membres de votre famille ou l'un de vos proches collaborateurs exerce-t-il ou a-t-il exercé au cours de l'année écoulée des fonctions politiques, juridictionnelles ou administratives pour le \ncompte d'un État ou d'une institution publique internationale créée par un traité ?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Oui",
+        "Non"
+      ]
+    },
+    {
+      "qid": "1093411562",
+      "ordre": 210,
+      "section_cle": "S_BENEF2",
+      "section_titre": "Personne morale - Bénéficiaire effectif 2",
+      "question": "Si oui, Prénom",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "1151715004",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "1696081148",
+      "ordre": 211,
+      "section_cle": "S_BENEF2",
+      "section_titre": "Personne morale - Bénéficiaire effectif 2",
+      "question": "Si oui, Nom",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "1151715004",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "704437904",
+      "ordre": 212,
+      "section_cle": "S_BENEF2",
+      "section_titre": "Personne morale - Bénéficiaire effectif 2",
+      "question": "Si oui, quelle fonction",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "1151715004",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "926273686",
+      "ordre": 213,
+      "section_cle": "S_BENEF2",
+      "section_titre": "Personne morale - Bénéficiaire effectif 2",
+      "question": "Si oui, pour quel pays",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "1151715004",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "131141389",
+      "ordre": 214,
+      "section_cle": "S_BENEF2",
+      "section_titre": "Personne morale - Bénéficiaire effectif 2",
+      "question": "L'entité a t-elle d'autres bénéficiaires effectifs?",
+      "type": "radio",
+      "requise": false,
+      "options": [
+        "Oui",
+        "Non"
+      ]
+    },
+    {
+      "qid": "392459629",
+      "ordre": 215,
+      "section_cle": "S_BENEF3",
+      "section_titre": "Personne morale - Bénéficiaire effectif 3",
+      "question": "Prénom",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1997858646",
+      "ordre": 216,
+      "section_cle": "S_BENEF3",
+      "section_titre": "Personne morale - Bénéficiaire effectif 3",
+      "question": "Nom",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "143612172",
+      "ordre": 217,
+      "section_cle": "S_BENEF3",
+      "section_titre": "Personne morale - Bénéficiaire effectif 3",
+      "question": "Date de naissance",
+      "type": "date",
+      "requise": true
+    },
+    {
+      "qid": "53600286",
+      "ordre": 218,
+      "section_cle": "S_BENEF3",
+      "section_titre": "Personne morale - Bénéficiaire effectif 3",
+      "question": "Ville de naissance",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "682077673",
+      "ordre": 219,
+      "section_cle": "S_BENEF3",
+      "section_titre": "Personne morale - Bénéficiaire effectif 3",
+      "question": "Pays de naissance",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1926721156",
+      "ordre": 220,
+      "section_cle": "S_BENEF3",
+      "section_titre": "Personne morale - Bénéficiaire effectif 3",
+      "question": "Numéro et rue de la résidence principale",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1837474108",
+      "ordre": 221,
+      "section_cle": "S_BENEF3",
+      "section_titre": "Personne morale - Bénéficiaire effectif 3",
+      "question": "Ville de la résidence principale",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1259469105",
+      "ordre": 222,
+      "section_cle": "S_BENEF3",
+      "section_titre": "Personne morale - Bénéficiaire effectif 3",
+      "question": "Pays de la résidence principale",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "548087661",
+      "ordre": 223,
+      "section_cle": "S_BENEF3",
+      "section_titre": "Personne morale - Bénéficiaire effectif 3",
+      "question": "Numéro de téléphone",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1247808087",
+      "ordre": 224,
+      "section_cle": "S_BENEF3",
+      "section_titre": "Personne morale - Bénéficiaire effectif 3",
+      "question": "Adresse mail",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "594493863",
+      "ordre": 225,
+      "section_cle": "S_BENEF3",
+      "section_titre": "Personne morale - Bénéficiaire effectif 3",
+      "question": "Exercez-vous ou avez-vous exercé au cours de l'année écoulée des fonctions politiques, juridictionnelles ou administratives pour le compte d'un État ou d'une institution publique internationale \ncréée par traité ?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Oui",
+        "Non"
+      ]
+    },
+    {
+      "qid": "1914685446",
+      "ordre": 226,
+      "section_cle": "S_BENEF3",
+      "section_titre": "Personne morale - Bénéficiaire effectif 3",
+      "question": "Si oui, quelle fonction",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "594493863",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "1356375422",
+      "ordre": 227,
+      "section_cle": "S_BENEF3",
+      "section_titre": "Personne morale - Bénéficiaire effectif 3",
+      "question": "Si oui, quel pays?",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "594493863",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "857562714",
+      "ordre": 228,
+      "section_cle": "S_BENEF3",
+      "section_titre": "Personne morale - Bénéficiaire effectif 3",
+      "question": "L'un des membres de votre famille ou l'un de vos proches collaborateurs exerce-t-il ou a-t-il exercé au cours de l'année écoulée des fonctions politiques, juridictionnelles ou administratives pour le \ncompte d'un État ou d'une institution publique internationale créée par un traité ?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Oui",
+        "Non"
+      ]
+    },
+    {
+      "qid": "2030528523",
+      "ordre": 229,
+      "section_cle": "S_BENEF3",
+      "section_titre": "Personne morale - Bénéficiaire effectif 3",
+      "question": "Si oui, Prénom",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "857562714",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "1259674592",
+      "ordre": 230,
+      "section_cle": "S_BENEF3",
+      "section_titre": "Personne morale - Bénéficiaire effectif 3",
+      "question": "Si oui, Nom",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "857562714",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "1473566183",
+      "ordre": 231,
+      "section_cle": "S_BENEF3",
+      "section_titre": "Personne morale - Bénéficiaire effectif 3",
+      "question": "Si oui, quelle fonction",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "857562714",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "578876438",
+      "ordre": 232,
+      "section_cle": "S_BENEF3",
+      "section_titre": "Personne morale - Bénéficiaire effectif 3",
+      "question": "Si oui, pour quel pays",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "857562714",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "1566543364",
+      "ordre": 233,
+      "section_cle": "S_BENEF3",
+      "section_titre": "Personne morale - Bénéficiaire effectif 3",
+      "question": "L'entité a t-elle d'autres bénéficiaires effectifs?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Oui",
+        "Non"
+      ]
+    },
+    {
+      "qid": "1771389023",
+      "ordre": 234,
+      "section_cle": "S_BENEF4",
+      "section_titre": "Personne morale - Bénéficiaire effectif 4",
+      "question": "Prénom",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "812163750",
+      "ordre": 235,
+      "section_cle": "S_BENEF4",
+      "section_titre": "Personne morale - Bénéficiaire effectif 4",
+      "question": "Nom",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "836165784",
+      "ordre": 236,
+      "section_cle": "S_BENEF4",
+      "section_titre": "Personne morale - Bénéficiaire effectif 4",
+      "question": "Date de naissance",
+      "type": "date",
+      "requise": true
+    },
+    {
+      "qid": "2046971178",
+      "ordre": 237,
+      "section_cle": "S_BENEF4",
+      "section_titre": "Personne morale - Bénéficiaire effectif 4",
+      "question": "Ville de naissance",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "518553971",
+      "ordre": 238,
+      "section_cle": "S_BENEF4",
+      "section_titre": "Personne morale - Bénéficiaire effectif 4",
+      "question": "Pays de naissance",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "226377828",
+      "ordre": 239,
+      "section_cle": "S_BENEF4",
+      "section_titre": "Personne morale - Bénéficiaire effectif 4",
+      "question": "Numéro et rue de la résidence principale",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "39858019",
+      "ordre": 240,
+      "section_cle": "S_BENEF4",
+      "section_titre": "Personne morale - Bénéficiaire effectif 4",
+      "question": "Ville de la résidence principale",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1725546360",
+      "ordre": 241,
+      "section_cle": "S_BENEF4",
+      "section_titre": "Personne morale - Bénéficiaire effectif 4",
+      "question": "Pays de la résidence principale",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "208807992",
+      "ordre": 242,
+      "section_cle": "S_BENEF4",
+      "section_titre": "Personne morale - Bénéficiaire effectif 4",
+      "question": "Numéro de téléphone",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "285531265",
+      "ordre": 243,
+      "section_cle": "S_BENEF4",
+      "section_titre": "Personne morale - Bénéficiaire effectif 4",
+      "question": "Adresse mail",
+      "type": "short_text",
+      "requise": true
+    },
+    {
+      "qid": "1361806416",
+      "ordre": 244,
+      "section_cle": "S_BENEF4",
+      "section_titre": "Personne morale - Bénéficiaire effectif 4",
+      "question": "Exercez-vous ou avez-vous exercé au cours de l'année écoulée des fonctions politiques, juridictionnelles ou administratives pour le compte d'un État ou d'une institution publique internationale \ncréée par traité ?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Oui",
+        "Non"
+      ]
+    },
+    {
+      "qid": "1390577035",
+      "ordre": 245,
+      "section_cle": "S_BENEF4",
+      "section_titre": "Personne morale - Bénéficiaire effectif 4",
+      "question": "Si oui, quelle fonction",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "1361806416",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "164402879",
+      "ordre": 246,
+      "section_cle": "S_BENEF4",
+      "section_titre": "Personne morale - Bénéficiaire effectif 4",
+      "question": "Si oui, quel pays?",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "1361806416",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "12120154",
+      "ordre": 247,
+      "section_cle": "S_BENEF4",
+      "section_titre": "Personne morale - Bénéficiaire effectif 4",
+      "question": "L'un des membres de votre famille ou l'un de vos proches collaborateurs exerce-t-il ou a-t-il exercé au cours de l'année écoulée des fonctions politiques, juridictionnelles ou administratives pour le \ncompte d'un État ou d'une institution publique internationale créée par un traité ?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Oui",
+        "Non"
+      ]
+    },
+    {
+      "qid": "266804918",
+      "ordre": 248,
+      "section_cle": "S_BENEF4",
+      "section_titre": "Personne morale - Bénéficiaire effectif 4",
+      "question": "Si oui, Prénom",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "12120154",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "364244228",
+      "ordre": 249,
+      "section_cle": "S_BENEF4",
+      "section_titre": "Personne morale - Bénéficiaire effectif 4",
+      "question": "Si oui, Nom",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "12120154",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "1696117810",
+      "ordre": 250,
+      "section_cle": "S_BENEF4",
+      "section_titre": "Personne morale - Bénéficiaire effectif 4",
+      "question": "Si oui, quelle fonction",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "12120154",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "1513965620",
+      "ordre": 251,
+      "section_cle": "S_BENEF4",
+      "section_titre": "Personne morale - Bénéficiaire effectif 4",
+      "question": "Si oui, pour quel pays",
+      "type": "short_text",
+      "requise": false,
+      "condition": {
+        "depend_de": "12120154",
+        "affichee_si": "Oui"
+      }
+    },
+    {
+      "qid": "475812409",
+      "ordre": 252,
+      "section_cle": "S_KNOW",
+      "section_titre": "Connaissance des fonds fermés",
+      "question": "Comprenez-vous que l'investissement dans un fonds fermé comporte un risque de perte en capital, pouvant potentiellement aboutir à la perte totale de votre investissement initial ?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Oui",
+        "Non"
+      ]
+    },
+    {
+      "qid": "1741662817",
+      "ordre": 253,
+      "section_cle": "S_KNOW",
+      "section_titre": "Connaissance des fonds fermés",
+      "question": "En investissant dans un fonds non coté, mon investissement est-il liquide et me sera-t-il remboursé immédiatement ?",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Oui",
+        "Non"
+      ]
+    },
+    {
+      "qid": "1642577556",
+      "ordre": 254,
+      "section_cle": "S_KNOW",
+      "section_titre": "Connaissance des fonds fermés",
+      "question": "Un fonds non coté aura chaque année des performances financières identiques.",
+      "type": "radio",
+      "requise": true,
+      "options": [
+        "Vrai",
+        "Faux"
+      ]
+    },
+    {
+      "qid": "183406263",
+      "ordre": 255,
+      "section_cle": "S_CERT",
+      "section_titre": "Certification de validité des informations",
+      "question": "Je confirme que les informations ci-dessus sont exactes et déclare sur l'honneur qu'elles sont conformes à ma situation (ou à celle de l'entité que je représente), notamment en ce qui concerne la nationalité et la ou les résidences fiscales.\n\nJe certifie qu'il n'existe aucune autre résidence fiscale que celle(s) déclarée(s) dans le présent document. Je reconnais avoir été informé que la collecte de ces informations est obligatoire.\n\nJe déclare avoir été pleinement informé que les entreprises d'investissement sont tenues de fournir des informations sur les résidents fiscaux des pays signataires de la norme de l'OCDE en matière d'échange d'informations aux administrations fiscales de l'OCDE via l'administration fiscale française.\n\nJe déclare assumer l'entière responsabilité des réponses fournies.\n\nJe m'engage à informer immédiatement le gestionnaire du fonds de tout changement susceptible d'avoir une incidence sur les informations fournies dans le présent document.",
+      "type": "checkbox",
+      "requise": true,
+      "options": [
+        "Confirmer"
+      ]
+    }
+  ]
+}
