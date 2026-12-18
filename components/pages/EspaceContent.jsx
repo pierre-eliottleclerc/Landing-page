@@ -98,6 +98,10 @@ export default function EspaceContent({ lang }) {
   const [groups, setGroups] = useState([])         // [{ title, racine, sections }]
   // Archive en cours de constitution : { key, fait, total }, ou null.
   const [zip, setZip] = useState(null)
+  // Fiche KYC la plus récente de l'investisseur, ou null s'il n'en a pas.
+  const [kyc, setKyc] = useState(null)
+  // Vrai quand l'investisseur veut redéposer une fiche alors qu'il en a déjà une.
+  const [kycEdition, setKycEdition] = useState(false)
   // Navigation interne à l'espace : 'accueil' | 'investisseur' | 'fonds'.
   // Pas de route dédiée — l'espace n'est pas indexé et l'état n'a pas vocation
   // à être partagé par URL.
@@ -161,6 +165,16 @@ export default function EspaceContent({ lang }) {
       }
 
       setGroups(next)
+
+      // Fiche KYC : lecture séparée et tolérante. Tant que la table n'existe
+      // pas côté Supabase, l'espace doit continuer de montrer les documents.
+      const { data: fiche, error: kycErr } = await supabase
+        .from('kyc_submissions')
+        .select('submitted_at, investor_type, answers, labels')
+        .order('submitted_at', { ascending: false })
+        .limit(1)
+        .maybeSingle()
+      setKyc(kycErr ? null : (fiche ?? null))
     } catch (err) {
       setError(err.message ?? String(err))
     } finally {
@@ -176,6 +190,37 @@ export default function EspaceContent({ lang }) {
   useEffect(() => {
     if (userEmail) load(userEmail)
   }, [userEmail, load])
+
+  // Réception des réponses du formulaire KYC, affiché dans un cadre de même
+  // origine. C'est l'espace — et non le formulaire — qui écrit dans Supabase :
+  // la ligne porte l'adresse de la session, jamais une adresse saisie.
+  useEffect(() => {
+    const onMessage = async (e) => {
+      if (e.origin !== window.location.origin) return
+      if (!e.data || e.data.type !== 'kyc-submit') return
+
+      const repondre = (msg) => e.source?.postMessage(msg, window.location.origin)
+      if (!supabase || !userEmail) {
+        repondre({ type: 'kyc-result', ok: false, error: t('Votre session a expiré. Reconnectez-vous puis réessayez.') })
+        return
+      }
+
+      const { error: e2 } = await supabase.from('kyc_submissions').insert({
+        email: userEmail,
+        investor_type: e.data.investor_type ?? null,
+        answers: e.data.answers ?? {},
+        labels: e.data.labels ?? {},
+      })
+
+      if (e2) { repondre({ type: 'kyc-result', ok: false, error: e2.message }); return }
+
+      repondre({ type: 'kyc-result', ok: true })
+      setKycEdition(false)
+      load(userEmail)
+    }
+    window.addEventListener('message', onMessage)
+    return () => window.removeEventListener('message', onMessage)
+  }, [userEmail, load, t])
 
   // --- Actions ---
   // Connexion par email + mot de passe. Aucun email n'est envoyé, ni à la
@@ -336,7 +381,28 @@ export default function EspaceContent({ lang }) {
     setPwChanged(false)
     setEnAttente(false)
     setVue('accueil')
+    setKyc(null)
+    setKycEdition(false)
   }
+
+  // Réponses KYC regroupées par section, pour l'affichage. Les libellés sont
+  // de la forme « Section — Question » : on les scinde pour retrouver la
+  // structure du formulaire sans la dupliquer ici.
+  const kycSections = useMemo(() => {
+    if (!kyc?.answers) return []
+    const parSection = new Map()
+    for (const [qid, valeur] of Object.entries(kyc.answers)) {
+      const complet = kyc.labels?.[qid] ?? qid
+      const sep = complet.indexOf(' — ')
+      const section = sep > 0 ? complet.slice(0, sep) : ''
+      const question = sep > 0 ? complet.slice(sep + 3) : complet
+      const texte = Array.isArray(valeur) ? valeur.join(', ') : String(valeur ?? '')
+      if (!texte) continue  // question non posée dans ce parcours : on l'omet
+      if (!parSection.has(section)) parSection.set(section, [])
+      parSection.get(section).push({ qid, question, texte })
+    }
+    return [...parSection.entries()].map(([titre, lignes]) => ({ titre, lignes }))
+  }, [kyc])
 
   // --- Rendu ---
   // Nombre total de documents accessibles, affiché sur la tuile des fonds.
@@ -457,7 +523,9 @@ export default function EspaceContent({ lang }) {
               <span className="eyebrow">{t('Votre dossier')}</span>
               <h4>{t('Informations investisseur')}</h4>
               <p>{t('Vos informations personnelles et votre dossier de conformité.')}</p>
-              <span className="lp-tuile-etat">{t('Bientôt disponible')}</span>
+              <span className={`lp-tuile-etat${kyc ? ' fait' : ''}`}>
+                {loading ? t('Chargement…') : kyc ? t('Complété') : t('À compléter')}
+              </span>
             </button>
 
             <button className="lp-tuile" type="button" onClick={() => setVue('fonds')}>
@@ -482,12 +550,59 @@ export default function EspaceContent({ lang }) {
             <button className="lp-retour" type="button" onClick={() => setVue('accueil')}>
               {t('← Retour')}
             </button>
-            <div className="lp-panel">
-              <h3>{t('Informations investisseur')}</h3>
-              <p className="note">
-                {t('Cet espace accueillera prochainement votre dossier de conformité : pièces d’identité, justificatifs et informations KYC.')}
-              </p>
-            </div>
+            {kyc && !kycEdition ? (
+              <>
+                <div className="lp-group">
+                  <div className="lp-group-head">
+                    <h4>{t('Dossier de conformité')}</h4>
+                    <span className="lp-badge">{t('Complété')}</span>
+                  </div>
+                  <p className="note" style={{ marginBottom: 26 }}>
+                    {t('Transmis le')}{' '}
+                    {new Date(kyc.submitted_at).toLocaleDateString(locale, {
+                      day: 'numeric', month: 'long', year: 'numeric',
+                    })}
+                    {kyc.investor_type ? ` · ${kyc.investor_type}` : ''}
+                  </p>
+
+                  {kycSections.map((sec) => (
+                    <div className="lp-sub" key={sec.titre}>
+                      {sec.titre && <h5>{sec.titre}</h5>}
+                      <dl className="lp-fiche">
+                        {sec.lignes.map((l) => (
+                          <div key={l.qid}>
+                            <dt>{l.question}</dt>
+                            <dd>{l.texte}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    </div>
+                  ))}
+                </div>
+
+                <button className="lp-dl" type="button" onClick={() => setKycEdition(true)}>
+                  {t('Mettre à jour mes informations')}
+                </button>
+              </>
+            ) : (
+              <>
+                {kyc && (
+                  <p className="note" style={{ marginBottom: 16 }}>
+                    {t('Vos informations actuelles restent affichées tant que ce nouveau formulaire n’est pas envoyé.')}{' '}
+                    <button className="lp-link" type="button" onClick={() => setKycEdition(false)}>
+                      {t('Annuler')}
+                    </button>
+                  </p>
+                )}
+                {/* Document autonome, isolé dans un cadre de même origine : il
+                    n'a accès ni à la session ni au reste de la page. */}
+                <iframe
+                  className="lp-kyc"
+                  src="/kyc/form.html"
+                  title={t('Formulaire de conformité')}
+                />
+              </>
+            )}
           </>
         )}
 
