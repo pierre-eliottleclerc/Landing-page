@@ -58,6 +58,7 @@ export const DICT = {
   "documents":"documents",
   "← Retour":"← Back",
   "Cet espace accueillera prochainement votre dossier de conformité : pièces d’identité, justificatifs et informations KYC.":"This area will soon host your compliance file: identity documents, supporting evidence and KYC information.",
+  "Votre dossier n'a pas pu être enregistré. Réessayez, et contactez-nous si le problème persiste.":"Your file could not be saved. Please try again, and contact us if the problem persists.",
   "Tout télécharger":"Download all",
   "Préparation…":"Preparing…",
   "Ce dossier est trop volumineux pour être téléchargé en une archive. Ouvrez les documents un par un.":"This folder is too large to download as a single archive. Please open the documents individually.",

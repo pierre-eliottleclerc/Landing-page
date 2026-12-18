@@ -293,17 +293,30 @@ export default function EspaceContent({ lang }) {
         return
       }
 
-      // Dépôt par fonction : l'insertion de la fiche et la suppression du
-      // brouillon se font dans une seule transaction. Un insert direct laisserait
-      // le brouillon en place en cas d'échec ensuite, donc les mêmes données KYC
-      // en double. L'adresse et l'horodatage sont posés par la base.
+      // Dépôt par fonction : insertion de la fiche et suppression du brouillon
+      // dans une seule transaction. Le navigateur n'envoie que les réponses et
+      // un numéro de version — les libellés, le type d'investisseur, l'adresse
+      // et l'horodatage sont produits par la base à partir de kyc_forms, pour
+      // qu'aucun d'eux ne puisse être forgé depuis la page.
       const { error: e2 } = await supabase.rpc('submit_kyc', {
-        p_investor_type: e.data.investor_type ?? null,
+        p_form_version: e.data.form_version,
         p_answers: e.data.answers ?? {},
-        p_labels: e.data.labels ?? {},
       })
 
-      if (e2) { repondre({ type: 'kyc-result', ok: false, error: e2.message }); return }
+      if (e2) {
+        // Les refus de validation de la base commencent par « kyc: » et portent
+        // le qid fautif ; le formulaire s'en sert pour y ramener l'investisseur.
+        // Les autres erreurs restent techniques et ne lui apprendraient rien.
+        const brut = e2.message || ''
+        repondre({
+          type: 'kyc-result',
+          ok: false,
+          error: brut.startsWith('kyc:')
+            ? brut
+            : t("Votre dossier n'a pas pu être enregistré. Réessayez, et contactez-nous si le problème persiste."),
+        })
+        return
+      }
 
       repondre({ type: 'kyc-result', ok: true })
       setKycEdition(false)

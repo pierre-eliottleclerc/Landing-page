@@ -26,6 +26,9 @@
   }
   *,*::before,*::after { box-sizing: border-box; }
 
+  /* Question refusée par la base, signalée au retour. */
+  .question.en-defaut { border-left:2px solid var(--error); padding-left:14px; }
+
   /* Intégré dans l'espace investisseurs : le cadre épouse la hauteur du
      contenu. Toute hauteur minimale l'empêcherait de se réduire sur les
      sections courtes, et le fond doit rester celui de la page hôte. */
@@ -363,7 +366,7 @@
         "id": "628785626",
         "label": "Si oui, quelle fonction",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -375,7 +378,7 @@
         "id": "956551878",
         "label": "Si oui, quel pays?",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -397,7 +400,7 @@
         "id": "383164468",
         "label": "Si oui, Prénom",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -409,7 +412,7 @@
         "id": "1265827457",
         "label": "Si oui, Nom",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -421,7 +424,7 @@
         "id": "329675735",
         "label": "Si oui, quelle fonction",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -433,7 +436,7 @@
         "id": "1759597184",
         "label": "Si oui, pour quel pays",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -955,7 +958,7 @@
         "id": "2004753355",
         "label": "Si oui, quelle fonction",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -967,7 +970,7 @@
         "id": "1116244720",
         "label": "Si oui, quel pays?",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -989,7 +992,7 @@
         "id": "378814026",
         "label": "Si oui, Prénom",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -1001,7 +1004,7 @@
         "id": "40001079",
         "label": "Si oui, Nom",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -1013,7 +1016,7 @@
         "id": "2112116697",
         "label": "Si oui, quelle fonction",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -1025,7 +1028,7 @@
         "id": "1570950460",
         "label": "Si oui, pour quel pays",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -1523,7 +1526,7 @@
         "id": "665314614",
         "label": "Si oui, quelle fonction",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -1535,7 +1538,7 @@
         "id": "584920650",
         "label": "Si oui, quel pays?",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -1557,7 +1560,7 @@
         "id": "387030809",
         "label": "Si oui, Prénom",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -1569,7 +1572,7 @@
         "id": "1225336690",
         "label": "Si oui, Nom",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -1581,7 +1584,7 @@
         "id": "697144904",
         "label": "Si oui, quelle fonction",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -1593,7 +1596,7 @@
         "id": "1720587728",
         "label": "Si oui, pour quel pays",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -1705,7 +1708,7 @@
         "id": "332144581",
         "label": "Si oui, quelle fonction",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -1717,7 +1720,7 @@
         "id": "274816506",
         "label": "Si oui, quel pays?",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -1739,7 +1742,7 @@
         "id": "828040730",
         "label": "Si oui, Prénom",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -1751,7 +1754,7 @@
         "id": "2037043385",
         "label": "Si oui, Nom",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -1763,7 +1766,7 @@
         "id": "96069716",
         "label": "Si oui, quelle fonction",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -1775,7 +1778,7 @@
         "id": "518860187",
         "label": "Si oui, pour quel pays",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -1884,7 +1887,7 @@
         "id": "1864686620",
         "label": "Si oui, quelle fonction",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -1896,7 +1899,7 @@
         "id": "539877700",
         "label": "Si oui, quel pays?",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -1918,7 +1921,7 @@
         "id": "403710972",
         "label": "Si oui, Prénom",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -1930,7 +1933,7 @@
         "id": "31363292",
         "label": "Si oui, Nom",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -1942,7 +1945,7 @@
         "id": "320665294",
         "label": "Si oui, quelle fonction",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -1954,7 +1957,7 @@
         "id": "889614247",
         "label": "Si oui, pour quel pays",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -2211,7 +2214,7 @@
         "id": "854857171",
         "label": "Si oui, quelle fonction",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -2223,7 +2226,7 @@
         "id": "1089257061",
         "label": "Si oui, quel pays?",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -2245,7 +2248,7 @@
         "id": "1906459038",
         "label": "Si oui, Prénom",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -2257,7 +2260,7 @@
         "id": "1919869840",
         "label": "Si oui, Nom",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -2269,7 +2272,7 @@
         "id": "1405709180",
         "label": "Si oui, quelle fonction",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -2281,7 +2284,7 @@
         "id": "631143014",
         "label": "Si oui, pour quel pays",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -2387,7 +2390,7 @@
         "id": "1007900824",
         "label": "Si oui, quelle fonction",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -2399,7 +2402,7 @@
         "id": "144649819",
         "label": "Si oui, quel pays?",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -2421,7 +2424,7 @@
         "id": "1093411562",
         "label": "Si oui, Prénom",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -2433,7 +2436,7 @@
         "id": "1696081148",
         "label": "Si oui, Nom",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -2445,7 +2448,7 @@
         "id": "704437904",
         "label": "Si oui, quelle fonction",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -2457,7 +2460,7 @@
         "id": "926273686",
         "label": "Si oui, pour quel pays",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -2563,7 +2566,7 @@
         "id": "1914685446",
         "label": "Si oui, quelle fonction",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -2575,7 +2578,7 @@
         "id": "1356375422",
         "label": "Si oui, quel pays?",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -2597,7 +2600,7 @@
         "id": "2030528523",
         "label": "Si oui, Prénom",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -2609,7 +2612,7 @@
         "id": "1259674592",
         "label": "Si oui, Nom",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -2621,7 +2624,7 @@
         "id": "1473566183",
         "label": "Si oui, quelle fonction",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -2633,7 +2636,7 @@
         "id": "578876438",
         "label": "Si oui, pour quel pays",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -2736,7 +2739,7 @@
         "id": "1390577035",
         "label": "Si oui, quelle fonction",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -2748,7 +2751,7 @@
         "id": "164402879",
         "label": "Si oui, quel pays?",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -2770,7 +2773,7 @@
         "id": "266804918",
         "label": "Si oui, Prénom",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -2782,7 +2785,7 @@
         "id": "364244228",
         "label": "Si oui, Nom",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -2794,7 +2797,7 @@
         "id": "1696117810",
         "label": "Si oui, quelle fonction",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -2806,7 +2809,7 @@
         "id": "1513965620",
         "label": "Si oui, pour quel pays",
         "type": "short_text",
-        "required": false,
+        "required": true,
         "cond": {
           "show_when": [
             "Oui"
@@ -2879,6 +2882,10 @@
   }
 ];
 
+
+  // Doit correspondre à la version chargée dans kyc_forms. Une divergence ferait
+  // refuser des dossiers que ce formulaire laisse pourtant passer.
+  const FORM_VERSION = 1;
 
   // === STATE ===
   const state = {
@@ -3004,9 +3011,13 @@
     }
   }
 
+  // Les questions masquées par une condition restent dans le document : sans ce
+  // filtre, une question jamais posée produirait une réponse vide, que la base
+  // refuse désormais comme « réponse à une question non posée ».
   function getCurrentAnswers() {
     const ans = {};
     host.querySelectorAll('[data-qid]').forEach(el => {
+      if (el.closest('.question.hidden')) return;
       const qid = el.dataset.qid;
       if (el.tagName === 'INPUT' && el.type === 'radio') {
         if (el.checked) ans[qid] = el.value;
@@ -3019,6 +3030,15 @@
     });
     return ans;
   }
+
+  host.addEventListener('input', (e) => {
+    const bloc = e.target.closest && e.target.closest('.question.en-defaut');
+    if (bloc) bloc.classList.remove('en-defaut');
+  });
+  host.addEventListener('change', (e) => {
+    const bloc = e.target.closest && e.target.closest('.question.en-defaut');
+    if (bloc) bloc.classList.remove('en-defaut');
+  });
 
   function updateConditionals() {
     const cur = getCurrentAnswers();
@@ -3063,7 +3083,37 @@
 
   function commitCurrent() {
     const cur = getCurrentAnswers();
+    // Une question répondue puis masquée — le parent repassé de « Oui » à
+    // « Non » — doit perdre sa réponse, sinon elle partirait au dépôt et serait
+    // refusée.
+    const sec = state.sectionMap[state.currentKey];
+    for (const q of (sec?.questions || [])) {
+      if (q.cond && cur[q.id] === undefined) delete state.answers[q.id];
+    }
     Object.assign(state.answers, cur);
+  }
+
+  /**
+   * Réponses effectivement posées, selon la même règle que le serveur : les
+   * sections réellement parcourues, et parmi elles les questions dont la
+   * condition est satisfaite.
+   *
+   * Indispensable : si l'investisseur revient en arrière et change de parcours,
+   * state.answers conserve les réponses de la branche abandonnée.
+   */
+  function reponsesPosees() {
+    const parcours = [...state.history, state.currentKey];
+    const retenues = {};
+    for (const cle of parcours) {
+      const s = state.sectionMap[cle];
+      if (!s) continue;
+      for (const q of (s.questions || [])) {
+        if (q.cond && !q.cond.show_when.includes(state.answers[q.cond.parent])) continue;
+        if (state.answers[q.id] === undefined) continue;
+        retenues[q.id] = state.answers[q.id];
+      }
+    }
+    return retenues;
   }
 
   function determineNextKey() {
@@ -3101,29 +3151,6 @@
     envoyerBrouillon();
   });
 
-  function buildLabelMap() {
-    // Each column header = "Section title — Question label".
-    // Section titles are unique; within a section, duplicate labels are
-    // suffixed with (2), (3), … so every qid maps to a unique header.
-    const m = {};
-    for (const sec of FORM_SECTIONS) {
-      const secName = sec.title || sec.key;
-      const seen = {};
-      for (const q of sec.questions) {
-        const base = q.label || q.id;
-        let label;
-        if (seen[base] !== undefined) {
-          seen[base]++;
-          label = base + " (" + seen[base] + ")";
-        } else {
-          seen[base] = 1;
-          label = base;
-        }
-        m[q.id] = secName ? (secName + " — " + label) : label;
-      }
-    }
-    return m;
-  }
 
   // Le formulaire ne parle jamais à Supabase et ne détient aucun jeton : il
   // transmet ses réponses à l'espace investisseurs qui l'héberge, lequel écrit
@@ -3133,12 +3160,13 @@
     // Un brouillon différé ne doit pas partir après le dépôt : la fonction
     // submit_kyc() supprime le brouillon, un envoi tardif le recréerait.
     clearTimeout(minuterie);
+    // La base produit les libellés, le type d'investisseur, l'adresse et
+    // l'horodatage à partir de kyc_forms : le navigateur n'envoie plus que les
+    // réponses, qui ne valent que par elles-mêmes.
     const payload = {
       type: 'kyc-submit',
-      submitted_at: new Date().toISOString(),
-      answers: state.answers,
-      labels: buildLabelMap(),
-      investor_type: state.answers['1407241232'] || null,
+      form_version: FORM_VERSION,
+      answers: reponsesPosees(),
     };
 
     if (window.parent === window) {
@@ -3161,10 +3189,44 @@
         btnNext.textContent = 'Envoyer';
         errBox.textContent = e.data.error || "Erreur lors de l'envoi. Veuillez réessayer plus tard.";
         errBox.classList.remove('hidden');
+        ramenerALaQuestion(e.data.error);
       }
     };
     window.addEventListener('message', onReply);
     window.parent.postMessage(payload, window.location.origin);
+  }
+
+  /**
+   * Les refus de la base portent le qid fautif entre parenthèses. Plutôt que
+   * de laisser l'investisseur chercher dans vingt-huit sections, on le ramène
+   * à la question et on la signale.
+   */
+  function ramenerALaQuestion(message) {
+    const trouve = /\((\d+)\)/.exec(message || '');
+    if (!trouve) return;
+    const qid = trouve[1];
+    const section = FORM_SECTIONS.find(s => (s.questions || []).some(q => q.id === qid));
+    if (!section) return;
+
+    if (section.key !== state.currentKey) {
+      commitCurrent();
+      // La section visée a forcément été parcourue : on remonte la pile
+      // jusqu'à elle plutôt que d'inventer un chemin.
+      const rang = state.history.indexOf(section.key);
+      if (rang >= 0) state.history = state.history.slice(0, rang);
+      state.currentKey = section.key;
+      renderSection(section.key);
+      errBox.textContent = message;
+      errBox.classList.remove('hidden');
+    }
+
+    const champ = host.querySelector('[data-qid="' + qid + '"]');
+    const bloc = champ && champ.closest('.question');
+    if (bloc) {
+      bloc.classList.add('en-defaut');
+      bloc.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (typeof champ.focus === 'function') champ.focus({ preventScroll: true });
+    }
   }
 
   function showDone(sent) {
