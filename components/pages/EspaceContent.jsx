@@ -95,9 +95,9 @@ export default function EspaceContent({ lang }) {
   // Vrai quand la table `funds` ne renvoie aucune ligne : le compte existe mais
   // ses droits n'ont pas encore été ouverts dans Supabase.
   const [enAttente, setEnAttente] = useState(false)
-  // Vrai quand la session en cours a été ouverte par un lien et non par un mot
-  // de passe : on propose alors d'en définir un, pour ne plus dépendre de l'email.
-  const [groups, setGroups] = useState([])         // [{ title, prefix, files }]
+  const [groups, setGroups] = useState([])         // [{ title, racine, sections }]
+  // Archive en cours de constitution : { key, fait, total }, ou null.
+  const [zip, setZip] = useState(null)
 
   // --- Session ---
   useEffect(() => {
@@ -137,16 +137,21 @@ export default function EspaceContent({ lang }) {
       for (const fund of funds ?? []) {
         // Parcours récursif : les documents d'un fonds peuvent être à sa racine
         // comme dans des sous-dossiers (Parts A, Parts B…).
-        const sections = await parcourir(`fonds/${fund.code}`, t('Documents communs'))
-        if (sections.length) next.push({ key: fund.code, title: fund.name, sections })
+        const racine = `fonds/${fund.code}`
+        const sections = await parcourir(racine, t('Documents communs'))
+        // `racine` sert au téléchargement groupé : elle permet de reconstituer
+        // l'arborescence des sous-dossiers à l'intérieur de l'archive.
+        if (sections.length) next.push({ key: fund.code, title: fund.name, racine, sections })
       }
 
       // Documents nominatifs — indépendants des fonds.
-      const perso = await parcourir(`investisseurs/${userEmail}`, null)
+      const racinePerso = `investisseurs/${userEmail}`
+      const perso = await parcourir(racinePerso, null)
       if (perso.length) {
         next.push({
           key: 'perso',
           title: t('Vos documents personnels'),
+          racine: racinePerso,
           sections: perso,
         })
       }
@@ -227,6 +232,94 @@ export default function EspaceContent({ lang }) {
       .createSignedUrl(`${prefix}/${name}`, SIGNED_URL_TTL)
     if (e) { setError(t("Ce document n'est pas accessible avec votre compte.")); return }
     window.open(data.signedUrl, '_blank', 'noopener,noreferrer')
+  }
+
+  /**
+   * Téléchargement groupé d'un fonds, sous forme d'archive ZIP.
+   *
+   * Tout se passe dans le navigateur : chaque fichier est signé puis récupéré
+   * avec la session de l'investisseur, exactement comme un téléchargement
+   * unitaire. Aucune clé privilégiée n'intervient, et la RLS reste seule juge —
+   * un fichier auquel la session n'a pas droit n'est tout simplement pas signé.
+   *
+   * JSZip n'est chargé qu'au clic : les visiteurs qui n'utilisent pas ce bouton
+   * ne téléchargent jamais la bibliothèque.
+   */
+  const telechargerTout = async (g) => {
+    setError(null)
+
+    const fichiers = g.sections.flatMap((s) =>
+      s.files.map((f) => ({
+        chemin: `${s.prefix}/${f.name}`,
+        // Chemin dans l'archive, relatif à la racine du fonds : les sous-dossiers
+        // (Parts A, Parts B…) sont ainsi conservés.
+        dansZip: s.prefix === g.racine
+          ? f.name
+          : `${s.prefix.slice(g.racine.length + 1)}/${f.name}`,
+      }))
+    )
+    if (!fichiers.length) return
+
+    // Garde-fou : l'archive est construite en mémoire. Au-delà de cette taille,
+    // l'onglet risque de saturer — mieux vaut le dire que de le faire planter.
+    const octets = g.sections.reduce(
+      (n, s) => n + s.files.reduce((m, f) => m + (f.metadata?.size ?? 0), 0), 0
+    )
+    if (octets > 1.5e9) {
+      setError(t('Ce dossier est trop volumineux pour être téléchargé en une archive. Ouvrez les documents un par un.'))
+      return
+    }
+
+    setZip({ key: g.key, fait: 0, total: fichiers.length })
+
+    try {
+      const { default: JSZip } = await import('jszip')
+      const archive = new JSZip()
+      let echecs = 0
+      const LOT = 8
+
+      for (let i = 0; i < fichiers.length; i += LOT) {
+        const lot = fichiers.slice(i, i + LOT)
+        // Signatures demandées juste avant l'usage : leur durée de vie est
+        // courte, les signer toutes d'avance les ferait expirer en route.
+        const { data, error: e } = await supabase.storage
+          .from(DOCUMENTS_BUCKET)
+          .createSignedUrls(lot.map((f) => f.chemin), SIGNED_URL_TTL)
+        if (e) throw e
+
+        await Promise.all((data ?? []).map(async (sig, j) => {
+          if (!sig?.signedUrl) { echecs++; return }
+          try {
+            const r = await fetch(sig.signedUrl)
+            if (!r.ok) { echecs++; return }
+            archive.file(lot[j].dansZip, await r.blob())
+          } catch { echecs++ }
+        }))
+
+        setZip({ key: g.key, fait: Math.min(i + LOT, fichiers.length), total: fichiers.length })
+      }
+
+      if (echecs === fichiers.length) {
+        setError(t("Aucun document n'a pu être téléchargé avec votre compte."))
+        return
+      }
+
+      const blob = await archive.generateAsync({ type: 'blob' })
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = `${g.title.replace(/[^\p{L}\p{N} .-]+/gu, ' ').trim() || 'documents'}.zip`
+      document.body.appendChild(a)
+      a.click()
+      a.remove()
+      URL.revokeObjectURL(url)
+
+      if (echecs) setError(t('Certains documents ont été ignorés : votre compte n’y a pas accès.'))
+    } catch (err) {
+      setError(err.message ?? String(err))
+    } finally {
+      setZip(null)
+    }
   }
 
   const signOut = async () => {
@@ -365,7 +458,20 @@ export default function EspaceContent({ lang }) {
 
         {groups.map((g) => (
           <div className="lp-group" key={g.key}>
-            <h4>{g.title}</h4>
+            <div className="lp-group-head">
+              <h4>{g.title}</h4>
+              {/* Désactivé pendant qu'une autre archive se construit : deux
+                  constitutions simultanées satureraient la mémoire de l'onglet. */}
+              <button
+                className="lp-dl" type="button"
+                onClick={() => telechargerTout(g)}
+                disabled={zip !== null}
+              >
+                {zip?.key === g.key
+                  ? `${t('Préparation…')} ${zip.fait}/${zip.total}`
+                  : t('Tout télécharger')}
+              </button>
+            </div>
             {g.sections.map((s) => (
               <div className="lp-sub" key={s.key}>
                 {/* Pas de sous-titre lorsqu'il n'y a qu'une section sans libellé
