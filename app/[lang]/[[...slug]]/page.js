@@ -15,6 +15,7 @@ import Legal from '@/components/pages/Legal.jsx'
 import Espace from '@/components/pages/Espace.jsx'
 import Inscription from '@/components/pages/Inscription.jsx'
 import MotDePasse from '@/components/pages/MotDePasse.jsx'
+import AdminKyc from '@/components/pages/AdminKyc.jsx'
 
 // Une seule route attrape-tout sert les 11 pages × 2 langues. Le slug est
 // résolu vers une clé de page via le registre, ce qui permet des URL
@@ -24,7 +25,8 @@ export function generateStaticParams() {
   for (const lang of LANGS) {
     for (const p of PAGES) {
       // Slug vide (accueil) → pas de segment, la route optionnelle l'accepte.
-      params.push({ lang, slug: p[lang] ? [p[lang]] : [] })
+      // Découpage sur '/' : une page comme admin/kyc occupe deux segments.
+      params.push({ lang, slug: p[lang] ? p[lang].split('/') : [] })
     }
   }
   return params
@@ -61,6 +63,7 @@ export default async function Page({ params }) {
       case 'espace':          return <Espace {...props} />
       case 'inscription':     return <Inscription {...props} />
       case 'motdepasse':      return <MotDePasse {...props} />
+      case 'adminkyc':        return <AdminKyc {...props} />
       case 'mentions':        return <Legal {...props} page="mentions" />
       case 'confidentialite': return <Legal {...props} page="confidentialite" />
       case 'avertissement':   return <Legal {...props} page="avertissement" />

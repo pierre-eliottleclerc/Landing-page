@@ -536,6 +536,51 @@ footer .brand img.logo{height:24px}
   border:0;background:transparent}
 @media(max-width:700px){.lp-fiche > div{grid-template-columns:1fr;gap:3px}}
 
+/* ---------- Validation KYC (administration) ---------- */
+.adm-filtres{max-width:920px;margin:0 auto 22px;display:flex;gap:8px;flex-wrap:wrap}
+.adm-filtres button{background:none;border:1px solid rgba(31,69,79,.2);border-radius:999px;
+  padding:7px 15px;cursor:pointer;font-family:inherit;font-size:.76rem;color:var(--taupe);
+  transition:border-color .2s,color .2s,background .2s}
+.adm-filtres button:hover{border-color:var(--teal);color:var(--teal)}
+.adm-filtres button.actif{background:var(--teal);border-color:var(--teal);color:#fff}
+
+.adm-liste{list-style:none;max-width:920px;margin:0 auto}
+.adm-liste > li + li{margin-top:8px}
+.adm-liste > li > button{width:100%;display:flex;align-items:center;justify-content:space-between;
+  gap:16px;text-align:left;background:var(--paper);border:1px solid rgba(31,69,79,.14);
+  border-radius:var(--r-sm);padding:14px 18px;cursor:pointer;font-family:inherit;
+  transition:border-color .2s,transform .2s}
+.adm-liste > li > button:hover{border-color:var(--teal);transform:translateX(3px)}
+.adm-liste > li.courant > button{border-color:var(--teal)}
+.adm-mail{font-size:.92rem;color:var(--teal);word-break:break-word}
+.adm-meta{font-size:.78rem;color:var(--taupe);white-space:nowrap}
+.adm-decisions{list-style:none;margin:10px 0 0 18px;font-size:.82rem;color:#4d4d4d}
+.adm-decisions li + li{margin-top:8px}
+
+.adm-statut{font-size:.68rem;letter-spacing:1px;text-transform:uppercase;border-radius:999px;
+  padding:4px 11px;white-space:nowrap}
+.adm-statut.arelire{color:#8a6d1f;background:rgba(138,109,31,.12)}
+.adm-statut.valide{color:#2f6b4f;background:rgba(47,107,79,.12)}
+.adm-statut.a_completer{color:#8a4b1f;background:rgba(138,75,31,.12)}
+.adm-statut.refuse{color:#a23b2b;background:rgba(162,59,43,.12)}
+
+.adm-fiche{max-width:920px;margin:0 auto 34px}
+/* Réponse qui change le traitement du dossier : exposition politique, ou
+   nationalité américaine. Elle ne doit pas se perdre parmi deux cents lignes. */
+.lp-fiche > div.signale{border-left:2px solid #a23b2b;padding-left:12px;
+  background:rgba(162,59,43,.04)}
+.lp-fiche > div.signale dd{color:#a23b2b;font-weight:500}
+
+/* Impression d'un dossier : seule la fiche part sur le papier. */
+@media print{
+  header, footer, .no-print, .pg-hero, .adm-filtres{display:none !important}
+  body{background:#fff}
+  section{padding:0 !important}
+  .adm-fiche, .lp-group{max-width:none;margin:0 0 18px}
+  .lp-fiche > div{break-inside:avoid}
+  .lp-sub{break-inside:avoid-page}
+}
+
 .lp-group{max-width:920px;margin:0 auto 34px}
 /* En-tête d'un fonds : son titre et le téléchargement groupé. Le filet passe
    sous l'ensemble, non sous le seul titre. */

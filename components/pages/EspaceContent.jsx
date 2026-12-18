@@ -113,10 +113,16 @@ export default function EspaceContent({ lang }) {
   // --- Session ---
   useEffect(() => {
     if (!supabase) { setReady(true); return }
-    supabase.auth.getSession().then(({ data }) => {
-      setSession(data.session ?? null)
-      setReady(true)
-    })
+    // Rafraîchissement d'abord : un rôle accordé après la connexion ne figure
+    // pas dans le jeton en cours, et l'administrateur ne se verrait pas comme
+    // tel tant qu'il ne se serait pas reconnecté.
+    supabase.auth.refreshSession()
+      .catch(() => null)
+      .then(() => supabase.auth.getSession())
+      .then(({ data }) => {
+        setSession(data.session ?? null)
+        setReady(true)
+      })
     const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => setSession(s))
     return () => sub.subscription.unsubscribe()
   }, [])
@@ -641,6 +647,13 @@ export default function EspaceContent({ lang }) {
             <h3>{investor?.full_name || userEmail}</h3>
           </div>
           <div className="lp-actions">
+            {/* Simple choix d'affichage : la page de validation est servie à
+                tout le monde, et c'est la RLS qui décide de ce qu'elle renvoie. */}
+            {session?.user?.app_metadata?.role === 'admin' && (
+              <Link className="btn-ghost dark" href={pathFor('adminkyc', lang)}>
+                {t('Validation KYC')}
+              </Link>
+            )}
             <button className="btn-ghost dark" type="button" onClick={() => setShowPwForm((v) => !v)}>
               {t('Changer mon mot de passe')}
             </button>
