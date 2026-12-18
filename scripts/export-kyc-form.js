@@ -74,7 +74,13 @@ for (const s of sections) {
     if (q.options?.length) entree.options = q.options
     if (q.scale_min != null) entree.echelle_min = q.scale_min
     if (q.scale_max != null) entree.echelle_max = q.scale_max
-    if (q.cond) entree.condition = { depend_de: q.cond.parent, affichee_si: q.cond.show_when }
+    // `affichee_si` est toujours une liste, même à une seule valeur : le serveur
+    // n'a ainsi qu'un seul chemin d'évaluation, une appartenance à l'ensemble,
+    // plutôt qu'un type variable selon le nombre de valeurs.
+    if (q.cond) {
+      const valeurs = Array.isArray(q.cond.show_when) ? q.cond.show_when : [q.cond.show_when]
+      entree.condition = { depend_de: q.cond.parent, affichee_si: valeurs }
+    }
     questions.push(entree)
   }
 }

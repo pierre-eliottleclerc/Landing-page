@@ -235,2507 +235,2648 @@
 <script>
   // === EMBEDDED DATA ===
   const FORM_SECTIONS = [
-    {
-        "key":  "S_TYPE",
-        "id":  "start",
-        "title":  null,
-        "desc":  null,
-        "next_key":  null,
-        "route_q":  "1407241232",
-        "routes":  {
-                       "Personne Morale":  "S_PM_INFO",
-                       "Personne Physique":  "S_PP_INFO"
-                   },
-        "questions":  [
-                          {
-                              "id":  "1407241232",
-                              "label":  "Quel type d\u0027investisseur êtes vous?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Personne Physique",
-                                              "Personne Morale"
-                                          ]
-                          }
-                      ]
+  {
+    "key": "S_TYPE",
+    "id": "start",
+    "title": null,
+    "desc": null,
+    "next_key": null,
+    "route_q": "1407241232",
+    "routes": {
+      "Personne Morale": "S_PM_INFO",
+      "Personne Physique": "S_PP_INFO"
     },
-    {
-        "key":  "S_PP_INFO",
-        "id":  253174102,
-        "title":  "Personne Physique - Informations personnelles",
-        "desc":  null,
-        "next_key":  "S_PP_PPE",
-        "route_q":  null,
-        "routes":  null,
-        "questions":  [
-                          {
-                              "id":  "554014431",
-                              "label":  "Genre",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Homme",
-                                              "Femme"
-                                          ]
-                          },
-                          {
-                              "id":  "1022445859",
-                              "label":  "Prénom",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "277681474",
-                              "label":  "Nom",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1833692849",
-                              "label":  "Date de naissance",
-                              "type":  "date",
-                              "required":  true
-                          },
-                          {
-                              "id":  "853217020",
-                              "label":  "Pays de naissance",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "748569320",
-                              "label":  "Ville de naissance",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "236513131",
-                              "label":  "Adresse de résidence",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "313968487",
-                              "label":  "Ville de résidence",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1105724227",
-                              "label":  "Pays de résidence",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "164059063",
-                              "label":  "Numéro de téléphone",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1207354524",
-                              "label":  "Adresse mail",
-                              "type":  "short_text",
-                              "required":  true
-                          }
-                      ]
+    "questions": [
+      {
+        "id": "1407241232",
+        "label": "Quel type d'investisseur êtes vous?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Personne Physique",
+          "Personne Morale"
+        ]
+      }
+    ]
+  },
+  {
+    "key": "S_PP_INFO",
+    "id": 253174102,
+    "title": "Personne Physique - Informations personnelles",
+    "desc": null,
+    "next_key": "S_PP_PPE",
+    "route_q": null,
+    "routes": null,
+    "questions": [
+      {
+        "id": "554014431",
+        "label": "Genre",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Homme",
+          "Femme"
+        ]
+      },
+      {
+        "id": "1022445859",
+        "label": "Prénom",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "277681474",
+        "label": "Nom",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1833692849",
+        "label": "Date de naissance",
+        "type": "date",
+        "required": true
+      },
+      {
+        "id": "853217020",
+        "label": "Pays de naissance",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "748569320",
+        "label": "Ville de naissance",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "236513131",
+        "label": "Adresse de résidence",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "313968487",
+        "label": "Ville de résidence",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1105724227",
+        "label": "Pays de résidence",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "164059063",
+        "label": "Numéro de téléphone",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1207354524",
+        "label": "Adresse mail",
+        "type": "short_text",
+        "required": true
+      }
+    ]
+  },
+  {
+    "key": "S_PP_PPE",
+    "id": 1805668948,
+    "title": "Personne Physique - PPE",
+    "desc": null,
+    "next_key": "S_PP_TAXES",
+    "route_q": null,
+    "routes": null,
+    "questions": [
+      {
+        "id": "1853289417",
+        "label": "Exercez-vous ou avez-vous exercé au cours de l'année écoulée des fonctions politiques, juridictionnelles ou administratives pour le compte d'un État ou d'une institution publique internationale créée par traité ?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Oui",
+          "Non"
+        ]
+      },
+      {
+        "id": "628785626",
+        "label": "Si oui, quelle fonction",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "1853289417"
+        }
+      },
+      {
+        "id": "956551878",
+        "label": "Si oui, quel pays?",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "1853289417"
+        }
+      },
+      {
+        "id": "696141410",
+        "label": "L'un des membres de votre famille ou l'un de vos proches collaborateurs exerce-t-il ou a-t-il exercé au cours de l'année écoulée des fonctions politiques, juridictionnelles ou administratives pour le compte d'un État ou d'une institution publique internationale créée par un traité ?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Oui",
+          "Non"
+        ]
+      },
+      {
+        "id": "383164468",
+        "label": "Si oui, Prénom",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "696141410"
+        }
+      },
+      {
+        "id": "1265827457",
+        "label": "Si oui, Nom",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "696141410"
+        }
+      },
+      {
+        "id": "329675735",
+        "label": "Si oui, quelle fonction",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "696141410"
+        }
+      },
+      {
+        "id": "1759597184",
+        "label": "Si oui, pour quel pays",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "696141410"
+        }
+      }
+    ]
+  },
+  {
+    "key": "S_PP_TAXES",
+    "id": 841701614,
+    "title": "Personne physique - Taxes",
+    "desc": null,
+    "next_key": "S_PP_FIN",
+    "route_q": null,
+    "routes": null,
+    "questions": [
+      {
+        "id": "2090307364",
+        "label": "Pays de résidence fiscale",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "872257259",
+        "label": "Numéro d'identité fiscale (numéro de connexion sur impots.gouv)",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "63148007",
+        "label": "Etes-vous américain ou avez-vous l'intention de le devenir ?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Oui",
+          "Non"
+        ]
+      }
+    ]
+  },
+  {
+    "key": "S_PP_FIN",
+    "id": 578696465,
+    "title": "Situation financière - Personne physique",
+    "desc": null,
+    "next_key": "S_PP_OBJ",
+    "route_q": null,
+    "routes": null,
+    "questions": [
+      {
+        "id": "597870191",
+        "label": "Quel est votre secteur d'activité?",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "56901902",
+        "label": "Quelle est l'origine de vos fonds?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Investissements ou épargne",
+          "Revenus professionnels",
+          "Evénement exceptionnel",
+          "Héritage ou don",
+          "Vente d'actif",
+          "Autre"
+        ]
+      },
+      {
+        "id": "2102482771",
+        "label": "Si autre ou exceptionnel, préciser",
+        "type": "short_text",
+        "required": true,
+        "cond": {
+          "parent": "56901902",
+          "show_when": [
+            "Autre",
+            "Evénement exceptionnel"
+          ]
+        }
+      },
+      {
+        "id": "1590141818",
+        "label": "Quel est votre niveau de revenus?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Moins de 40 000€",
+          "Entre 40 000€ et 120 000€",
+          "Entre 120 000€ et 250 000€",
+          "Entre 250 000€ et 500 000€",
+          "Plus de 500 000€"
+        ]
+      },
+      {
+        "id": "811072293",
+        "label": "Quel est la valeur de votre patrimoine immobilier (net de dette)?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Moins de 100 000€",
+          "Entre 100 000€ et 500 000€",
+          "Entre 500 000€ et 1 000 000€",
+          "Entre 1 000 000€ et 2 000 000€",
+          "Plus de 2 000 000€"
+        ]
+      },
+      {
+        "id": "851096391",
+        "label": "Quel est le montant de votre patrimoine hors immobilier (net de dette)?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Moins de 100 000€",
+          "Entre 100 000€ et 500 000€",
+          "Entre 500 000€ et 1 000 000€",
+          "Entre 1 000 000€ et 2 000 000€",
+          "Plus de 2 000 000€"
+        ]
+      },
+      {
+        "id": "2000905982",
+        "label": "Votre situation financière vous permet-elle d'éparger une partie de votre salaire?",
+        "type": "radio",
+        "required": false,
+        "options": [
+          "Moins de 5 000€",
+          "Entre 5 000€ et 20 000€",
+          "Entre 20 000€ et 60 000€",
+          "Plus de 60 000€"
+        ]
+      },
+      {
+        "id": "253498864",
+        "label": "Quelle est votre situation maritale?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Célibataire",
+          "Marié(e)",
+          "Autre"
+        ]
+      },
+      {
+        "id": "2125582258",
+        "label": "Si autre, préciser",
+        "type": "short_text",
+        "required": true,
+        "cond": {
+          "parent": "253498864",
+          "show_when": [
+            "Autre"
+          ]
+        }
+      },
+      {
+        "id": "1972220945",
+        "label": "Combien d'enfants avez-vous à charge?",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1986834183",
+        "label": "Comment vont évoluer vos revenus dans les années à venir?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Mes revenus vont diminuer",
+          "Mes revenus vont stagner",
+          "Mes revenus vont augmenter en ligne avec l'inflation",
+          "Mes revenus vont augmenter plus vite que l'inflation"
+        ]
+      },
+      {
+        "id": "2049947187",
+        "label": "Quel niveau de pertes pouvez-vous supporter?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "0%",
+          "25%",
+          "50%",
+          "75%",
+          "100%"
+        ]
+      }
+    ]
+  },
+  {
+    "key": "S_PP_OBJ",
+    "id": 320966196,
+    "title": "Personne physique - Objectifs d'investissement",
+    "desc": null,
+    "next_key": "S_PP_EXP",
+    "route_q": null,
+    "routes": null,
+    "questions": [
+      {
+        "id": "1943945083",
+        "label": "Quel est votre horizon d'investissement",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Court terme (<2 ans)",
+          "Moyen terme (2 à 5 ans)",
+          "Long terme (plus de 5 ans)"
+        ]
+      },
+      {
+        "id": "470349295",
+        "label": "Quel est l'objectif de cet investissement?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Garantir votre capital",
+          "Investir un trop plein de cash",
+          "Diversifier vos investissements",
+          "Créer un complément de revenus",
+          "Bénéficier d'un cadre fiscal avantageux",
+          "Participer à une aventure entrepreneuriale"
+        ]
+      },
+      {
+        "id": "380060872",
+        "label": "A quel point la liquidité est importante pour vous?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "J'ai besoin que mon cash soit disponible à tout instant",
+          "Je dispose d'autres investissements liquides me permettants de faire face à un petit imprévu",
+          "L'argent immobilisé dans le projet n'est pas nécessaire pour couvrir mes besoins"
+        ]
+      },
+      {
+        "id": "2129584556",
+        "label": "Quel profil de risque/retour vous décrit le mieux?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Rendement très faible/risque très faible de perte en capital",
+          "Rendement faible/risque faible de perte en capital",
+          "Rendement modéré/risque modéré de perte en capital",
+          "Rendement élevé/risque élevé de perte en capital",
+          "Rendement très élevé/risque très élevé de perte en capital"
+        ]
+      },
+      {
+        "id": "337034162",
+        "label": "Quel niveau de pertes considérez vous comme significatif?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Plus de 5%",
+          "Plus de 10%",
+          "Plus de 15%",
+          "Plus de 30%",
+          "Plus de 50%"
+        ]
+      }
+    ]
+  },
+  {
+    "key": "S_PP_EXP",
+    "id": 1484532440,
+    "title": "Personne physique - Expérience passée",
+    "desc": null,
+    "next_key": "S_KNOW",
+    "route_q": null,
+    "routes": null,
+    "questions": [
+      {
+        "id": "261371451",
+        "label": "Une société côtée",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Pas de transaction",
+          "Moins de 4 transactions",
+          "Entre 4 et 10 transactions",
+          "Plus de 10 transactions"
+        ]
+      },
+      {
+        "id": "327815324",
+        "label": "Une société non côtée",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Pas de transaction",
+          "Moins de 4 transactions",
+          "Entre 4 et 10 transactions",
+          "Plus de 10 transactions"
+        ]
+      },
+      {
+        "id": "1699528945",
+        "label": "Private Equity Immobilier",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Pas de transaction",
+          "Moins de 4 transactions",
+          "Entre 4 et 10 transactions",
+          "Plus de 10 transactions"
+        ]
+      },
+      {
+        "id": "198327256",
+        "label": "OPCVM (FCP & SICAV)",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Pas de transaction",
+          "Moins de 4 transactions",
+          "Entre 4 et 10 transactions",
+          "Plus de 10 transactions"
+        ]
+      },
+      {
+        "id": "1940081352",
+        "label": "Obligation simple (obligations d'état ou d'entreprise)",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Pas de transaction",
+          "Moins de 4 transactions",
+          "Entre 4 et 10 transactions",
+          "Plus de 10 transactions"
+        ]
+      },
+      {
+        "id": "1992815523",
+        "label": "Obligation Complexe (e.g. obligations binaires)",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Pas de transaction",
+          "Moins de 4 transactions",
+          "Entre 4 et 10 transactions",
+          "Plus de 10 transactions"
+        ]
+      },
+      {
+        "id": "193727846",
+        "label": "Avez-vous investit plus de 10 000€ dans les 2 dernières années?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Oui",
+          "Non"
+        ]
+      },
+      {
+        "id": "1602853878",
+        "label": "Avez-vous investit plus de 50 000€ dans les 5 dernières années?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Oui",
+          "Non"
+        ]
+      }
+    ]
+  },
+  {
+    "key": "S_PM_INFO",
+    "id": 1062762766,
+    "title": "Personne Morale - Informations clés",
+    "desc": null,
+    "next_key": "S_PM_REP",
+    "route_q": null,
+    "routes": null,
+    "questions": [
+      {
+        "id": "506855968",
+        "label": "Nom de l'entité",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1378395362",
+        "label": "Numéro SIREN ou équivalent",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1511432004",
+        "label": "Code NAF",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1970958151",
+        "label": "Forme légale",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "874575396",
+        "label": "Date de formation de entité",
+        "type": "date",
+        "required": true
+      },
+      {
+        "id": "1356429622",
+        "label": "Numéro et rue du siège social",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "790408705",
+        "label": "Ville du siège social",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1601823492",
+        "label": "Code postal du siège social",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1515806393",
+        "label": "Pays  siège social",
+        "type": "short_text",
+        "required": true
+      }
+    ]
+  },
+  {
+    "key": "S_PM_REP",
+    "id": 2028622676,
+    "title": "PM - Représentant légal",
+    "desc": null,
+    "next_key": "S_PM_TAXES",
+    "route_q": null,
+    "routes": null,
+    "questions": [
+      {
+        "id": "1494348457",
+        "label": "Rôle dans l'entité",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1777151878",
+        "label": "Prénom",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "395894247",
+        "label": "Nom",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1102712983",
+        "label": "Date de naissance",
+        "type": "date",
+        "required": true
+      },
+      {
+        "id": "889280405",
+        "label": "Ville de naissance",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1157215159",
+        "label": "Pays de naissance",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1927016402",
+        "label": "Numéro et rue de la résidence principale",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "745767084",
+        "label": "Ville de la résidence principale",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1948507521",
+        "label": "Pays de la résidence principale",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1677806323",
+        "label": "Numéro de téléphone",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "2107055859",
+        "label": "Adresse mail",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1347604583",
+        "label": "Exercez-vous ou avez-vous exercé au cours de l'année écoulée des fonctions politiques, juridictionnelles ou administratives pour le compte d'un État ou d'une institution publique internationale \ncréée par traité ?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Oui",
+          "Non"
+        ]
+      },
+      {
+        "id": "2004753355",
+        "label": "Si oui, quelle fonction",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "1347604583"
+        }
+      },
+      {
+        "id": "1116244720",
+        "label": "Si oui, quel pays?",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "1347604583"
+        }
+      },
+      {
+        "id": "681849371",
+        "label": "L'un des membres de votre famille ou l'un de vos proches collaborateurs exerce-t-il ou a-t-il exercé au cours de l'année écoulée des fonctions politiques, juridictionnelles ou administratives pour le \ncompte d'un État ou d'une institution publique internationale créée par un traité ?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Oui",
+          "Non"
+        ]
+      },
+      {
+        "id": "378814026",
+        "label": "Si oui, Prénom",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "681849371"
+        }
+      },
+      {
+        "id": "40001079",
+        "label": "Si oui, Nom",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "681849371"
+        }
+      },
+      {
+        "id": "2112116697",
+        "label": "Si oui, quelle fonction",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "681849371"
+        }
+      },
+      {
+        "id": "1570950460",
+        "label": "Si oui, pour quel pays",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "681849371"
+        }
+      }
+    ]
+  },
+  {
+    "key": "S_PM_TAXES",
+    "id": 279967007,
+    "title": "Personne morale - Taxes",
+    "desc": null,
+    "next_key": "S_PM_EXP",
+    "route_q": null,
+    "routes": null,
+    "questions": [
+      {
+        "id": "1635859904",
+        "label": "Pays de résidence fiscal de l'entité",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "955047488",
+        "label": "Numéro fiscal (ex. numéro de TVA Français)",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1965678016",
+        "label": "L'entité juridique ou l'un de ses membres est-il une personne américaine ou a-t-il l'intention de le devenir ?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Oui",
+          "Non"
+        ]
+      },
+      {
+        "id": "2075741470",
+        "label": "L'entité légale est : ",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Une entité qui doit être enregistrée ou réglementée pour opérer sur les marchés financiers.",
+          "Une société qui répond à deux des critères suivants au niveau individuel : (i) bilan total : 20 000 000 EUR (ii) chiffre d'affaires net : 40 000 000 EUR (iii) capitaux propres : 2 000 000 EUR.",
+          "Un gouvernement national ou régional, y compris les organismes publics qui gèrent la dette publique au niveau national ou régional, une banque centrale, une institution internationale ou supranationale telle que la Banque mondiale, le FMI, la BCE ou la BEI, ou toute autre organisation internationale similaire",
+          "Un investisseur institutionnel dont l'activité principale consiste à investir dans des instruments financiers, y compris les entités engagées dans la titrisation d'actifs ou d'autres opérations de financement",
+          "Aucune des réponses ci-dessus"
+        ]
+      },
+      {
+        "id": "278322012",
+        "label": "L'entité légale est-elle côtée?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Oui",
+          "Non"
+        ]
+      }
+    ]
+  },
+  {
+    "key": "S_PM_EXP",
+    "id": 1973120866,
+    "title": "Personne morale - Expérience passée",
+    "desc": null,
+    "next_key": "S_PM_FIN",
+    "route_q": null,
+    "routes": null,
+    "questions": [
+      {
+        "id": "1544295588",
+        "label": "Une société côtée",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Pas de transaction",
+          "Moins de 4 transactions",
+          "Entre 4 et 10 transactions",
+          "Plus de 10 transactions"
+        ]
+      },
+      {
+        "id": "1434865040",
+        "label": "Une société non côtée",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Pas de transaction",
+          "Moins de 4 transactions",
+          "Entre 4 et 10 transactions",
+          "Plus de 10 transactions"
+        ]
+      },
+      {
+        "id": "1310933534",
+        "label": "Private Equity Immobilier",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Pas de transaction",
+          "Moins de 4 transactions",
+          "Entre 4 et 10 transactions",
+          "Plus de 10 transactions"
+        ]
+      },
+      {
+        "id": "1793590220",
+        "label": "OPCVM (FCP & SICAV)",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Pas de transaction",
+          "Moins de 4 transactions",
+          "Entre 4 et 10 transactions",
+          "Plus de 10 transactions"
+        ]
+      },
+      {
+        "id": "48350802",
+        "label": "Obligation simple (obligation étatique / d'entreprise)",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Pas de transaction",
+          "Moins de 4 transactions",
+          "Entre 4 et 10 transactions",
+          "Plus de 10 transactions"
+        ]
+      },
+      {
+        "id": "384511484",
+        "label": "Obligation Complexe (e.g. obligation binaire)",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Pas de transaction",
+          "Moins de 4 transactions",
+          "Entre 4 et 10 transactions",
+          "Plus de 10 transactions"
+        ]
+      },
+      {
+        "id": "2095056655",
+        "label": "L'entité légale a-t-elle  investit plus de 10 000€ dans les 2 dernières années?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Oui",
+          "Non"
+        ]
+      },
+      {
+        "id": "2032886451",
+        "label": "L'entité légale a-t-elle investit plus de 50 000€ dans les 5 dernières années?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Oui",
+          "Non"
+        ]
+      }
+    ]
+  },
+  {
+    "key": "S_PM_FIN",
+    "id": 100479695,
+    "title": "Personne morale - Situation financière",
+    "desc": null,
+    "next_key": "S_PM_OBJ",
+    "route_q": null,
+    "routes": null,
+    "questions": [
+      {
+        "id": "59016572",
+        "label": "Quelle est l'origine de vos fonds pour cet investissement?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Vente de biens ou de services",
+          "Réserves",
+          "Evénement exceptionnel",
+          "Cash disponible",
+          "Autre"
+        ]
+      },
+      {
+        "id": "1578912308",
+        "label": "Si autre ou exceptionnel, préciser",
+        "type": "short_text",
+        "required": true,
+        "cond": {
+          "parent": "59016572",
+          "show_when": [
+            "Autre",
+            "Evénement exceptionnel"
+          ]
+        }
+      },
+      {
+        "id": "1503125269",
+        "label": "Quelle est l'origine de vos revenus?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Vente de biens ou de services",
+          "Réserves",
+          "Evénement exceptionnel",
+          "Cash disponible",
+          "Autre"
+        ]
+      },
+      {
+        "id": "1410100202",
+        "label": "Si autre, préciser",
+        "type": "short_text",
+        "required": true,
+        "cond": {
+          "parent": "1503125269",
+          "show_when": [
+            "Autre",
+            "Evénement exceptionnel"
+          ]
+        }
+      },
+      {
+        "id": "1227304281",
+        "label": "Quel est votre niveau de revenus?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Moins de 40 000€",
+          "Entre 40 000€ et 120 000€",
+          "Entre 120 000€ et 250 000€",
+          "Entre 250 000€ et 500 000€",
+          "Plus de 500 000€"
+        ]
+      },
+      {
+        "id": "117827803",
+        "label": "Quel est la valeur de votre patrimoine immobilier (net de dette)?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Moins de 100 000€",
+          "Entre 100 000€ et 500 000€",
+          "Entre 500 000€ et 1 000 000€",
+          "Entre 1 000 000€ et 2 000 000€",
+          "Plus de 2 000 000€"
+        ]
+      },
+      {
+        "id": "1399632127",
+        "label": "Quel est le montant de votre patrimoine hors immobilier (net de dette)?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Moins de 100 000€",
+          "Entre 100 000€ et 500 000€",
+          "Entre 500 000€ et 1 000 000€",
+          "Entre 1 000 000€ et 2 000 000€",
+          "Plus de 2 000 000€"
+        ]
+      },
+      {
+        "id": "661048243",
+        "label": "Votre situation financière vous permet-elle d'éparger une partie de vos revenus?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Moins de 5 000€",
+          "Entre 5 000€ et 20 000€",
+          "Entre 20 000€ et 60 000€",
+          "Plus de 60 000€"
+        ]
+      },
+      {
+        "id": "1891576165",
+        "label": "Comment vont évoluer les revenus de l'entité sur les années à venir?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Mes revenus vont diminuer",
+          "Mes revenus vont stagner",
+          "Mes revenus vont augmenter en ligne avec l'inflation",
+          "Mes revenus vont augmenter plus vite que l'inflation"
+        ]
+      },
+      {
+        "id": "2009520684",
+        "label": "Quel niveau de pertes pouvez-vous supporter?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "0%",
+          "25%",
+          "50%",
+          "75%",
+          "100%"
+        ]
+      }
+    ]
+  },
+  {
+    "key": "S_PM_OBJ",
+    "id": 240033852,
+    "title": "Personne morale - Objectifs d'investissement",
+    "desc": null,
+    "next_key": "S_DIR1_TYPE",
+    "route_q": null,
+    "routes": null,
+    "questions": [
+      {
+        "id": "1646756693",
+        "label": "Quel est votre horizon d'investissement",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Très court terme (<1 an)",
+          "Court terme (<2 ans)",
+          "Moyen terme (2 à 5 ans)",
+          "Long terme (plus de 5 ans)"
+        ]
+      },
+      {
+        "id": "1524844479",
+        "label": "Quel est l'objectif de cet investissement?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Garantir votre capital",
+          "Investir un trop plein de cash",
+          "Diversifier vos investissements",
+          "Créer un complément de revenus",
+          "Bénéficier d'un cadre fiscal avantageux",
+          "Participer à une aventure entrepreneuriale"
+        ]
+      },
+      {
+        "id": "851215320",
+        "label": "A quel point la liquidité est importante pour l'entité?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "L'entité a besoin que mon cash soit disponible à tout instant",
+          "L'entité dispose d'autres investissements liquides permettant de faire face à un petit imprévu",
+          "L'argent immobilisé dans le projet n'est pas nécessaire pour couvrir les besoins de l'entité"
+        ]
+      },
+      {
+        "id": "1933743099",
+        "label": "Quel profil de risque/retour décrit le mieux l'entité?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Rendement très faible/risque très faible de perte en capital",
+          "Rendement faible/risque faible de perte en capital",
+          "Rendement modéré/risque modéré de perte en capital",
+          "Rendement élevé/risque élevé de perte en capital",
+          "Rendement très élevé/risque très élevé de perte en capital"
+        ]
+      },
+      {
+        "id": "1226427755",
+        "label": "Quel niveau de pertes l'entité considère t-elle comme significatif?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Plus de 5%",
+          "Plus de 10%",
+          "Plus de 15%",
+          "Plus de 30%",
+          "Plus de 50%"
+        ]
+      }
+    ]
+  },
+  {
+    "key": "S_DIR1_TYPE",
+    "id": 9000001,
+    "title": "Direction de l’entité",
+    "desc": null,
+    "next_key": null,
+    "route_q": "9000010",
+    "routes": {
+      "Personne Physique": "S_PM_PP1",
+      "Personne Morale": "S_PM_PM1"
     },
-    {
-        "key":  "S_PP_PPE",
-        "id":  1805668948,
-        "title":  "Personne Physique - PPE",
-        "desc":  null,
-        "next_key":  "S_PP_TAXES",
-        "route_q":  null,
-        "routes":  null,
-        "questions":  [
-                          {
-                              "id":  "1853289417",
-                              "label":  "Exercez-vous ou avez-vous exercé au cours de l\u0027année écoulée des fonctions politiques, juridictionnelles ou administratives pour le compte d\u0027un État ou d\u0027une institution publique internationale créée par traité ?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Oui",
-                                              "Non"
-                                          ]
-                          },
-                          {
-                              "id":  "628785626",
-                              "label":  "Si oui, quelle fonction",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "1853289417"
-                                       }
-                          },
-                          {
-                              "id":  "956551878",
-                              "label":  "Si oui, quel pays?",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "1853289417"
-                                       }
-                          },
-                          {
-                              "id":  "696141410",
-                              "label":  "L\u0027un des membres de votre famille ou l\u0027un de vos proches collaborateurs exerce-t-il ou a-t-il exercé au cours de l\u0027année écoulée des fonctions politiques, juridictionnelles ou administratives pour le compte d\u0027un État ou d\u0027une institution publique internationale créée par un traité ?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Oui",
-                                              "Non"
-                                          ]
-                          },
-                          {
-                              "id":  "383164468",
-                              "label":  "Si oui, Prénom",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "696141410"
-                                       }
-                          },
-                          {
-                              "id":  "1265827457",
-                              "label":  "Si oui, Nom",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "696141410"
-                                       }
-                          },
-                          {
-                              "id":  "329675735",
-                              "label":  "Si oui, quelle fonction",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "696141410"
-                                       }
-                          },
-                          {
-                              "id":  "1759597184",
-                              "label":  "Si oui, pour quel pays",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "696141410"
-                                       }
-                          }
-                      ]
+    "questions": [
+      {
+        "id": "9000010",
+        "label": "Le premier directeur de l’entité est-il une Personne Physique ou une Personne Morale ?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Personne Physique",
+          "Personne Morale"
+        ]
+      }
+    ]
+  },
+  {
+    "key": "S_PM_PP1",
+    "id": 651841427,
+    "title": "Personne morale - Personnes physiques directrices 1",
+    "desc": null,
+    "next_key": null,
+    "route_q": "1913087764",
+    "routes": {
+      "Oui": "S_DIR2_TYPE",
+      "Non": "S_BENEF1"
     },
-    {
-        "key":  "S_PP_TAXES",
-        "id":  841701614,
-        "title":  "Personne physique - Taxes",
-        "desc":  null,
-        "next_key":  "S_PP_FIN",
-        "route_q":  null,
-        "routes":  null,
-        "questions":  [
-                          {
-                              "id":  "2090307364",
-                              "label":  "Pays de résidence fiscale",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "872257259",
-                              "label":  "Numéro d\u0027identité fiscale (numéro de connexion sur impots.gouv)",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "63148007",
-                              "label":  "Etes-vous américain ou avez-vous l\u0027intention de le devenir ?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Oui",
-                                              "Non"
-                                          ]
-                          }
-                      ]
+    "questions": [
+      {
+        "id": "1349695824",
+        "label": "Rôle dans l'entité",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "900000001",
+        "label": "Prénom",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "174379931",
+        "label": "Nom",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "839483707",
+        "label": "Date de naissance",
+        "type": "date",
+        "required": true
+      },
+      {
+        "id": "1099351935",
+        "label": "Ville de naissance",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1293800074",
+        "label": "Pays de naissance",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "317112496",
+        "label": "Numéro et rue de la résidence principale",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1624244163",
+        "label": "Ville de la résidence principale",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1714715770",
+        "label": "Pays de la résidence principale",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "528220126",
+        "label": "Numéro de téléphone",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1065791807",
+        "label": "Adresse mail",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1971521065",
+        "label": "Exercez-vous ou avez-vous exercé au cours de l'année écoulée des fonctions politiques, juridictionnelles ou administratives pour le compte d'un État ou d'une institution publique internationale \ncréée par traité ?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Oui",
+          "Non"
+        ]
+      },
+      {
+        "id": "665314614",
+        "label": "Si oui, quelle fonction",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "1971521065"
+        }
+      },
+      {
+        "id": "584920650",
+        "label": "Si oui, quel pays?",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "1971521065"
+        }
+      },
+      {
+        "id": "1085532282",
+        "label": "L'un des membres de votre famille ou l'un de vos proches collaborateurs exerce-t-il ou a-t-il exercé au cours de l'année écoulée des fonctions politiques, juridictionnelles ou administratives pour le \ncompte d'un État ou d'une institution publique internationale créée par un traité ?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Oui",
+          "Non"
+        ]
+      },
+      {
+        "id": "387030809",
+        "label": "Si oui, Prénom",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "1085532282"
+        }
+      },
+      {
+        "id": "1225336690",
+        "label": "Si oui, Nom",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "1085532282"
+        }
+      },
+      {
+        "id": "697144904",
+        "label": "Si oui, quelle fonction",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "1085532282"
+        }
+      },
+      {
+        "id": "1720587728",
+        "label": "Si oui, pour quel pays",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "1085532282"
+        }
+      },
+      {
+        "id": "1913087764",
+        "label": "Y a-t-il un autre directeur de l’entité ?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Oui",
+          "Non"
+        ]
+      }
+    ]
+  },
+  {
+    "key": "S_PM_PP2",
+    "id": 1683237828,
+    "title": "Personne morale - Personne physique directrice 2",
+    "desc": null,
+    "next_key": null,
+    "route_q": "1523026694",
+    "routes": {
+      "Oui": "S_DIR3_TYPE",
+      "Non": "S_BENEF1"
     },
-    {
-        "key":  "S_PP_FIN",
-        "id":  578696465,
-        "title":  "Situation financière - Personne physique",
-        "desc":  null,
-        "next_key":  "S_PP_OBJ",
-        "route_q":  null,
-        "routes":  null,
-        "questions":  [
-                          {
-                              "id":  "597870191",
-                              "label":  "Quel est votre secteur d\u0027activité?",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "56901902",
-                              "label":  "Quelle est l\u0027origine de vos fonds?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Investissements ou épargne",
-                                              "Revenus professionnels",
-                                              "Evénement exceptionnel",
-                                              "Héritage ou don",
-                                              "Vente d\u0027actif",
-                                              "Autre"
-                                          ]
-                          },
-                          {
-                              "id":  "2102482771",
-                              "label":  "Si autre ou exceptionnel, préciser",
-                              "type":  "short_text",
-                              "required":  false
-                          },
-                          {
-                              "id":  "1590141818",
-                              "label":  "Quel est votre niveau de revenus?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Moins de 40 000€",
-                                              "Entre 40 000€ et 120 000€",
-                                              "Entre 120 000€ et 250 000€",
-                                              "Entre 250 000€ et 500 000€",
-                                              "Plus de 500 000€"
-                                          ]
-                          },
-                          {
-                              "id":  "811072293",
-                              "label":  "Quel est la valeur de votre patrimoine immobilier (net de dette)?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Moins de 100 000€",
-                                              "Entre 100 000€ et 500 000€",
-                                              "Entre 500 000€ et 1 000 000€",
-                                              "Entre 1 000 000€ et 2 000 000€",
-                                              "Plus de 2 000 000€"
-                                          ]
-                          },
-                          {
-                              "id":  "851096391",
-                              "label":  "Quel est le montant de votre patrimoine hors immobilier (net de dette)?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Moins de 100 000€",
-                                              "Entre 100 000€ et 500 000€",
-                                              "Entre 500 000€ et 1 000 000€",
-                                              "Entre 1 000 000€ et 2 000 000€",
-                                              "Plus de 2 000 000€"
-                                          ]
-                          },
-                          {
-                              "id":  "2000905982",
-                              "label":  "Votre situation financière vous permet-elle d\u0027éparger une partie de votre salaire?",
-                              "type":  "radio",
-                              "required":  false,
-                              "options":  [
-                                              "Moins de 5 000€",
-                                              "Entre 5 000€ et 20 000€",
-                                              "Entre 20 000€ et 60 000€",
-                                              "Plus de 60 000€"
-                                          ]
-                          },
-                          {
-                              "id":  "253498864",
-                              "label":  "Quelle est votre situation maritale?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Célibataire",
-                                              "Marié(e)",
-                                              "Autre"
-                                          ]
-                          },
-                          {
-                              "id":  "2125582258",
-                              "label":  "Si autre, préciser",
-                              "type":  "short_text",
-                              "required":  false
-                          },
-                          {
-                              "id":  "1972220945",
-                              "label":  "Combien d\u0027enfants avez-vous à charge?",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1986834183",
-                              "label":  "Comment vont évoluer vos revenus dans les années à venir?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Mes revenus vont diminuer",
-                                              "Mes revenus vont stagner",
-                                              "Mes revenus vont augmenter en ligne avec l\u0027inflation",
-                                              "Mes revenus vont augmenter plus vite que l\u0027inflation"
-                                          ]
-                          },
-                          {
-                              "id":  "2049947187",
-                              "label":  "Quel niveau de pertes pouvez-vous supporter?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "0%",
-                                              "25%",
-                                              "50%",
-                                              "75%",
-                                              "100%"
-                                          ]
-                          }
-                      ]
+    "questions": [
+      {
+        "id": "1596701272",
+        "label": "Rôle dans l'entité",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1877167924",
+        "label": "Prénom",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "801825001",
+        "label": "Nom",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "875038960",
+        "label": "Date de naissance",
+        "type": "date",
+        "required": true
+      },
+      {
+        "id": "957885191",
+        "label": "Ville de naissance",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "217721567",
+        "label": "Pays de naissance",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1557587360",
+        "label": "Numéro et rue de la résidence principale",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "973745276",
+        "label": "Ville de la résidence principale",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "179726453",
+        "label": "Pays de la résidence principale",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1398683866",
+        "label": "Numéro de téléphone",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "260087771",
+        "label": "Adresse mail",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1765859924",
+        "label": "Exercez-vous ou avez-vous exercé au cours de l'année écoulée des fonctions politiques, juridictionnelles ou administratives pour le compte d'un État ou d'une institution publique internationale \ncréée par traité ?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Oui",
+          "Non"
+        ]
+      },
+      {
+        "id": "332144581",
+        "label": "Si oui, quelle fonction",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "1765859924"
+        }
+      },
+      {
+        "id": "274816506",
+        "label": "Si oui, quel pays?",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "1765859924"
+        }
+      },
+      {
+        "id": "362865950",
+        "label": "L'un des membres de votre famille ou l'un de vos proches collaborateurs exerce-t-il ou a-t-il exercé au cours de l'année écoulée des fonctions politiques, juridictionnelles ou administratives pour le \ncompte d'un État ou d'une institution publique internationale créée par un traité ?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Oui",
+          "Non"
+        ]
+      },
+      {
+        "id": "828040730",
+        "label": "Si oui, Prénom",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "362865950"
+        }
+      },
+      {
+        "id": "2037043385",
+        "label": "Si oui, Nom",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "362865950"
+        }
+      },
+      {
+        "id": "96069716",
+        "label": "Si oui, quelle fonction",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "362865950"
+        }
+      },
+      {
+        "id": "518860187",
+        "label": "Si oui, pour quel pays",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "362865950"
+        }
+      },
+      {
+        "id": "1523026694",
+        "label": "Y a-t-il un autre directeur de l’entité ?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Oui",
+          "Non"
+        ]
+      }
+    ]
+  },
+  {
+    "key": "S_PM_PP3",
+    "id": 1394553571,
+    "title": "Personne morale - Personne physique directrice 3",
+    "desc": null,
+    "next_key": "S_BENEF1",
+    "route_q": null,
+    "routes": null,
+    "questions": [
+      {
+        "id": "1230915319",
+        "label": "Rôle dans l'entité",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1386666220",
+        "label": "Prénom",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "337795771",
+        "label": "Nom",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1026231541",
+        "label": "Date de naissance",
+        "type": "date",
+        "required": true
+      },
+      {
+        "id": "1673374608",
+        "label": "Ville de naissance",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "356096706",
+        "label": "Pays de naissance",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1836384924",
+        "label": "Numéro et rue de la résidence principale",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1643607756",
+        "label": "Ville de la résidence principale",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "300408450",
+        "label": "Pays de la résidence principale",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1053402697",
+        "label": "Numéro de téléphone",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1728598761",
+        "label": "Adresse mail",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1794262601",
+        "label": "Exercez-vous ou avez-vous exercé au cours de l'année écoulée des fonctions politiques, juridictionnelles ou administratives pour le compte d'un État ou d'une institution publique internationale \ncréée par traité ?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Oui",
+          "Non"
+        ]
+      },
+      {
+        "id": "1864686620",
+        "label": "Si oui, quelle fonction",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "1794262601"
+        }
+      },
+      {
+        "id": "539877700",
+        "label": "Si oui, quel pays?",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "1794262601"
+        }
+      },
+      {
+        "id": "62303895",
+        "label": "L'un des membres de votre famille ou l'un de vos proches collaborateurs exerce-t-il ou a-t-il exercé au cours de l'année écoulée des fonctions politiques, juridictionnelles ou administratives pour le \ncompte d'un État ou d'une institution publique internationale créée par un traité ?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Oui",
+          "Non"
+        ]
+      },
+      {
+        "id": "403710972",
+        "label": "Si oui, Prénom",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "62303895"
+        }
+      },
+      {
+        "id": "31363292",
+        "label": "Si oui, Nom",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "62303895"
+        }
+      },
+      {
+        "id": "320665294",
+        "label": "Si oui, quelle fonction",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "62303895"
+        }
+      },
+      {
+        "id": "889614247",
+        "label": "Si oui, pour quel pays",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "62303895"
+        }
+      }
+    ]
+  },
+  {
+    "key": "S_DIR2_TYPE",
+    "id": 9000002,
+    "title": "Direction de l'entité — 2ᵉ directeur",
+    "desc": null,
+    "next_key": null,
+    "route_q": "9000020",
+    "routes": {
+      "Personne Physique": "S_PM_PP2",
+      "Personne Morale": "S_PM_PM2"
     },
-    {
-        "key":  "S_PP_OBJ",
-        "id":  320966196,
-        "title":  "Personne physique - Objectifs d\u0027investissement",
-        "desc":  null,
-        "next_key":  "S_PP_EXP",
-        "route_q":  null,
-        "routes":  null,
-        "questions":  [
-                          {
-                              "id":  "1943945083",
-                              "label":  "Quel est votre horizon d\u0027investissement",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Court terme (\u003c2 ans)",
-                                              "Moyen terme (2 à 5 ans)",
-                                              "Long terme (plus de 5 ans)"
-                                          ]
-                          },
-                          {
-                              "id":  "470349295",
-                              "label":  "Quel est l\u0027objectif de cet investissement?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Garantir votre capital",
-                                              "Investir un trop plein de cash",
-                                              "Diversifier vos investissements",
-                                              "Créer un complément de revenus",
-                                              "Bénéficier d\u0027un cadre fiscal avantageux",
-                                              "Participer à une aventure entrepreneuriale"
-                                          ]
-                          },
-                          {
-                              "id":  "380060872",
-                              "label":  "A quel point la liquidité est importante pour vous?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "J\u0027ai besoin que mon cash soit disponible à tout instant",
-                                              "Je dispose d\u0027autres investissements liquides me permettants de faire face à un petit imprévu",
-                                              "L\u0027argent immobilisé dans le projet n\u0027est pas nécessaire pour couvrir mes besoins"
-                                          ]
-                          },
-                          {
-                              "id":  "2129584556",
-                              "label":  "Quel profil de risque/retour vous décrit le mieux?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Rendement très faible/risque très faible de perte en capital",
-                                              "Rendement faible/risque faible de perte en capital",
-                                              "Rendement modéré/risque modéré de perte en capital",
-                                              "Rendement élevé/risque élevé de perte en capital",
-                                              "Rendement très élevé/risque très élevé de perte en capital"
-                                          ]
-                          },
-                          {
-                              "id":  "337034162",
-                              "label":  "Quel niveau de pertes considérez vous comme significatif?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Plus de 5%",
-                                              "Plus de 10%",
-                                              "Plus de 15%",
-                                              "Plus de 30%",
-                                              "Plus de 50%"
-                                          ]
-                          }
-                      ]
+    "questions": [
+      {
+        "id": "9000020",
+        "label": "Le deuxième directeur est-il une Personne Physique ou une Personne Morale ?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Personne Physique",
+          "Personne Morale"
+        ]
+      }
+    ]
+  },
+  {
+    "key": "S_PM_PM1",
+    "id": 927472475,
+    "title": "Personne morale - Personne morale directrice 1",
+    "desc": null,
+    "next_key": null,
+    "route_q": "600502774",
+    "routes": {
+      "Oui": "S_DIR2_TYPE",
+      "Non": "S_BENEF1"
     },
-    {
-        "key":  "S_PP_EXP",
-        "id":  1484532440,
-        "title":  "Personne physique - Expérience passée",
-        "desc":  null,
-        "next_key":  "S_KNOW",
-        "route_q":  null,
-        "routes":  null,
-        "questions":  [
-                          {
-                              "id":  "261371451",
-                              "label":  "Une société côtée",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Pas de transaction",
-                                              "Moins de 4 transactions",
-                                              "Entre 4 et 10 transactions",
-                                              "Plus de 10 transactions"
-                                          ]
-                          },
-                          {
-                              "id":  "327815324",
-                              "label":  "Une société non côtée",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Pas de transaction",
-                                              "Moins de 4 transactions",
-                                              "Entre 4 et 10 transactions",
-                                              "Plus de 10 transactions"
-                                          ]
-                          },
-                          {
-                              "id":  "1699528945",
-                              "label":  "Private Equity Immobilier",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Pas de transaction",
-                                              "Moins de 4 transactions",
-                                              "Entre 4 et 10 transactions",
-                                              "Plus de 10 transactions"
-                                          ]
-                          },
-                          {
-                              "id":  "198327256",
-                              "label":  "OPCVM (FCP \u0026 SICAV)",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Pas de transaction",
-                                              "Moins de 4 transactions",
-                                              "Entre 4 et 10 transactions",
-                                              "Plus de 10 transactions"
-                                          ]
-                          },
-                          {
-                              "id":  "1940081352",
-                              "label":  "Obligation simple (obligations d\u0027état ou d\u0027entreprise)",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Pas de transaction",
-                                              "Moins de 4 transactions",
-                                              "Entre 4 et 10 transactions",
-                                              "Plus de 10 transactions"
-                                          ]
-                          },
-                          {
-                              "id":  "1992815523",
-                              "label":  "Obligation Complexe (e.g. obligations binaires)",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Pas de transaction",
-                                              "Moins de 4 transactions",
-                                              "Entre 4 et 10 transactions",
-                                              "Plus de 10 transactions"
-                                          ]
-                          },
-                          {
-                              "id":  "193727846",
-                              "label":  "Avez-vous investit plus de 10 000€ dans les 2 dernières années?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Oui",
-                                              "Non"
-                                          ]
-                          },
-                          {
-                              "id":  "1602853878",
-                              "label":  "Avez-vous investit plus de 50 000€ dans les 5 dernières années?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Oui",
-                                              "Non"
-                                          ]
-                          }
-                      ]
+    "questions": [
+      {
+        "id": "842194537",
+        "label": "Nom de l'entité directrice",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1473169254",
+        "label": "Rôle de l'entité directrice pour l'entité investisseuse",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "744126610",
+        "label": "Numéro SIREN ou équivalent",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "600502774",
+        "label": "Y a-t-il un autre directeur de l’entité ?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Oui",
+          "Non"
+        ]
+      }
+    ]
+  },
+  {
+    "key": "S_PM_PM2",
+    "id": 2093405076,
+    "title": "Personne morale - Personne morale directrice 2",
+    "desc": null,
+    "next_key": null,
+    "route_q": "1645158275",
+    "routes": {
+      "Oui": "S_DIR3_TYPE",
+      "Non": "S_BENEF1"
     },
-    {
-        "key":  "S_PM_INFO",
-        "id":  1062762766,
-        "title":  "Personne Morale - Informations clés",
-        "desc":  null,
-        "next_key":  "S_PM_REP",
-        "route_q":  null,
-        "routes":  null,
-        "questions":  [
-                          {
-                              "id":  "506855968",
-                              "label":  "Nom de l\u0027entité",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1378395362",
-                              "label":  "Numéro SIREN ou équivalent",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1511432004",
-                              "label":  "Code NAF",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1970958151",
-                              "label":  "Forme légale",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "874575396",
-                              "label":  "Date de formation de entité",
-                              "type":  "date",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1356429622",
-                              "label":  "Numéro et rue du siège social",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "790408705",
-                              "label":  "Ville du siège social",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1601823492",
-                              "label":  "Code postal du siège social",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1515806393",
-                              "label":  "Pays  siège social",
-                              "type":  "short_text",
-                              "required":  true
-                          }
-                      ]
+    "questions": [
+      {
+        "id": "89888312",
+        "label": "Nom de l'entité directrice",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1352262805",
+        "label": "Rôle de l'entité directrice pour l'entité investisseuse",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "10468374",
+        "label": "Numéro SIREN ou équivalent",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1645158275",
+        "label": "Y a-t-il un autre directeur de l’entité ?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Oui",
+          "Non"
+        ]
+      }
+    ]
+  },
+  {
+    "key": "S_DIR3_TYPE",
+    "id": 9000003,
+    "title": "Direction de l'entité — 3ᵉ directeur",
+    "desc": null,
+    "next_key": null,
+    "route_q": "9000030",
+    "routes": {
+      "Personne Physique": "S_PM_PP3",
+      "Personne Morale": "S_PM_PM3"
     },
-    {
-        "key":  "S_PM_REP",
-        "id":  2028622676,
-        "title":  "PM - Représentant légal",
-        "desc":  null,
-        "next_key":  "S_PM_TAXES",
-        "route_q":  null,
-        "routes":  null,
-        "questions":  [
-                          {
-                              "id":  "1494348457",
-                              "label":  "Rôle dans l\u0027entité",
-                              "type":  "short_text",
-                              "required":  false
-                          },
-                          {
-                              "id":  "1777151878",
-                              "label":  "Prénom",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "395894247",
-                              "label":  "Nom",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1102712983",
-                              "label":  "Date de naissance",
-                              "type":  "date",
-                              "required":  true
-                          },
-                          {
-                              "id":  "889280405",
-                              "label":  "Ville de naissance",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1157215159",
-                              "label":  "Pays de naissance",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1927016402",
-                              "label":  "Numéro et rue de la résidence principale",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "745767084",
-                              "label":  "Ville de la résidence principale",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1948507521",
-                              "label":  "Pays de la résidence principale",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1677806323",
-                              "label":  "Numéro de téléphone",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "2107055859",
-                              "label":  "Adresse mail",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1347604583",
-                              "label":  "Exercez-vous ou avez-vous exercé au cours de l\u0027année écoulée des fonctions politiques, juridictionnelles ou administratives pour le compte d\u0027un État ou d\u0027une institution publique internationale \ncréée par traité ?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Oui",
-                                              "Non"
-                                          ]
-                          },
-                          {
-                              "id":  "2004753355",
-                              "label":  "Si oui, quelle fonction",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "1347604583"
-                                       }
-                          },
-                          {
-                              "id":  "1116244720",
-                              "label":  "Si oui, quel pays?",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "1347604583"
-                                       }
-                          },
-                          {
-                              "id":  "681849371",
-                              "label":  "L\u0027un des membres de votre famille ou l\u0027un de vos proches collaborateurs exerce-t-il ou a-t-il exercé au cours de l\u0027année écoulée des fonctions politiques, juridictionnelles ou administratives pour le \ncompte d\u0027un État ou d\u0027une institution publique internationale créée par un traité ?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Oui",
-                                              "Non"
-                                          ]
-                          },
-                          {
-                              "id":  "378814026",
-                              "label":  "Si oui, Prénom",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "681849371"
-                                       }
-                          },
-                          {
-                              "id":  "40001079",
-                              "label":  "Si oui, Nom",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "681849371"
-                                       }
-                          },
-                          {
-                              "id":  "2112116697",
-                              "label":  "Si oui, quelle fonction",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "681849371"
-                                       }
-                          },
-                          {
-                              "id":  "1570950460",
-                              "label":  "Si oui, pour quel pays",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "681849371"
-                                       }
-                          }
-                      ]
+    "questions": [
+      {
+        "id": "9000030",
+        "label": "Le troisième directeur est-il une Personne Physique ou une Personne Morale ?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Personne Physique",
+          "Personne Morale"
+        ]
+      }
+    ]
+  },
+  {
+    "key": "S_PM_PM3",
+    "id": 765458800,
+    "title": "Personne morale - Personne morale directrice 3",
+    "desc": null,
+    "next_key": "S_BENEF1",
+    "route_q": null,
+    "routes": null,
+    "questions": [
+      {
+        "id": "1206304513",
+        "label": "Nom de l'entité directrice",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "622083612",
+        "label": "Rôle de l'entité directrice pour l'entité investisseuse",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "240109068",
+        "label": "Numéro SIREN ou équivalent",
+        "type": "short_text",
+        "required": true
+      }
+    ]
+  },
+  {
+    "key": "S_BENEF1",
+    "id": 307675417,
+    "title": "Personne morale - Bénéficiaire effectif 1",
+    "desc": null,
+    "next_key": null,
+    "route_q": "1234415886",
+    "routes": {
+      "Non": "S_KNOW",
+      "Oui": "S_BENEF2"
     },
-    {
-        "key":  "S_PM_TAXES",
-        "id":  279967007,
-        "title":  "Personne morale - Taxes",
-        "desc":  null,
-        "next_key":  "S_PM_EXP",
-        "route_q":  null,
-        "routes":  null,
-        "questions":  [
-                          {
-                              "id":  "1635859904",
-                              "label":  "Pays de résidence fiscal de l\u0027entité",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "955047488",
-                              "label":  "Numéro fiscal (ex. numéro de TVA Français)",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1965678016",
-                              "label":  "L\u0027entité juridique ou l\u0027un de ses membres est-il une personne américaine ou a-t-il l\u0027intention de le devenir ?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Oui",
-                                              "Non"
-                                          ]
-                          },
-                          {
-                              "id":  "2075741470",
-                              "label":  "L\u0027entité légale est : ",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Une entité qui doit être enregistrée ou réglementée pour opérer sur les marchés financiers.",
-                                              "Une société qui répond à deux des critères suivants au niveau individuel : (i) bilan total : 20 000 000 EUR (ii) chiffre d\u0027affaires net : 40 000 000 EUR (iii) capitaux propres : 2 000 000 EUR.",
-                                              "Un gouvernement national ou régional, y compris les organismes publics qui gèrent la dette publique au niveau national ou régional, une banque centrale, une institution internationale ou supranationale telle que la Banque mondiale, le FMI, la BCE ou la BEI, ou toute autre organisation internationale similaire",
-                                              "Un investisseur institutionnel dont l\u0027activité principale consiste à investir dans des instruments financiers, y compris les entités engagées dans la titrisation d\u0027actifs ou d\u0027autres opérations de financement",
-                                              "Aucune des réponses ci-dessus"
-                                          ]
-                          },
-                          {
-                              "id":  "278322012",
-                              "label":  "L\u0027entité légale est-elle côtée?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Oui",
-                                              "Non"
-                                          ]
-                          }
-                      ]
+    "questions": [
+      {
+        "id": "866722243",
+        "label": "Prénom",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "479892127",
+        "label": "Nom",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1814374537",
+        "label": "Date de naissance",
+        "type": "date",
+        "required": true
+      },
+      {
+        "id": "1843967447",
+        "label": "Ville de naissance",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1411257681",
+        "label": "Pays de naissance",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1412440747",
+        "label": "Numéro et rue de la résidence principale",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1827943784",
+        "label": "Ville de la résidence principale",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "847942520",
+        "label": "Pays de la résidence principale",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1402722594",
+        "label": "Numéro de téléphone",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1632206726",
+        "label": "Adresse mail",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1388958396",
+        "label": "Exercez-vous ou avez-vous exercé au cours de l'année écoulée des fonctions politiques, juridictionnelles ou administratives pour le compte d'un État ou d'une institution publique internationale \ncréée par traité ?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Oui",
+          "Non"
+        ]
+      },
+      {
+        "id": "854857171",
+        "label": "Si oui, quelle fonction",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "1388958396"
+        }
+      },
+      {
+        "id": "1089257061",
+        "label": "Si oui, quel pays?",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "1388958396"
+        }
+      },
+      {
+        "id": "2021529656",
+        "label": "L'un des membres de votre famille ou l'un de vos proches collaborateurs exerce-t-il ou a-t-il exercé au cours de l'année écoulée des fonctions politiques, juridictionnelles ou administratives pour le \ncompte d'un État ou d'une institution publique internationale créée par un traité ?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Oui",
+          "Non"
+        ]
+      },
+      {
+        "id": "1906459038",
+        "label": "Si oui, Prénom",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "2021529656"
+        }
+      },
+      {
+        "id": "1919869840",
+        "label": "Si oui, Nom",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "2021529656"
+        }
+      },
+      {
+        "id": "1405709180",
+        "label": "Si oui, quelle fonction",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "2021529656"
+        }
+      },
+      {
+        "id": "631143014",
+        "label": "Si oui, pour quel pays",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "2021529656"
+        }
+      },
+      {
+        "id": "1234415886",
+        "label": "L'entité a t-elle d'autres bénéficiaires effectifs?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Oui",
+          "Non"
+        ]
+      }
+    ]
+  },
+  {
+    "key": "S_BENEF2",
+    "id": 133088654,
+    "title": "Personne morale - Bénéficiaire effectif 2",
+    "desc": null,
+    "next_key": null,
+    "route_q": "131141389",
+    "routes": {
+      "Non": "S_KNOW",
+      "Oui": "S_BENEF3"
     },
-    {
-        "key":  "S_PM_EXP",
-        "id":  1973120866,
-        "title":  "Personne morale - Expérience passée",
-        "desc":  null,
-        "next_key":  "S_PM_FIN",
-        "route_q":  null,
-        "routes":  null,
-        "questions":  [
-                          {
-                              "id":  "1544295588",
-                              "label":  "Une société côtée",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Pas de transaction",
-                                              "Moins de 4 transactions",
-                                              "Entre 4 et 10 transactions",
-                                              "Plus de 10 transactions"
-                                          ]
-                          },
-                          {
-                              "id":  "1434865040",
-                              "label":  "Une société non côtée",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Pas de transaction",
-                                              "Moins de 4 transactions",
-                                              "Entre 4 et 10 transactions",
-                                              "Plus de 10 transactions"
-                                          ]
-                          },
-                          {
-                              "id":  "1310933534",
-                              "label":  "Private Equity Immobilier",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Pas de transaction",
-                                              "Moins de 4 transactions",
-                                              "Entre 4 et 10 transactions",
-                                              "Plus de 10 transactions"
-                                          ]
-                          },
-                          {
-                              "id":  "1793590220",
-                              "label":  "OPCVM (FCP \u0026 SICAV)",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Pas de transaction",
-                                              "Moins de 4 transactions",
-                                              "Entre 4 et 10 transactions",
-                                              "Plus de 10 transactions"
-                                          ]
-                          },
-                          {
-                              "id":  "48350802",
-                              "label":  "Obligation simple (obligation étatique / d\u0027entreprise)",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Pas de transaction",
-                                              "Moins de 4 transactions",
-                                              "Entre 4 et 10 transactions",
-                                              "Plus de 10 transactions"
-                                          ]
-                          },
-                          {
-                              "id":  "384511484",
-                              "label":  "Obligation Complexe (e.g. obligation binaire)",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Pas de transaction",
-                                              "Moins de 4 transactions",
-                                              "Entre 4 et 10 transactions",
-                                              "Plus de 10 transactions"
-                                          ]
-                          },
-                          {
-                              "id":  "2095056655",
-                              "label":  "L\u0027entité légale a-t-elle  investit plus de 10 000€ dans les 2 dernières années?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Oui",
-                                              "Non"
-                                          ]
-                          },
-                          {
-                              "id":  "2032886451",
-                              "label":  "L\u0027entité légale a-t-elle investit plus de 50 000€ dans les 5 dernières années?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Oui",
-                                              "Non"
-                                          ]
-                          }
-                      ]
+    "questions": [
+      {
+        "id": "54667418",
+        "label": "Prénom",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1098325820",
+        "label": "Nom",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "2015135946",
+        "label": "Date de naissance",
+        "type": "date",
+        "required": true
+      },
+      {
+        "id": "1546556353",
+        "label": "Ville de naissance",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "611693011",
+        "label": "Pays de naissance",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "530311853",
+        "label": "Numéro et rue de la résidence principale",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "2142156671",
+        "label": "Ville de la résidence principale",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1572798464",
+        "label": "Pays de la résidence principale",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "517954888",
+        "label": "Numéro de téléphone",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "861363525",
+        "label": "Adresse mail",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "2022132219",
+        "label": "Exercez-vous ou avez-vous exercé au cours de l'année écoulée des fonctions politiques, juridictionnelles ou administratives pour le compte d'un État ou d'une institution publique internationale \ncréée par traité ?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Oui",
+          "Non"
+        ]
+      },
+      {
+        "id": "1007900824",
+        "label": "Si oui, quelle fonction",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "2022132219"
+        }
+      },
+      {
+        "id": "144649819",
+        "label": "Si oui, quel pays?",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "2022132219"
+        }
+      },
+      {
+        "id": "1151715004",
+        "label": "L'un des membres de votre famille ou l'un de vos proches collaborateurs exerce-t-il ou a-t-il exercé au cours de l'année écoulée des fonctions politiques, juridictionnelles ou administratives pour le \ncompte d'un État ou d'une institution publique internationale créée par un traité ?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Oui",
+          "Non"
+        ]
+      },
+      {
+        "id": "1093411562",
+        "label": "Si oui, Prénom",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "1151715004"
+        }
+      },
+      {
+        "id": "1696081148",
+        "label": "Si oui, Nom",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "1151715004"
+        }
+      },
+      {
+        "id": "704437904",
+        "label": "Si oui, quelle fonction",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "1151715004"
+        }
+      },
+      {
+        "id": "926273686",
+        "label": "Si oui, pour quel pays",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "1151715004"
+        }
+      },
+      {
+        "id": "131141389",
+        "label": "L'entité a t-elle d'autres bénéficiaires effectifs?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Oui",
+          "Non"
+        ]
+      }
+    ]
+  },
+  {
+    "key": "S_BENEF3",
+    "id": 1306288871,
+    "title": "Personne morale - Bénéficiaire effectif 3",
+    "desc": null,
+    "next_key": null,
+    "route_q": "1566543364",
+    "routes": {
+      "Non": "S_KNOW",
+      "Oui": "S_BENEF4"
     },
-    {
-        "key":  "S_PM_FIN",
-        "id":  100479695,
-        "title":  "Personne morale - Situation financière",
-        "desc":  null,
-        "next_key":  "S_PM_OBJ",
-        "route_q":  null,
-        "routes":  null,
-        "questions":  [
-                          {
-                              "id":  "59016572",
-                              "label":  "Quelle est l\u0027origine de vos fonds pour cet investissement?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Vente de biens ou de services",
-                                              "Réserves",
-                                              "Evénement exceptionnel",
-                                              "Cash disponible",
-                                              "Autre"
-                                          ]
-                          },
-                          {
-                              "id":  "1578912308",
-                              "label":  "Si autre ou exceptionnel, préciser",
-                              "type":  "short_text",
-                              "required":  false
-                          },
-                          {
-                              "id":  "1503125269",
-                              "label":  "Quelle est l\u0027origine de vos revenus?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Vente de biens ou de services",
-                                              "Réserves",
-                                              "Evénement exceptionnel",
-                                              "Cash disponible",
-                                              "Autre"
-                                          ]
-                          },
-                          {
-                              "id":  "1410100202",
-                              "label":  "Si autre, préciser",
-                              "type":  "short_text",
-                              "required":  false
-                          },
-                          {
-                              "id":  "1227304281",
-                              "label":  "Quel est votre niveau de revenus?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Moins de 40 000€",
-                                              "Entre 40 000€ et 120 000€",
-                                              "Entre 120 000€ et 250 000€",
-                                              "Entre 250 000€ et 500 000€",
-                                              "Plus de 500 000€"
-                                          ]
-                          },
-                          {
-                              "id":  "117827803",
-                              "label":  "Quel est la valeur de votre patrimoine immobilier (net de dette)?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Moins de 100 000€",
-                                              "Entre 100 000€ et 500 000€",
-                                              "Entre 500 000€ et 1 000 000€",
-                                              "Entre 1 000 000€ et 2 000 000€",
-                                              "Plus de 2 000 000€"
-                                          ]
-                          },
-                          {
-                              "id":  "1399632127",
-                              "label":  "Quel est le montant de votre patrimoine hors immobilier (net de dette)?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Moins de 100 000€",
-                                              "Entre 100 000€ et 500 000€",
-                                              "Entre 500 000€ et 1 000 000€",
-                                              "Entre 1 000 000€ et 2 000 000€",
-                                              "Plus de 2 000 000€"
-                                          ]
-                          },
-                          {
-                              "id":  "661048243",
-                              "label":  "Votre situation financière vous permet-elle d\u0027éparger une partie de vos revenus?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Moins de 5 000€",
-                                              "Entre 5 000€ et 20 000€",
-                                              "Entre 20 000€ et 60 000€",
-                                              "Plus de 60 000€"
-                                          ]
-                          },
-                          {
-                              "id":  "1891576165",
-                              "label":  "Comment vont évoluer les revenus de l\u0027entité sur les années à venir?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Mes revenus vont diminuer",
-                                              "Mes revenus vont stagner",
-                                              "Mes revenus vont augmenter en ligne avec l\u0027inflation",
-                                              "Mes revenus vont augmenter plus vite que l\u0027inflation"
-                                          ]
-                          },
-                          {
-                              "id":  "2009520684",
-                              "label":  "Quel niveau de pertes pouvez-vous supporter?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "0%",
-                                              "25%",
-                                              "50%",
-                                              "75%",
-                                              "100%"
-                                          ]
-                          }
-                      ]
-    },
-    {
-        "key":  "S_PM_OBJ",
-        "id":  240033852,
-        "title":  "Personne morale - Objectifs d\u0027investissement",
-        "desc":  null,
-        "next_key":  "S_DIR1_TYPE",
-        "route_q":  null,
-        "routes":  null,
-        "questions":  [
-                          {
-                              "id":  "1646756693",
-                              "label":  "Quel est votre horizon d\u0027investissement",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Très court terme (\u003c1 an)",
-                                              "Court terme (\u003c2 ans)",
-                                              "Moyen terme (2 à 5 ans)",
-                                              "Long terme (plus de 5 ans)"
-                                          ]
-                          },
-                          {
-                              "id":  "1524844479",
-                              "label":  "Quel est l\u0027objectif de cet investissement?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Garantir votre capital",
-                                              "Investir un trop plein de cash",
-                                              "Diversifier vos investissements",
-                                              "Créer un complément de revenus",
-                                              "Bénéficier d\u0027un cadre fiscal avantageux",
-                                              "Participer à une aventure entrepreneuriale"
-                                          ]
-                          },
-                          {
-                              "id":  "851215320",
-                              "label":  "A quel point la liquidité est importante pour l\u0027entité?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "L\u0027entité a besoin que mon cash soit disponible à tout instant",
-                                              "L\u0027entité dispose d\u0027autres investissements liquides permettant de faire face à un petit imprévu",
-                                              "L\u0027argent immobilisé dans le projet n\u0027est pas nécessaire pour couvrir les besoins de l\u0027entité"
-                                          ]
-                          },
-                          {
-                              "id":  "1933743099",
-                              "label":  "Quel profil de risque/retour décrit le mieux l\u0027entité?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Rendement très faible/risque très faible de perte en capital",
-                                              "Rendement faible/risque faible de perte en capital",
-                                              "Rendement modéré/risque modéré de perte en capital",
-                                              "Rendement élevé/risque élevé de perte en capital",
-                                              "Rendement très élevé/risque très élevé de perte en capital"
-                                          ]
-                          },
-                          {
-                              "id":  "1226427755",
-                              "label":  "Quel niveau de pertes l\u0027entité considère t-elle comme significatif?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Plus de 5%",
-                                              "Plus de 10%",
-                                              "Plus de 15%",
-                                              "Plus de 30%",
-                                              "Plus de 50%"
-                                          ]
-                          }
-                      ]
-    },
-    {
-        "key":  "S_DIR1_TYPE",
-        "id":  9000001,
-        "title":  "Direction de l’entité",
-        "desc":  null,
-        "next_key":  null,
-        "route_q":  "9000010",
-        "routes":  {
-                       "Personne Physique":  "S_PM_PP1",
-                       "Personne Morale":  "S_PM_PM1"
-                   },
-        "questions":  [
-                          {
-                              "id":  "9000010",
-                              "label":  "Le premier directeur de l’entité est-il une Personne Physique ou une Personne Morale ?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Personne Physique",
-                                              "Personne Morale"
-                                          ]
-                          }
-                      ]
-    },
-    {
-        "key":  "S_PM_PP1",
-        "id":  651841427,
-        "title":  "Personne morale - Personnes physiques directrices 1",
-        "desc":  null,
-        "next_key":  null,
-        "route_q":  "1913087764",
-        "routes":  {
-                       "Oui":  "S_DIR2_TYPE",
-                       "Non":  "S_BENEF1"
-                   },
-        "questions":  [
-                          {
-                              "id":  "1349695824",
-                              "label":  "Rôle dans l\u0027entité",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "174379931",
-                              "label":  "Nom",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "839483707",
-                              "label":  "Date de naissance",
-                              "type":  "date",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1099351935",
-                              "label":  "Ville de naissance",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1293800074",
-                              "label":  "Pays de naissance",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "317112496",
-                              "label":  "Numéro et rue de la résidence principale",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1624244163",
-                              "label":  "Ville de la résidence principale",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1714715770",
-                              "label":  "Pays de la résidence principale",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "528220126",
-                              "label":  "Numéro de téléphone",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1065791807",
-                              "label":  "Adresse mail",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1971521065",
-                              "label":  "Exercez-vous ou avez-vous exercé au cours de l\u0027année écoulée des fonctions politiques, juridictionnelles ou administratives pour le compte d\u0027un État ou d\u0027une institution publique internationale \ncréée par traité ?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Oui",
-                                              "Non"
-                                          ]
-                          },
-                          {
-                              "id":  "665314614",
-                              "label":  "Si oui, quelle fonction",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "1971521065"
-                                       }
-                          },
-                          {
-                              "id":  "584920650",
-                              "label":  "Si oui, quel pays?",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "1971521065"
-                                       }
-                          },
-                          {
-                              "id":  "1085532282",
-                              "label":  "L\u0027un des membres de votre famille ou l\u0027un de vos proches collaborateurs exerce-t-il ou a-t-il exercé au cours de l\u0027année écoulée des fonctions politiques, juridictionnelles ou administratives pour le \ncompte d\u0027un État ou d\u0027une institution publique internationale créée par un traité ?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Oui",
-                                              "Non"
-                                          ]
-                          },
-                          {
-                              "id":  "387030809",
-                              "label":  "Si oui, Prénom",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "1085532282"
-                                       }
-                          },
-                          {
-                              "id":  "1225336690",
-                              "label":  "Si oui, Nom",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "1085532282"
-                                       }
-                          },
-                          {
-                              "id":  "697144904",
-                              "label":  "Si oui, quelle fonction",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "1085532282"
-                                       }
-                          },
-                          {
-                              "id":  "1720587728",
-                              "label":  "Si oui, pour quel pays",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "1085532282"
-                                       }
-                          },
-                          {
-                              "id":  "1913087764",
-                              "label":  "Y a-t-il un autre directeur de l’entité ?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Oui",
-                                              "Non"
-                                          ]
-                          }
-                      ]
-    },
-    {
-        "key":  "S_PM_PP2",
-        "id":  1683237828,
-        "title":  "Personne morale - Personne physique directrice 2",
-        "desc":  null,
-        "next_key":  null,
-        "route_q":  "1523026694",
-        "routes":  {
-                       "Oui":  "S_DIR3_TYPE",
-                       "Non":  "S_BENEF1"
-                   },
-        "questions":  [
-                          {
-                              "id":  "1596701272",
-                              "label":  "Rôle dans l\u0027entité",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1877167924",
-                              "label":  "Prénom",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "801825001",
-                              "label":  "Nom",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "875038960",
-                              "label":  "Date de naissance",
-                              "type":  "date",
-                              "required":  true
-                          },
-                          {
-                              "id":  "957885191",
-                              "label":  "Ville de naissance",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "217721567",
-                              "label":  "Pays de naissance",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1557587360",
-                              "label":  "Numéro et rue de la résidence principale",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "973745276",
-                              "label":  "Ville de la résidence principale",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "179726453",
-                              "label":  "Pays de la résidence principale",
-                              "type":  "short_text",
-                              "required":  false
-                          },
-                          {
-                              "id":  "1398683866",
-                              "label":  "Numéro de téléphone",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "260087771",
-                              "label":  "Adresse mail",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1765859924",
-                              "label":  "Exercez-vous ou avez-vous exercé au cours de l\u0027année écoulée des fonctions politiques, juridictionnelles ou administratives pour le compte d\u0027un État ou d\u0027une institution publique internationale \ncréée par traité ?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Oui",
-                                              "Non"
-                                          ]
-                          },
-                          {
-                              "id":  "332144581",
-                              "label":  "Si oui, quelle fonction",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "1765859924"
-                                       }
-                          },
-                          {
-                              "id":  "274816506",
-                              "label":  "Si oui, quel pays?",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "1765859924"
-                                       }
-                          },
-                          {
-                              "id":  "362865950",
-                              "label":  "L\u0027un des membres de votre famille ou l\u0027un de vos proches collaborateurs exerce-t-il ou a-t-il exercé au cours de l\u0027année écoulée des fonctions politiques, juridictionnelles ou administratives pour le \ncompte d\u0027un État ou d\u0027une institution publique internationale créée par un traité ?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Oui",
-                                              "Non"
-                                          ]
-                          },
-                          {
-                              "id":  "828040730",
-                              "label":  "Si oui, Prénom",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "362865950"
-                                       }
-                          },
-                          {
-                              "id":  "2037043385",
-                              "label":  "Si oui, Nom",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "362865950"
-                                       }
-                          },
-                          {
-                              "id":  "96069716",
-                              "label":  "Si oui, quelle fonction",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "362865950"
-                                       }
-                          },
-                          {
-                              "id":  "518860187",
-                              "label":  "Si oui, pour quel pays",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "362865950"
-                                       }
-                          },
-                          {
-                              "id":  "1523026694",
-                              "label":  "Y a-t-il un autre directeur de l’entité ?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Oui",
-                                              "Non"
-                                          ]
-                          }
-                      ]
-    },
-    {
-        "key":  "S_PM_PP3",
-        "id":  1394553571,
-        "title":  "Personne morale - Personne physique directrice 3",
-        "desc":  null,
-        "next_key":  "S_BENEF1",
-        "route_q":  null,
-        "routes":  null,
-        "questions":  [
-                          {
-                              "id":  "1230915319",
-                              "label":  "Rôle dans l\u0027entité",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1386666220",
-                              "label":  "Prénom",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "337795771",
-                              "label":  "Nom",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1026231541",
-                              "label":  "Date de naissance",
-                              "type":  "date",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1673374608",
-                              "label":  "Ville de naissance",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "356096706",
-                              "label":  "Pays de naissance",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1836384924",
-                              "label":  "Numéro et rue de la résidence principale",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1643607756",
-                              "label":  "Ville de la résidence principale",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "300408450",
-                              "label":  "Pays de la résidence principale",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1053402697",
-                              "label":  "Numéro de téléphone",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1728598761",
-                              "label":  "Adresse mail",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1794262601",
-                              "label":  "Exercez-vous ou avez-vous exercé au cours de l\u0027année écoulée des fonctions politiques, juridictionnelles ou administratives pour le compte d\u0027un État ou d\u0027une institution publique internationale \ncréée par traité ?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Oui",
-                                              "Non"
-                                          ]
-                          },
-                          {
-                              "id":  "1864686620",
-                              "label":  "Si oui, quelle fonction",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "1794262601"
-                                       }
-                          },
-                          {
-                              "id":  "539877700",
-                              "label":  "Si oui, quel pays?",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "1794262601"
-                                       }
-                          },
-                          {
-                              "id":  "62303895",
-                              "label":  "L\u0027un des membres de votre famille ou l\u0027un de vos proches collaborateurs exerce-t-il ou a-t-il exercé au cours de l\u0027année écoulée des fonctions politiques, juridictionnelles ou administratives pour le \ncompte d\u0027un État ou d\u0027une institution publique internationale créée par un traité ?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Oui",
-                                              "Non"
-                                          ]
-                          },
-                          {
-                              "id":  "403710972",
-                              "label":  "Si oui, Prénom",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "62303895"
-                                       }
-                          },
-                          {
-                              "id":  "31363292",
-                              "label":  "Si oui, Nom",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "62303895"
-                                       }
-                          },
-                          {
-                              "id":  "320665294",
-                              "label":  "Si oui, quelle fonction",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "62303895"
-                                       }
-                          },
-                          {
-                              "id":  "889614247",
-                              "label":  "Si oui, pour quel pays",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "62303895"
-                                       }
-                          }
-                      ]
-    },
-    {
-        "key":  "S_DIR2_TYPE",
-        "id":  9000002,
-        "title":  "Direction de l\u0027entité — 2ᵉ directeur",
-        "desc":  null,
-        "next_key":  null,
-        "route_q":  "9000020",
-        "routes":  {
-                       "Personne Physique":  "S_PM_PP2",
-                       "Personne Morale":  "S_PM_PM2"
-                   },
-        "questions":  [
-                          {
-                              "id":  "9000020",
-                              "label":  "Le deuxième directeur est-il une Personne Physique ou une Personne Morale ?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Personne Physique",
-                                              "Personne Morale"
-                                          ]
-                          }
-                      ]
-    },
-    {
-        "key":  "S_PM_PM1",
-        "id":  927472475,
-        "title":  "Personne morale - Personne morale directrice 1",
-        "desc":  null,
-        "next_key":  null,
-        "route_q":  "600502774",
-        "routes":  {
-                       "Oui":  "S_DIR2_TYPE",
-                       "Non":  "S_BENEF1"
-                   },
-        "questions":  [
-                          {
-                              "id":  "842194537",
-                              "label":  "Nom de l\u0027entité directrice",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1473169254",
-                              "label":  "Rôle de l\u0027entité directrice pour l\u0027entité investisseuse",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "744126610",
-                              "label":  "Numéro SIREN ou équivalent",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "600502774",
-                              "label":  "Y a-t-il un autre directeur de l’entité ?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Oui",
-                                              "Non"
-                                          ]
-                          }
-                      ]
-    },
-    {
-        "key":  "S_PM_PM2",
-        "id":  2093405076,
-        "title":  "Personne morale - Personne morale directrice 2",
-        "desc":  null,
-        "next_key":  null,
-        "route_q":  "1645158275",
-        "routes":  {
-                       "Oui":  "S_DIR3_TYPE",
-                       "Non":  "S_BENEF1"
-                   },
-        "questions":  [
-                          {
-                              "id":  "89888312",
-                              "label":  "Nom de l\u0027entité directrice",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1352262805",
-                              "label":  "Rôle de l\u0027entité directrice pour l\u0027entité investisseuse",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "10468374",
-                              "label":  "Numéro SIREN ou équivalent",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1645158275",
-                              "label":  "Y a-t-il un autre directeur de l’entité ?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Oui",
-                                              "Non"
-                                          ]
-                          }
-                      ]
-    },
-    {
-        "key":  "S_DIR3_TYPE",
-        "id":  9000003,
-        "title":  "Direction de l\u0027entité — 3ᵉ directeur",
-        "desc":  null,
-        "next_key":  null,
-        "route_q":  "9000030",
-        "routes":  {
-                       "Personne Physique":  "S_PM_PP3",
-                       "Personne Morale":  "S_PM_PM3"
-                   },
-        "questions":  [
-                          {
-                              "id":  "9000030",
-                              "label":  "Le troisième directeur est-il une Personne Physique ou une Personne Morale ?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Personne Physique",
-                                              "Personne Morale"
-                                          ]
-                          }
-                      ]
-    },
-    {
-        "key":  "S_PM_PM3",
-        "id":  765458800,
-        "title":  "Personne morale - Personne morale directrice 3",
-        "desc":  null,
-        "next_key":  "S_BENEF1",
-        "route_q":  null,
-        "routes":  null,
-        "questions":  [
-                          {
-                              "id":  "1206304513",
-                              "label":  "Nom de l\u0027entité directrice",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "622083612",
-                              "label":  "Rôle de l\u0027entité directrice pour l\u0027entité investisseuse",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "240109068",
-                              "label":  "Numéro SIREN ou équivalent",
-                              "type":  "short_text",
-                              "required":  true
-                          }
-                      ]
-    },
-    {
-        "key":  "S_BENEF1",
-        "id":  307675417,
-        "title":  "Personne morale - Bénéficiaire effectif 1",
-        "desc":  null,
-        "next_key":  null,
-        "route_q":  "1234415886",
-        "routes":  {
-                       "Non":  "S_KNOW",
-                       "Oui":  "S_BENEF2"
-                   },
-        "questions":  [
-                          {
-                              "id":  "866722243",
-                              "label":  "Prénom",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "479892127",
-                              "label":  "Nom",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1814374537",
-                              "label":  "Date de naissance",
-                              "type":  "date",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1843967447",
-                              "label":  "Ville de naissance",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1411257681",
-                              "label":  "Pays de naissance",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1412440747",
-                              "label":  "Numéro et rue de la résidence principale",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1827943784",
-                              "label":  "Ville de la résidence principale",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "847942520",
-                              "label":  "Pays de la résidence principale",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1402722594",
-                              "label":  "Numéro de téléphone",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1632206726",
-                              "label":  "Adresse mail",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1388958396",
-                              "label":  "Exercez-vous ou avez-vous exercé au cours de l\u0027année écoulée des fonctions politiques, juridictionnelles ou administratives pour le compte d\u0027un État ou d\u0027une institution publique internationale \ncréée par traité ?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Oui",
-                                              "Non"
-                                          ]
-                          },
-                          {
-                              "id":  "854857171",
-                              "label":  "Si oui, quelle fonction",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "1388958396"
-                                       }
-                          },
-                          {
-                              "id":  "1089257061",
-                              "label":  "Si oui, quel pays?",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "1388958396"
-                                       }
-                          },
-                          {
-                              "id":  "2021529656",
-                              "label":  "L\u0027un des membres de votre famille ou l\u0027un de vos proches collaborateurs exerce-t-il ou a-t-il exercé au cours de l\u0027année écoulée des fonctions politiques, juridictionnelles ou administratives pour le \ncompte d\u0027un État ou d\u0027une institution publique internationale créée par un traité ?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Oui",
-                                              "Non"
-                                          ]
-                          },
-                          {
-                              "id":  "1906459038",
-                              "label":  "Si oui, Prénom",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "2021529656"
-                                       }
-                          },
-                          {
-                              "id":  "1919869840",
-                              "label":  "Si oui, Nom",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "2021529656"
-                                       }
-                          },
-                          {
-                              "id":  "1405709180",
-                              "label":  "Si oui, quelle fonction",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "2021529656"
-                                       }
-                          },
-                          {
-                              "id":  "631143014",
-                              "label":  "Si oui, pour quel pays",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "2021529656"
-                                       }
-                          },
-                          {
-                              "id":  "1234415886",
-                              "label":  "L\u0027entité a t-elle d\u0027autres bénéficiaires effectifs?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Oui",
-                                              "Non"
-                                          ]
-                          }
-                      ]
-    },
-    {
-        "key":  "S_BENEF2",
-        "id":  133088654,
-        "title":  "Personne morale - Bénéficiaire effectif 2",
-        "desc":  null,
-        "next_key":  null,
-        "route_q":  "131141389",
-        "routes":  {
-                       "Non":  "S_KNOW",
-                       "Oui":  "S_BENEF3"
-                   },
-        "questions":  [
-                          {
-                              "id":  "54667418",
-                              "label":  "Prénom",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1098325820",
-                              "label":  "Nom",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "2015135946",
-                              "label":  "Date de naissance",
-                              "type":  "date",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1546556353",
-                              "label":  "Ville de naissance",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "611693011",
-                              "label":  "Pays de naissance",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "530311853",
-                              "label":  "Numéro et rue de la résidence principale",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "2142156671",
-                              "label":  "Ville de la résidence principale",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1572798464",
-                              "label":  "Pays de la résidence principale",
-                              "type":  "short_text",
-                              "required":  false
-                          },
-                          {
-                              "id":  "517954888",
-                              "label":  "Numéro de téléphone",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "861363525",
-                              "label":  "Adresse mail",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "2022132219",
-                              "label":  "Exercez-vous ou avez-vous exercé au cours de l\u0027année écoulée des fonctions politiques, juridictionnelles ou administratives pour le compte d\u0027un État ou d\u0027une institution publique internationale \ncréée par traité ?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Oui",
-                                              "Non"
-                                          ]
-                          },
-                          {
-                              "id":  "1007900824",
-                              "label":  "Si oui, quelle fonction",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "2022132219"
-                                       }
-                          },
-                          {
-                              "id":  "144649819",
-                              "label":  "Si oui, quel pays?",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "2022132219"
-                                       }
-                          },
-                          {
-                              "id":  "1151715004",
-                              "label":  "L\u0027un des membres de votre famille ou l\u0027un de vos proches collaborateurs exerce-t-il ou a-t-il exercé au cours de l\u0027année écoulée des fonctions politiques, juridictionnelles ou administratives pour le \ncompte d\u0027un État ou d\u0027une institution publique internationale créée par un traité ?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Oui",
-                                              "Non"
-                                          ]
-                          },
-                          {
-                              "id":  "1093411562",
-                              "label":  "Si oui, Prénom",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "1151715004"
-                                       }
-                          },
-                          {
-                              "id":  "1696081148",
-                              "label":  "Si oui, Nom",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "1151715004"
-                                       }
-                          },
-                          {
-                              "id":  "704437904",
-                              "label":  "Si oui, quelle fonction",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "1151715004"
-                                       }
-                          },
-                          {
-                              "id":  "926273686",
-                              "label":  "Si oui, pour quel pays",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "1151715004"
-                                       }
-                          },
-                          {
-                              "id":  "131141389",
-                              "label":  "L\u0027entité a t-elle d\u0027autres bénéficiaires effectifs?",
-                              "type":  "radio",
-                              "required":  false,
-                              "options":  [
-                                              "Oui",
-                                              "Non"
-                                          ]
-                          }
-                      ]
-    },
-    {
-        "key":  "S_BENEF3",
-        "id":  1306288871,
-        "title":  "Personne morale - Bénéficiaire effectif 3",
-        "desc":  null,
-        "next_key":  null,
-        "route_q":  "1566543364",
-        "routes":  {
-                       "Non":  "S_KNOW",
-                       "Oui":  "S_BENEF4"
-                   },
-        "questions":  [
-                          {
-                              "id":  "392459629",
-                              "label":  "Prénom",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1997858646",
-                              "label":  "Nom",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "143612172",
-                              "label":  "Date de naissance",
-                              "type":  "date",
-                              "required":  true
-                          },
-                          {
-                              "id":  "53600286",
-                              "label":  "Ville de naissance",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "682077673",
-                              "label":  "Pays de naissance",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1926721156",
-                              "label":  "Numéro et rue de la résidence principale",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1837474108",
-                              "label":  "Ville de la résidence principale",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1259469105",
-                              "label":  "Pays de la résidence principale",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "548087661",
-                              "label":  "Numéro de téléphone",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1247808087",
-                              "label":  "Adresse mail",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "594493863",
-                              "label":  "Exercez-vous ou avez-vous exercé au cours de l\u0027année écoulée des fonctions politiques, juridictionnelles ou administratives pour le compte d\u0027un État ou d\u0027une institution publique internationale \ncréée par traité ?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Oui",
-                                              "Non"
-                                          ]
-                          },
-                          {
-                              "id":  "1914685446",
-                              "label":  "Si oui, quelle fonction",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "594493863"
-                                       }
-                          },
-                          {
-                              "id":  "1356375422",
-                              "label":  "Si oui, quel pays?",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "594493863"
-                                       }
-                          },
-                          {
-                              "id":  "857562714",
-                              "label":  "L\u0027un des membres de votre famille ou l\u0027un de vos proches collaborateurs exerce-t-il ou a-t-il exercé au cours de l\u0027année écoulée des fonctions politiques, juridictionnelles ou administratives pour le \ncompte d\u0027un État ou d\u0027une institution publique internationale créée par un traité ?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Oui",
-                                              "Non"
-                                          ]
-                          },
-                          {
-                              "id":  "2030528523",
-                              "label":  "Si oui, Prénom",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "857562714"
-                                       }
-                          },
-                          {
-                              "id":  "1259674592",
-                              "label":  "Si oui, Nom",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "857562714"
-                                       }
-                          },
-                          {
-                              "id":  "1473566183",
-                              "label":  "Si oui, quelle fonction",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "857562714"
-                                       }
-                          },
-                          {
-                              "id":  "578876438",
-                              "label":  "Si oui, pour quel pays",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "857562714"
-                                       }
-                          },
-                          {
-                              "id":  "1566543364",
-                              "label":  "L\u0027entité a t-elle d\u0027autres bénéficiaires effectifs?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Oui",
-                                              "Non"
-                                          ]
-                          }
-                      ]
-    },
-    {
-        "key":  "S_BENEF4",
-        "id":  554083025,
-        "title":  "Personne morale - Bénéficiaire effectif 4",
-        "desc":  null,
-        "next_key":  "S_KNOW",
-        "route_q":  null,
-        "routes":  null,
-        "questions":  [
-                          {
-                              "id":  "1771389023",
-                              "label":  "Prénom",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "812163750",
-                              "label":  "Nom",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "836165784",
-                              "label":  "Date de naissance",
-                              "type":  "date",
-                              "required":  true
-                          },
-                          {
-                              "id":  "2046971178",
-                              "label":  "Ville de naissance",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "518553971",
-                              "label":  "Pays de naissance",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "226377828",
-                              "label":  "Numéro et rue de la résidence principale",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "39858019",
-                              "label":  "Ville de la résidence principale",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1725546360",
-                              "label":  "Pays de la résidence principale",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "208807992",
-                              "label":  "Numéro de téléphone",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "285531265",
-                              "label":  "Adresse mail",
-                              "type":  "short_text",
-                              "required":  true
-                          },
-                          {
-                              "id":  "1361806416",
-                              "label":  "Exercez-vous ou avez-vous exercé au cours de l\u0027année écoulée des fonctions politiques, juridictionnelles ou administratives pour le compte d\u0027un État ou d\u0027une institution publique internationale \ncréée par traité ?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Oui",
-                                              "Non"
-                                          ]
-                          },
-                          {
-                              "id":  "1390577035",
-                              "label":  "Si oui, quelle fonction",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "1361806416"
-                                       }
-                          },
-                          {
-                              "id":  "164402879",
-                              "label":  "Si oui, quel pays?",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "1361806416"
-                                       }
-                          },
-                          {
-                              "id":  "12120154",
-                              "label":  "L\u0027un des membres de votre famille ou l\u0027un de vos proches collaborateurs exerce-t-il ou a-t-il exercé au cours de l\u0027année écoulée des fonctions politiques, juridictionnelles ou administratives pour le \ncompte d\u0027un État ou d\u0027une institution publique internationale créée par un traité ?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Oui",
-                                              "Non"
-                                          ]
-                          },
-                          {
-                              "id":  "266804918",
-                              "label":  "Si oui, Prénom",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "12120154"
-                                       }
-                          },
-                          {
-                              "id":  "364244228",
-                              "label":  "Si oui, Nom",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "12120154"
-                                       }
-                          },
-                          {
-                              "id":  "1696117810",
-                              "label":  "Si oui, quelle fonction",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "12120154"
-                                       }
-                          },
-                          {
-                              "id":  "1513965620",
-                              "label":  "Si oui, pour quel pays",
-                              "type":  "short_text",
-                              "required":  false,
-                              "cond":  {
-                                           "show_when":  "Oui",
-                                           "parent":  "12120154"
-                                       }
-                          }
-                      ]
-    },
-    {
-        "key":  "S_KNOW",
-        "id":  167832345,
-        "title":  "Connaissance des fonds fermés",
-        "desc":  null,
-        "next_key":  "S_CERT",
-        "route_q":  null,
-        "routes":  null,
-        "questions":  [
-                          {
-                              "id":  "475812409",
-                              "label":  "Comprenez-vous que l\u0027investissement dans un fonds fermé comporte un risque de perte en capital, pouvant potentiellement aboutir à la perte totale de votre investissement initial ?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Oui",
-                                              "Non"
-                                          ]
-                          },
-                          {
-                              "id":  "1741662817",
-                              "label":  "En investissant dans un fonds non coté, mon investissement est-il liquide et me sera-t-il remboursé immédiatement ?",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Oui",
-                                              "Non"
-                                          ]
-                          },
-                          {
-                              "id":  "1642577556",
-                              "label":  "Un fonds non coté aura chaque année des performances financières identiques.",
-                              "type":  "radio",
-                              "required":  true,
-                              "options":  [
-                                              "Vrai",
-                                              "Faux"
-                                          ]
-                          }
-                      ]
-    },
-    {
-        "key":  "S_CERT",
-        "id":  1307751563,
-        "title":  "Certification de validité des informations",
-        "desc":  null,
-        "next_key":  null,
-        "route_q":  null,
-        "routes":  null,
-        "questions":  [
-                          {
-                              "id":  "183406263",
-                              "label":  "Je confirme que les informations ci-dessus sont exactes et déclare sur l\u0027honneur qu\u0027elles sont conformes à ma situation (ou à celle de l\u0027entité que je représente), notamment en ce qui concerne la nationalité et la ou les résidences fiscales.\n\nJe certifie qu\u0027il n\u0027existe aucune autre résidence fiscale que celle(s) déclarée(s) dans le présent document. Je reconnais avoir été informé que la collecte de ces informations est obligatoire.\n\nJe déclare avoir été pleinement informé que les entreprises d\u0027investissement sont tenues de fournir des informations sur les résidents fiscaux des pays signataires de la norme de l\u0027OCDE en matière d\u0027échange d\u0027informations aux administrations fiscales de l\u0027OCDE via l\u0027administration fiscale française.\n\nJe déclare assumer l\u0027entière responsabilité des réponses fournies.\n\nJe m\u0027engage à informer immédiatement le gestionnaire du fonds de tout changement susceptible d\u0027avoir une incidence sur les informations fournies dans le présent document.",
-                              "type":  "checkbox",
-                              "required":  true,
-                              "options":  [
-                                              "Confirmer"
-                                          ]
-                          }
-                      ]
-    }
+    "questions": [
+      {
+        "id": "392459629",
+        "label": "Prénom",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1997858646",
+        "label": "Nom",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "143612172",
+        "label": "Date de naissance",
+        "type": "date",
+        "required": true
+      },
+      {
+        "id": "53600286",
+        "label": "Ville de naissance",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "682077673",
+        "label": "Pays de naissance",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1926721156",
+        "label": "Numéro et rue de la résidence principale",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1837474108",
+        "label": "Ville de la résidence principale",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1259469105",
+        "label": "Pays de la résidence principale",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "548087661",
+        "label": "Numéro de téléphone",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1247808087",
+        "label": "Adresse mail",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "594493863",
+        "label": "Exercez-vous ou avez-vous exercé au cours de l'année écoulée des fonctions politiques, juridictionnelles ou administratives pour le compte d'un État ou d'une institution publique internationale \ncréée par traité ?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Oui",
+          "Non"
+        ]
+      },
+      {
+        "id": "1914685446",
+        "label": "Si oui, quelle fonction",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "594493863"
+        }
+      },
+      {
+        "id": "1356375422",
+        "label": "Si oui, quel pays?",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "594493863"
+        }
+      },
+      {
+        "id": "857562714",
+        "label": "L'un des membres de votre famille ou l'un de vos proches collaborateurs exerce-t-il ou a-t-il exercé au cours de l'année écoulée des fonctions politiques, juridictionnelles ou administratives pour le \ncompte d'un État ou d'une institution publique internationale créée par un traité ?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Oui",
+          "Non"
+        ]
+      },
+      {
+        "id": "2030528523",
+        "label": "Si oui, Prénom",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "857562714"
+        }
+      },
+      {
+        "id": "1259674592",
+        "label": "Si oui, Nom",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "857562714"
+        }
+      },
+      {
+        "id": "1473566183",
+        "label": "Si oui, quelle fonction",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "857562714"
+        }
+      },
+      {
+        "id": "578876438",
+        "label": "Si oui, pour quel pays",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "857562714"
+        }
+      },
+      {
+        "id": "1566543364",
+        "label": "L'entité a t-elle d'autres bénéficiaires effectifs?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Oui",
+          "Non"
+        ]
+      }
+    ]
+  },
+  {
+    "key": "S_BENEF4",
+    "id": 554083025,
+    "title": "Personne morale - Bénéficiaire effectif 4",
+    "desc": null,
+    "next_key": "S_KNOW",
+    "route_q": null,
+    "routes": null,
+    "questions": [
+      {
+        "id": "1771389023",
+        "label": "Prénom",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "812163750",
+        "label": "Nom",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "836165784",
+        "label": "Date de naissance",
+        "type": "date",
+        "required": true
+      },
+      {
+        "id": "2046971178",
+        "label": "Ville de naissance",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "518553971",
+        "label": "Pays de naissance",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "226377828",
+        "label": "Numéro et rue de la résidence principale",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "39858019",
+        "label": "Ville de la résidence principale",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1725546360",
+        "label": "Pays de la résidence principale",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "208807992",
+        "label": "Numéro de téléphone",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "285531265",
+        "label": "Adresse mail",
+        "type": "short_text",
+        "required": true
+      },
+      {
+        "id": "1361806416",
+        "label": "Exercez-vous ou avez-vous exercé au cours de l'année écoulée des fonctions politiques, juridictionnelles ou administratives pour le compte d'un État ou d'une institution publique internationale \ncréée par traité ?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Oui",
+          "Non"
+        ]
+      },
+      {
+        "id": "1390577035",
+        "label": "Si oui, quelle fonction",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "1361806416"
+        }
+      },
+      {
+        "id": "164402879",
+        "label": "Si oui, quel pays?",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "1361806416"
+        }
+      },
+      {
+        "id": "12120154",
+        "label": "L'un des membres de votre famille ou l'un de vos proches collaborateurs exerce-t-il ou a-t-il exercé au cours de l'année écoulée des fonctions politiques, juridictionnelles ou administratives pour le \ncompte d'un État ou d'une institution publique internationale créée par un traité ?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Oui",
+          "Non"
+        ]
+      },
+      {
+        "id": "266804918",
+        "label": "Si oui, Prénom",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "12120154"
+        }
+      },
+      {
+        "id": "364244228",
+        "label": "Si oui, Nom",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "12120154"
+        }
+      },
+      {
+        "id": "1696117810",
+        "label": "Si oui, quelle fonction",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "12120154"
+        }
+      },
+      {
+        "id": "1513965620",
+        "label": "Si oui, pour quel pays",
+        "type": "short_text",
+        "required": false,
+        "cond": {
+          "show_when": [
+            "Oui"
+          ],
+          "parent": "12120154"
+        }
+      }
+    ]
+  },
+  {
+    "key": "S_KNOW",
+    "id": 167832345,
+    "title": "Connaissance des fonds fermés",
+    "desc": null,
+    "next_key": "S_CERT",
+    "route_q": null,
+    "routes": null,
+    "questions": [
+      {
+        "id": "475812409",
+        "label": "Comprenez-vous que l'investissement dans un fonds fermé comporte un risque de perte en capital, pouvant potentiellement aboutir à la perte totale de votre investissement initial ?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Oui",
+          "Non"
+        ]
+      },
+      {
+        "id": "1741662817",
+        "label": "En investissant dans un fonds non coté, mon investissement est-il liquide et me sera-t-il remboursé immédiatement ?",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Oui",
+          "Non"
+        ]
+      },
+      {
+        "id": "1642577556",
+        "label": "Un fonds non coté aura chaque année des performances financières identiques.",
+        "type": "radio",
+        "required": true,
+        "options": [
+          "Vrai",
+          "Faux"
+        ]
+      }
+    ]
+  },
+  {
+    "key": "S_CERT",
+    "id": 1307751563,
+    "title": "Certification de validité des informations",
+    "desc": null,
+    "next_key": null,
+    "route_q": null,
+    "routes": null,
+    "questions": [
+      {
+        "id": "183406263",
+        "label": "Je confirme que les informations ci-dessus sont exactes et déclare sur l'honneur qu'elles sont conformes à ma situation (ou à celle de l'entité que je représente), notamment en ce qui concerne la nationalité et la ou les résidences fiscales.\n\nJe certifie qu'il n'existe aucune autre résidence fiscale que celle(s) déclarée(s) dans le présent document. Je reconnais avoir été informé que la collecte de ces informations est obligatoire.\n\nJe déclare avoir été pleinement informé que les entreprises d'investissement sont tenues de fournir des informations sur les résidents fiscaux des pays signataires de la norme de l'OCDE en matière d'échange d'informations aux administrations fiscales de l'OCDE via l'administration fiscale française.\n\nJe déclare assumer l'entière responsabilité des réponses fournies.\n\nJe m'engage à informer immédiatement le gestionnaire du fonds de tout changement susceptible d'avoir une incidence sur les informations fournies dans le présent document.",
+        "type": "checkbox",
+        "required": true,
+        "options": [
+          "Confirmer"
+        ]
+      }
+    ]
+  }
 ];
 
 
@@ -2761,7 +2902,9 @@
 
   function renderQuestion(q) {
     const required = q.required ? '<span class="star">*</span>' : '';
-    const condAttr = q.cond ? `data-cond-parent="${q.cond.parent}" data-cond-when="${esc(q.cond.show_when)}"` : '';
+    // show_when est toujours un tableau : une question peut dépendre de
+    // plusieurs réponses du parent (« Autre » ou « Evénement exceptionnel »).
+    const condAttr = q.cond ? `data-cond-parent="${q.cond.parent}" data-cond-when="${esc(JSON.stringify(q.cond.show_when))}"` : '';
     const hiddenInit = q.cond ? 'hidden' : '';
     let inner = '';
 
@@ -2881,8 +3024,10 @@
     const cur = getCurrentAnswers();
     host.querySelectorAll('.question[data-cond-parent]').forEach(q => {
       const parent = q.dataset.condParent;
-      const when = q.dataset.condWhen;
-      if (cur[parent] === when) q.classList.remove('hidden');
+      let when;
+      try { when = JSON.parse(q.dataset.condWhen) } catch (e) { when = [q.dataset.condWhen] }
+      if (!Array.isArray(when)) when = [when];
+      if (when.includes(cur[parent])) q.classList.remove('hidden');
       else q.classList.add('hidden');
     });
   }
@@ -2895,7 +3040,7 @@
 
     for (const q of sec.questions) {
       // Skip required check for hidden conditionals
-      if (q.cond && cur[q.cond.parent] !== q.cond.show_when) continue;
+      if (q.cond && !q.cond.show_when.includes(cur[q.cond.parent])) continue;
       if (!q.required) continue;
       const v = cur[q.id];
       const empty = (v === undefined || v === null || v === '' || (Array.isArray(v) && v.length === 0));
